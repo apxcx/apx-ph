@@ -11,3 +11,9 @@
 ## Page spacing and contract workspace
 
 Profile and Opportunities now share a `--page-top-spacing` value of 64px, keeping their first content rows aligned. Messages is intentionally reduced to a single centered placeholder card. Contracts uses a footer-free two-column split view: a selectable contract list on the left and a complete dynamically rendered contract detail panel on the right, with summary metrics, scope, milestones, client, terms, payments, activity, and local-only actions.
+
+## Brand application and final workspace pass
+
+The live APX.ph visual system is now applied globally: `#111211` ink, `#D6FF01` acid, `#F8F8F4` canvas, Arial display/body typography, DM Mono metadata, heavy tight headings, and hard-edged editorial surfaces replace the earlier soft rounded/coral treatment. Brand Guidelines is the source-of-truth board with all eight sections, exact tokens, copy controls, and a light/dark preview. Messages now mirrors Contracts as a footer-free two-column master-detail view with selectable conversations and local replies. The persistent rail uses evenly distributed navigation between the avatar and bottom utilities to match the supplied spacing reference, while the homepage keeps its two-column feed and right utility rail.
+
+The extracted live tokens, typography, and CSS-built logo construction are recorded in `brand-tokens.md` so the design system can be audited without re-inspecting the live site.

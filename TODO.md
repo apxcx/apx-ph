@@ -11,3 +11,9 @@
 - [x] Increase the Profile top spacing to 64px and apply the same shared offset to Opportunities for consistent vertical alignment.
 - [x] Reduce Messages to a clean placeholder screen with no detailed inbox layout and no footer.
 - [x] Rebuild Contracts as a footer-free two-column master-detail view with selectable Contract 1–4 items and dynamically updating details.
+
+- [x] Apply the live APX.ph brand system globally across Profile, Opportunities, Messages, Contracts, and Brand Guidelines using ink, acid, canvas, Arial display/body type, DM Mono metadata, and hard-edged editorial surfaces.
+- [x] Rebuild Brand Guidelines as the single-page board with all eight sections, exact live tokens, one-click copy, and light/dark preview.
+- [x] Rebuild Messages as a footer-free two-column master-detail workspace matching Contracts, with selectable conversations and a local reply composer.
+- [x] Evenly distribute the persistent rail navigation between the avatar and utilities so Home, Messages, Contracts, Finances, and Brand follow the reference spacing.
+- [x] Save the extracted live brand tokens and logo rules in `brand-tokens.md`.

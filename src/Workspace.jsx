@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AppFrame, Icon, navigate } from './shared.jsx';
+import { AppFrame, Icon } from './shared.jsx';
 
 const contracts = [
   {
@@ -168,25 +168,127 @@ const contracts = [
   }
 ];
 
+const messageThreads = [
+  {
+    id: 'conversation-1',
+    label: 'Conversation 1',
+    name: 'Maya Chen',
+    company: 'Placeholder Studio',
+    project: 'Editorial website design',
+    preview: 'Could we start with a short conversation?',
+    date: '10:42 AM',
+    status: 'Unread',
+    statusKey: 'active',
+    initials: 'MC',
+    tone: 'photo',
+    messages: [
+      { author: 'Maya Chen', initials: 'MC', time: '10:38 AM', text: 'Hi Karen — I saw your portfolio and thought your editorial work might be a lovely fit for a small studio site we’re shaping.', out: false },
+      { author: 'You', initials: 'PS', time: '10:40 AM', text: 'Hi Maya, thank you for reaching out. I’d be happy to hear more about the structure and the story you want the site to tell.', out: true },
+      { author: 'Maya Chen', initials: 'MC', time: '10:42 AM', text: 'That sounds great. Could we start with a short conversation about the pages and the launch timeline?', out: false }
+    ]
+  },
+  {
+    id: 'conversation-2',
+    label: 'Conversation 2',
+    name: 'Theo Alvarez',
+    company: 'Northline Tools',
+    project: 'Launch content partner',
+    preview: 'The first content draft is ready.',
+    date: 'Yesterday',
+    status: 'In review',
+    statusKey: 'review',
+    initials: 'TA',
+    tone: 'gray',
+    messages: [
+      { author: 'Theo Alvarez', initials: 'TA', time: 'Yesterday', text: 'The first content draft is ready for a look. I’d love your notes on the launch sequence before we lock the timing.', out: false },
+      { author: 'You', initials: 'PS', time: 'Yesterday', text: 'Thanks, Theo. I’ll review the draft and send a short set of notes tomorrow morning.', out: true }
+    ]
+  },
+  {
+    id: 'conversation-3',
+    label: 'Conversation 3',
+    name: 'Priya Nair',
+    company: 'Field Notes',
+    project: 'Member journey research',
+    preview: 'Thank you for the thoughtful recap.',
+    date: 'Nov 26',
+    status: 'Archived',
+    statusKey: 'completed',
+    initials: 'PN',
+    tone: 'gray',
+    messages: [
+      { author: 'Priya Nair', initials: 'PN', time: 'Nov 26', text: 'Thank you for the thoughtful recap. The team has already started with the first recommendation.', out: false }
+    ]
+  }
+];
+
 function ContractAvatar({ initials, tone }) {
   return <span className={`contract-avatar contract-avatar--${tone}`}>{initials}</span>;
 }
 
 function MessagesPage() {
+  const [threads, setThreads] = useState(messageThreads);
+  const [selectedId, setSelectedId] = useState(messageThreads[0].id);
+  const [draft, setDraft] = useState('');
+  const selected = threads.find((thread) => thread.id === selectedId) || threads[0];
+
+  const sendMessage = () => {
+    if (!draft.trim()) return;
+    setThreads((current) => current.map((thread) => thread.id === selected.id ? { ...thread, preview: draft.trim().slice(0, 34), messages: [...thread.messages, { author: 'You', initials: 'PS', time: 'Just now', text: draft.trim(), out: true }] } : thread));
+    setDraft('');
+  };
+
   return (
     <AppFrame current="messages">
-      <main className="messages-placeholder-page">
-        <section className="messages-placeholder-card" aria-labelledby="messages-placeholder-title">
-          <span className="messages-placeholder-icon"><Icon name="messages" size={28} /></span>
-          <span className="section-kicker">Messages workspace</span>
-          <h1 id="messages-placeholder-title">Messages are<br /><em>coming soon.</em></h1>
-          <p>This is a placeholder screen for the community inbox. The final Messages experience will live here later, without the detailed reference layout for now.</p>
-          <div className="messages-placeholder-actions">
-            <button className="messages-placeholder-button" type="button" onClick={() => navigate('/contracts')}>View contracts <Icon name="arrowRight" size={16} /></button>
-            <span>Placeholder screen only</span>
-          </div>
-          <div className="messages-placeholder-note"><span /> No conversations or account data are connected.</div>
-        </section>
+      <main className="contracts-page messages-workspace-page" id="top">
+        <div className="contracts-shell">
+          <aside className="contracts-list-panel" aria-label="Conversation list">
+            <header className="contracts-list-header">
+              <span className="section-kicker">Community inbox</span>
+              <h1>Messages<span className="title-dot">.</span></h1>
+              <p>{threads.length} placeholder conversations</p>
+            </header>
+            <div className="contracts-list">
+              {threads.map((thread) => (
+                <button className={`contracts-list-item ${selected.id === thread.id ? 'is-active' : ''}`} type="button" key={thread.id} onClick={() => setSelectedId(thread.id)} aria-pressed={selected.id === thread.id}>
+                  <span className="contracts-list-top"><span className="contracts-list-label">{thread.label}</span><span className={`contracts-status contracts-status--${thread.statusKey}`}>{thread.status}</span></span>
+                  <span className="contracts-list-title">{thread.project}</span>
+                  <span className="contracts-list-client">{thread.name} · {thread.company}</span>
+                  <span className="contracts-list-meta"><span>{thread.preview}</span><span>{thread.date}</span></span>
+                </button>
+              ))}
+            </div>
+            <div className="contracts-list-note"><span /> All conversations and replies are placeholder content for prototype review.</div>
+          </aside>
+
+          <section className="contracts-detail-panel" aria-label={`${selected.label} conversation`}>
+            <header className="contracts-detail-header">
+              <div>
+                <div className="contracts-detail-kicker"><span>{selected.label}</span><i>·</i><span>{selected.company}</span></div>
+                <h2>{selected.project}</h2>
+                <p>{selected.name} <i>·</i> {selected.status}</p>
+              </div>
+              <div className="contracts-header-actions"><span className={`contracts-status contracts-status--${selected.statusKey}`}>{selected.status}</span><button className="contracts-icon-button" type="button" aria-label="Conversation options"><Icon name="more" size={20} /></button></div>
+            </header>
+
+            <div className="message-workspace-scroll">
+              <div className="message-workspace-person"><ContractAvatar initials={selected.initials} tone={selected.tone} /><div><strong>{selected.name}</strong><span>{selected.company} · Placeholder conversation</span></div><span className="message-workspace-live"><i /> Local prototype</span></div>
+              <div className="message-workspace-thread">
+                <div className="message-workspace-date"><span>Today</span></div>
+                {selected.messages.map((message, index) => (
+                  <div className={`message-workspace-message ${message.out ? 'is-out' : ''}`} key={`${message.author}-${message.time}-${index}`}>
+                    <ContractAvatar initials={message.initials} tone={message.out ? 'gray' : selected.tone} />
+                    <div><span>{message.author} <time>{message.time}</time></span><p>{message.text}</p></div>
+                  </div>
+                ))}
+              </div>
+              <div className="message-workspace-composer">
+                <textarea rows="2" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Write a placeholder reply..." aria-label="Placeholder reply" />
+                <div><span>Shift + Enter for a new line</span><button className="contracts-primary-button" type="button" onClick={sendMessage}>Send message <Icon name="send" size={14} /></button></div>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
     </AppFrame>
   );
