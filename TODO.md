@@ -18,4 +18,4 @@
 - [x] Evenly distribute the persistent rail navigation between the avatar and utilities so Home, Messages, Contracts, Finances, and Brand follow the reference spacing.
 - [x] Save the extracted live brand tokens and logo rules in `brand-tokens.md`.
 - [x] Restructure Brand Guidelines into a vertical five-chapter document with a sticky contents index, full-height scrolling sections, and dedicated Typography, Color Palette, Logo Guidelines, Imagery & Photography, and Brand Elements areas.
-- [x] Match the Opportunities homepage side gutters and responsive container widths to the Profile page, increasing the desktop gutter from 28px to Profile's 36px.
+- [x] Match the Opportunities homepage side gutters, 1180px maximum width, and responsive container widths to the Profile page so wide-screen margins align exactly.

@@ -24,4 +24,4 @@ Brand Guidelines is now a scrolling five-chapter document rather than a single b
 
 ## Homepage spacing alignment
 
-The Opportunities layout now follows the same container rhythm as Profile: a 72px total side gutter at desktop widths, 40px below 940px, and 32px below 620px. This matches Profile's measured 36px left/right gutters at 1280px instead of the previous 28px homepage gutter, while preserving the wider feed and right utility rail.
+The Opportunities layout now follows the same container rhythm as Profile: a 1180px maximum width, a 72px total side gutter at desktop widths, 40px below 940px, and 32px below 620px. This matches Profile's measured 36px left/right gutters at 1280px and its larger side margins on wide screens, instead of the previous 1320px homepage cap.
