@@ -86,7 +86,7 @@ export function AppRail({ current }) {
   return (
     <>
       <aside className="app-rail" aria-label="Application navigation">
-        <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span>up</span></button>
+        <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-wordmark">APX<span>.ph</span></span></button>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
         <nav className="rail-nav" aria-label="Primary navigation">
           {railItems.map((item) => (
@@ -102,7 +102,7 @@ export function AppRail({ current }) {
           <button className="rail-item rail-item--utility" type="button" aria-label="Login" onClick={() => setLoginOpen(true)}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Login</span></button>
         </div>
       </aside>
-      {loginOpen && <div className="rail-login-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLoginOpen(false); }}><form className="rail-login-card" onSubmit={(event) => { event.preventDefault(); setLoginOpen(false); }}><button className="rail-login-close" type="button" onClick={() => setLoginOpen(false)} aria-label="Close login"><Icon name="close" size={17} /></button><span className="rail-login-mark">up</span><span className="rail-login-kicker">Welcome back</span><h2>Login to APX.ph</h2><p>Use a placeholder account to continue exploring the prototype.</p><label>Email address<input type="email" placeholder="you@example.com" required /></label><button className="rail-login-submit" type="submit">Continue <Icon name="arrowRight" size={15} /></button><small>UI prototype only. No account is created or authenticated.</small></form></div>}
+      {loginOpen && <div className="rail-login-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLoginOpen(false); }}><form className="rail-login-card" onSubmit={(event) => { event.preventDefault(); setLoginOpen(false); }}><button className="rail-login-close" type="button" onClick={() => setLoginOpen(false)} aria-label="Close login"><Icon name="close" size={17} /></button><span className="rail-login-mark">APX<span>.ph</span></span><span className="rail-login-kicker">Welcome back</span><h2>Login to APX.ph</h2><p>Use a placeholder account to continue exploring the prototype.</p><label>Email address<input type="email" placeholder="you@example.com" required /></label><button className="rail-login-submit" type="submit">Continue <Icon name="arrowRight" size={15} /></button><small>UI prototype only. No account is created or authenticated.</small></form></div>}
     </>
   );
 }

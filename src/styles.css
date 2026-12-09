@@ -453,6 +453,8 @@ img { display: block; max-width: 100%; }
 .rail-brand { width: 37px; height: 37px; display: grid; place-items: center; border: 0; border-radius: 10px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -0.13em; transition: transform 180ms ease, background 180ms ease; }
 .rail-brand:hover { background: #272a2d; transform: translateY(-2px); }
 .rail-brand span { transform: translateY(-1px); }
+.rail-brand .rail-brand-wordmark { display: inline-flex; align-items: baseline; gap: 0; transform: none; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: -0.08em; }
+.rail-brand .rail-brand-wordmark span { font-size: 6px; font-weight: 500; letter-spacing: -0.05em; }
 .rail-avatar-button { width: 40px; height: 40px; display: grid; place-items: center; margin-top: 14px; padding: 0; border: 0; border-radius: 50%; background: transparent; transition: background 180ms ease; }
 .rail-avatar-button:hover, .rail-avatar-button.is-active { background: #dfe3e8; }
 .rail-avatar { width: 32px; height: 32px; margin-top: 0; object-fit: cover; border: 2px solid #e2e5e8; border-radius: 50%; filter: saturate(0.72); }
@@ -746,7 +748,8 @@ img { display: block; max-width: 100%; }
 .rail-login-card { position: relative; width: min(375px, 100%); display: grid; gap: 10px; padding: 27px; border: 1px solid var(--line); border-radius: 21px; background: var(--paper); box-shadow: 0 25px 70px rgba(24,25,27,0.18); }
 .rail-login-close { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--muted); background: var(--tile); }
 .rail-login-close:hover { color: var(--ink); background: #e9ebec; }
-.rail-login-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.12em; }
+.rail-login-mark { width: 42px; height: 42px; display: inline-flex; align-items: baseline; justify-content: center; gap: 0; border-radius: 12px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -0.08em; }
+.rail-login-mark span { font-size: 8px; font-weight: 500; letter-spacing: -0.05em; }
 .rail-login-kicker { margin-top: 8px; color: var(--muted-2); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; }
 .rail-login-card h2 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; letter-spacing: -0.07em; }
 .rail-login-card > p { margin: 0 0 7px; color: var(--muted); font-size: 11px; line-height: 1.55; }
