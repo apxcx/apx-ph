@@ -7,7 +7,7 @@ import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 import './styles.css';
 
-function UtilityPlaceholder({ current, icon, eyebrow, title, copy }) {
+function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
   return (
     <AppFrame current={current}>
       <div className="site-shell utility-page" id="top">
@@ -17,6 +17,9 @@ function UtilityPlaceholder({ current, icon, eyebrow, title, copy }) {
             <span className="section-kicker">{eyebrow}</span>
             <h1>{title}</h1>
             <p>{copy}</p>
+            <div className="utility-sample-list">
+              {samples.map((sample) => <div className="utility-sample" key={sample.title}><span className="utility-sample-icon"><Icon name={sample.icon} size={15} /></span><div><strong>{sample.title}</strong><span>{sample.copy}</span></div><small>{sample.meta}</small></div>)}
+            </div>
             <span className="utility-placeholder-note">Placeholder view · No live data connected</span>
           </section>
         </main>
@@ -38,8 +41,8 @@ function Router() {
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
   if (path.startsWith('/brand-guidelines')) return <BrandGuidelines />;
-  if (path.startsWith('/notifications')) return <UtilityPlaceholder current="notifications" icon="bell" eyebrow="Utility / notifications" title="Notifications" copy="Your updates, replies, and community activity will appear here." />;
-  if (path.startsWith('/help')) return <UtilityPlaceholder current="help" icon="help" eyebrow="Utility / help" title="Help" copy="Helpful guidance and support resources will be available here soon." />;
+  if (path.startsWith('/notifications')) return <UtilityPlaceholder current="notifications" icon="bell" eyebrow="Utility / notifications" title="Notifications" copy="Your updates, replies, and community activity will appear here." samples={[{ icon: 'comment', title: 'Maya replied to your opportunity', copy: '“This direction feels like a thoughtful fit.”', meta: '2h ago' }, { icon: 'people', title: 'New community connection', copy: 'Theo Alvarez started following your profile.', meta: 'Yesterday' }]} />;
+  if (path.startsWith('/help')) return <UtilityPlaceholder current="help" icon="help" eyebrow="Utility / help" title="Help" copy="Helpful guidance and support resources will be available here soon." samples={[{ icon: 'document', title: 'Getting started with APX.ph', copy: 'A short guide to profiles, opportunities, and proposals.', meta: 'Guide' }, { icon: 'people', title: 'Contact community support', copy: 'Find a clear next step when you need a hand.', meta: 'Support' }]} />;
   if (path.startsWith('/profile')) return <App />;
   return <Opportunities />;
 }

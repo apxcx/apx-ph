@@ -216,6 +216,13 @@ img { display: block; max-width: 100%; }
 .utility-placeholder-icon { width: 58px; height: 58px; display: grid; place-items: center; margin-bottom: 28px; border-radius: 18px; color: var(--ink); background: #f1f5d8; }
 .utility-placeholder h1 { margin: 14px 0 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(38px, 5vw, 64px); line-height: .92; letter-spacing: -.08em; }
 .utility-placeholder p { max-width: 420px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.utility-sample-list { width: 100%; display: grid; gap: 8px; margin-top: 30px; }
+.utility-sample { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--canvas); }
+.utility-sample-icon { width: 30px; height: 30px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 10px; color: var(--ink); background: #f1f5d8; }
+.utility-sample > div { min-width: 0; display: grid; gap: 3px; flex: 1; }
+.utility-sample strong { color: var(--ink); font-size: 11px; font-weight: 600; }
+.utility-sample span:not(.utility-sample-icon) { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.utility-sample small { color: var(--muted-2); font-size: 9px; white-space: nowrap; }
 .utility-placeholder-note { margin-top: 38px; color: var(--muted-2); font-size: 10px; }
 .opp-right-rail { position: sticky; top: 20px; display: grid; align-content: start; gap: 30px; }
 .opp-sidebar { position: static; }
