@@ -448,23 +448,23 @@ img { display: block; max-width: 100%; }
 
 /* Persistent application navigation rail */
 .app-frame { min-height: 100vh; background: #f4f5f7; }
-.app-content { min-height: 100vh; margin-left: 65px; border-radius: 30px 0 0 30px; background: var(--paper); }
-.app-rail { position: fixed; z-index: 30; inset: 0 auto 0 0; width: 65px; display: flex; flex-direction: column; align-items: center; padding: 8px 4px 11px; color: var(--ink); background: #f4f5f7; }
-.rail-brand { width: 27px; height: 27px; display: grid; place-items: center; border: 0; border-radius: 7px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -0.13em; transition: transform 180ms ease, background 180ms ease; }
+.app-content { min-height: 100vh; margin-left: 80px; border-radius: 30px 0 0 30px; background: var(--paper); }
+.app-rail { position: fixed; z-index: 30; inset: 0 auto 0 0; width: 80px; display: flex; flex-direction: column; align-items: center; padding: 14px 7px 15px; color: var(--ink); background: #f4f5f7; }
+.rail-brand { width: 37px; height: 37px; display: grid; place-items: center; border: 0; border-radius: 10px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -0.13em; transition: transform 180ms ease, background 180ms ease; }
 .rail-brand:hover { background: #272a2d; transform: translateY(-2px); }
 .rail-brand span { transform: translateY(-1px); }
-.rail-avatar-button { width: 32px; height: 32px; display: grid; place-items: center; margin-top: 10px; padding: 0; border: 0; border-radius: 50%; background: transparent; transition: background 180ms ease; }
+.rail-avatar-button { width: 40px; height: 40px; display: grid; place-items: center; margin-top: 14px; padding: 0; border: 0; border-radius: 50%; background: transparent; transition: background 180ms ease; }
 .rail-avatar-button:hover, .rail-avatar-button.is-active { background: #dfe3e8; }
-.rail-avatar { width: 26px; height: 26px; margin-top: 0; object-fit: cover; border: 2px solid #e2e5e8; border-radius: 50%; filter: saturate(0.72); }
-.rail-nav { width: 100%; display: grid; gap: 1px; margin-top: 11px; }
-.rail-item { width: 100%; min-height: 39px; display: grid; justify-items: center; align-content: center; gap: 1px; padding: 3px 1px; border: 0; border-radius: 8px; color: #4d535a; background: transparent; font-size: 7px; line-height: 1.1; text-align: center; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
+.rail-avatar { width: 32px; height: 32px; margin-top: 0; object-fit: cover; border: 2px solid #e2e5e8; border-radius: 50%; filter: saturate(0.72); }
+.rail-nav { width: 100%; display: grid; gap: 2px; margin-top: 17px; }
+.rail-item { width: 100%; min-height: 50px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px 2px; border: 0; border-radius: 9px; color: #4d535a; background: transparent; font-size: 8px; line-height: 1.1; text-align: center; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
 .rail-item:hover { color: var(--ink); transform: translateY(-1px); }
-.rail-icon { width: 25px; height: 24px; display: grid; position: relative; place-items: center; border-radius: 7px; transition: color 180ms ease, background 180ms ease; }
+.rail-icon { width: 30px; height: 28px; display: grid; position: relative; place-items: center; border-radius: 8px; transition: color 180ms ease, background 180ms ease; }
 .rail-item.is-active .rail-icon { color: var(--ink); background: #dfe3e8; }
 .rail-item:not(.is-active):hover .rail-icon { background: #e8ebee; }
 .rail-label { max-width: 83px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rail-utilities { width: 100%; display: grid; gap: 1px; margin-top: auto; }
-.rail-item--utility { min-height: 35px; }
+.rail-utilities { width: 100%; display: grid; gap: 2px; margin-top: auto; }
+.rail-item--utility { min-height: 44px; }
 .rail-icon--badge i { position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border: 2px solid #f4f5f7; border-radius: 50%; background: #e65b5b; }
 
 @media (max-width: 620px) {
