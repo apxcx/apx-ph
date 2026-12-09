@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AppFrame, Brand, CompactFooter, Icon, PageSwitcher } from './shared.jsx';
+import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 
 const opportunitySeed = [
   {
@@ -97,33 +97,6 @@ const opportunitySeed = [
 ];
 
 const categories = ['All opportunities', 'Web Design', 'Marketing', 'Consulting', 'Illustration'];
-
-function OpportunityHeader({ menuOpen, setMenuOpen }) {
-  return (
-    <header className="topbar">
-      <div className="container topbar-inner">
-        <Brand />
-        <PageSwitcher current="opportunities" />
-        <div className="topbar-actions">
-          <button className="utility-button" type="button" aria-label="Change language"><Icon name="globe" size={17} /></button>
-          <button className="utility-button utility-button--spark" type="button" aria-label="View highlights"><Icon name="sparkle" size={17} /></button>
-          <button className="login-button" type="button">Login</button>
-          <button className="menu-button" type="button" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-            <Icon name={menuOpen ? 'close' : 'menu'} size={20} />
-          </button>
-        </div>
-      </div>
-      {menuOpen && (
-        <div className="mobile-menu container">
-          <a href="/profile" onClick={() => setMenuOpen(false)}>Profile</a>
-          <a href="#feed" onClick={() => setMenuOpen(false)}>Feed</a>
-          <a href="#saved" onClick={() => setMenuOpen(false)}>Saved</a>
-          <a href="#footer" onClick={() => setMenuOpen(false)}>About APX</a>
-        </div>
-      )}
-    </header>
-  );
-}
 
 function UserAvatar({ user, size = 'normal' }) {
   return <img className={`opp-avatar opp-avatar--${size}`} src={user.image} alt={`${user.name} placeholder avatar`} />;
@@ -237,7 +210,6 @@ export default function Opportunities() {
   const [commentsOpen, setCommentsOpen] = useState(null);
   const [draft, setDraft] = useState('');
   const [selectedPostId, setSelectedPostId] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const visiblePosts = useMemo(() => posts.filter((post) => {
     if (savedOnly) return post.bookmarked;
@@ -258,7 +230,6 @@ export default function Opportunities() {
   return (
     <AppFrame current="home">
       <div className="site-shell" id="top">
-      <OpportunityHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main className="opportunities-page" id="feed">
         <div className="container opportunities-layout">
           <section className="opportunity-feed" aria-label="Opportunities feed">

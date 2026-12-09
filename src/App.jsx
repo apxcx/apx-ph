@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AppFrame, Brand, CompactFooter, Icon, PageSwitcher } from './shared.jsx';
+import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 
 const profileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
@@ -72,7 +72,6 @@ function RailControls({ onPrev, onNext, label }) {
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [openService, setOpenService] = useState(null);
   const [activeReview, setActiveReview] = useState(0);
   const servicesRail = useRef(null);
@@ -91,30 +90,6 @@ function App() {
   return (
     <AppFrame current="profile">
       <div className="site-shell" id="top">
-      <header className="topbar">
-        <div className="container topbar-inner">
-          <Brand />
-          <PageSwitcher current="profile" />
-          <div className="topbar-actions">
-            <button className="utility-button" type="button" aria-label="Change language"><Icon name="globe" size={17} /></button>
-            <button className="utility-button utility-button--spark" type="button" aria-label="View highlights"><Icon name="sparkle" size={17} /></button>
-            <button className="login-button" type="button">Login</button>
-            <button className="menu-button" type="button" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-              <Icon name={menuOpen ? 'close' : 'menu'} size={20} />
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="mobile-menu container">
-            <a href="#profile" onClick={() => setMenuOpen(false)}>Profile</a>
-            <a href="/opportunities" onClick={() => setMenuOpen(false)}>Opportunities</a>
-            <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
-            <a href="#reviews" onClick={() => setMenuOpen(false)}>Reviews</a>
-            <a href="#footer" onClick={() => setMenuOpen(false)}>About APX</a>
-          </div>
-        )}
-      </header>
-
       <main>
         <section className="container profile-grid" id="profile" aria-label="Member overview">
           <article className="profile-photo-card card-surface">

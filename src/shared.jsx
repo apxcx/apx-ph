@@ -69,15 +69,6 @@ export function Brand({ light = false, href = '#top' }) {
   );
 }
 
-export function PageSwitcher({ current }) {
-  return (
-    <nav className="page-switcher" aria-label="Primary pages">
-      <button className={current === 'profile' ? 'is-active' : ''} type="button" onClick={() => navigate('/profile')}>Profile</button>
-      <button className={current === 'opportunities' ? 'is-active' : ''} type="button" onClick={() => navigate('/opportunities')}>Opportunities</button>
-    </nav>
-  );
-}
-
 const railItems = [
   { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
