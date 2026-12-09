@@ -691,7 +691,9 @@ img { display: block; max-width: 100%; }
 .brand-hero-meta i { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: #81bc8e; }
 .brand-hero-mark { min-height: 275px; display: flex; align-items: center; gap: 27px; padding: 36px; border-radius: var(--radius-lg); color: white; background: var(--ink); box-shadow: var(--shadow-hover); }
 .brand-mark-large { width: 124px; height: 124px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 31px; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 48px; font-weight: 700; letter-spacing: -0.15em; }
-.brand-mark-large span { transform: translateY(-3px); }
+.brand-mark-large > span, .component-mark > span { display: inline-flex; align-items: baseline; gap: 0; transform: translateY(-3px); }
+.brand-mark-large > span { font-size: 39px; letter-spacing: -0.13em; }
+.brand-mark-large > span span { transform: none; font-size: 20px; font-weight: 500; letter-spacing: -0.08em; }
 .brand-hero-mark strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; letter-spacing: -0.07em; }
 .brand-hero-mark > div:last-child > span { display: block; max-width: 150px; margin-top: 9px; color: rgba(255,255,255,0.52); font-size: 11px; line-height: 1.5; }
 .brand-section { padding: 69px 0 74px; border-top: 1px solid var(--line); }
@@ -737,6 +739,8 @@ img { display: block; max-width: 100%; }
 .component-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted-2); font-size: 9px; text-transform: uppercase; letter-spacing: 0.09em; }
 .component-card--ink .component-top { color: rgba(255,255,255,0.45); }
 .component-mark { width: 63px; height: 63px; display: grid; place-items: center; margin-top: 28px; border-radius: 18px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -0.14em; }
+.component-mark > span { font-size: 20px; letter-spacing: -0.12em; }
+.component-mark > span span { transform: none; font-size: 10px; font-weight: 500; letter-spacing: -0.06em; }
 .component-pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 34px; padding: 11px 14px; border: 0; border-radius: 999px; color: white; background: var(--ink); font-size: 11px; }
 .component-tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 34px; padding: 10px 12px; border-radius: 9px; color: #5c6267; background: var(--tile); font-size: 11px; }
 .component-tag svg { color: #6e9b7b; }

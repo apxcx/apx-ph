@@ -26,7 +26,7 @@ export default function BrandGuidelines() {
               <div className="brand-hero-meta"><span><i /> Version 1.0</span><span>APX.ph</span></div>
             </div>
             <div className="brand-hero-mark">
-              <div className="brand-mark-large"><span>up</span></div>
+              <div className="brand-mark-large"><span>APX<span>.ph</span></span></div>
               <div><strong>APX.ph</strong><span>People, work, and the space between.</span></div>
             </div>
           </section>
@@ -52,7 +52,7 @@ export default function BrandGuidelines() {
           <section className="container brand-section brand-components-section">
             <div className="brand-section-heading"><div><span className="section-kicker">05 / components</span><h2>Signature pieces<span className="title-dot">.</span></h2></div><p>Small details repeated with intention.</p></div>
             <div className="component-grid">
-              <article className="component-card component-card--ink"><div className="component-top"><span>Logo mark</span><span>01</span></div><div className="component-mark"><span>up</span></div><p>Use the rounded square mark when the brand needs to feel compact, confident, and immediately present.</p></article>
+              <article className="component-card component-card--ink"><div className="component-top"><span>Logo mark</span><span>01</span></div><div className="component-mark"><span>APX<span>.ph</span></span></div><p>Use the rounded square mark when the brand needs to feel compact, confident, and immediately present.</p></article>
               <article className="component-card"><div className="component-top"><span>Action pill</span><span>02</span></div><button className="component-pill" type="button">Continue <Icon name="arrowRight" size={15} /></button><p>Primary actions stay dark, rounded, and direct. Avoid adding secondary color just to make them louder.</p></article>
               <article className="component-card"><div className="component-top"><span>Soft tag</span><span>03</span></div><span className="component-tag"><Icon name="check" size={14} /> Verified detail</span><p>Soft neutral tiles carry verification and metadata without competing with the member story.</p></article>
             </div>
