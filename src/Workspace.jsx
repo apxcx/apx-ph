@@ -226,6 +226,45 @@ function ContractAvatar({ initials, tone }) {
   return <span className={`contract-avatar contract-avatar--${tone}`}>{initials}</span>;
 }
 
+function WorkspaceContextPanel({ kind, item }) {
+  const isMessage = kind === 'message';
+  const activity = isMessage
+    ? [
+        { label: 'Conversation started', detail: 'Today', state: 'complete' },
+        { label: 'Last reply', detail: item.date, state: 'complete' },
+        { label: 'Proposal review', detail: 'Awaiting next step', state: 'pending' }
+      ]
+    : item.activity;
+
+  return (
+    <aside className="workspace-context-panel" aria-label={isMessage ? 'Conversation details' : 'Contract details'}>
+      <div className="workspace-context-top"><button className="workspace-icon-button" type="button" aria-label="Close details"><Icon name="close" size={19} /></button></div>
+      <div className="workspace-context-profile">
+        <ContractAvatar initials={item.initials} tone={item.tone} />
+        <h3>{isMessage ? item.name : item.client}</h3>
+        <p><Icon name="document" size={12} /> {isMessage ? item.company : item.contractId}</p>
+        <p><Icon name="clock" size={12} /> {isMessage ? item.date : item.status}</p>
+        <button className="workspace-context-link" type="button"><Icon name={isMessage ? 'messages' : 'external'} size={13} /> {isMessage ? 'View profile' : 'View contract'}</button>
+      </div>
+      <section className="workspace-context-card workspace-context-card--activity">
+        <div className="workspace-context-card-heading"><span><Icon name="trend" size={15} /> Activity timeline</span><Icon name="chevron" size={15} /></div>
+        <div className="workspace-activity-list">
+          {activity.map((entry, index) => (
+            <div className={`workspace-activity-item workspace-activity-item--${entry.state}`} key={`${entry.label}-${entry.detail}`}>
+              <span className="workspace-activity-marker"><Icon name={entry.state === 'complete' ? 'check' : 'clock'} size={12} /></span>
+              <div><strong>{entry.label}</strong><span>{entry.detail}</span></div>
+              {index < activity.length - 1 && <i />}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="workspace-context-card"><button className="workspace-context-row" type="button"><Icon name="search" size={17} /><strong>Search messages</strong><Icon name="chevron" size={15} /></button></section>
+      <section className="workspace-context-card"><button className="workspace-context-row" type="button"><Icon name="people" size={17} /><strong>{isMessage ? 'People' : 'Client & people'}</strong><Icon name="chevron" size={15} /></button></section>
+      <section className="workspace-context-card"><button className="workspace-context-row" type="button"><Icon name="paperclip" size={17} /><strong>Files and links</strong><Icon name="chevron" size={15} /></button></section>
+    </aside>
+  );
+}
+
 function MessagesPage() {
   const [threads, setThreads] = useState(messageThreads);
   const [selectedId, setSelectedId] = useState(messageThreads[0].id);
@@ -244,9 +283,9 @@ function MessagesPage() {
         <div className="contracts-shell">
           <aside className="contracts-list-panel" aria-label="Conversation list">
             <header className="contracts-list-header">
-              <span className="section-kicker">Community inbox</span>
-              <h1>Messages<span className="title-dot">.</span></h1>
+              <div className="contracts-list-heading-row"><div><span className="section-kicker">Community inbox</span><h1>Messages<span className="title-dot">.</span></h1></div><div className="contracts-list-heading-actions"><button className="contracts-icon-button" type="button" aria-label="Search conversations"><Icon name="search" size={18} /></button><button className="contracts-icon-button" type="button" aria-label="More conversation options"><Icon name="more" size={18} /></button></div></div>
               <p>{threads.length} placeholder conversations</p>
+              <div className="contracts-list-filters"><button className="is-active" type="button">Unread</button><button type="button">Favorites</button></div>
             </header>
             <div className="contracts-list">
               {threads.map((thread) => (
@@ -288,6 +327,7 @@ function MessagesPage() {
               </div>
             </div>
           </section>
+          <WorkspaceContextPanel kind="message" item={selected} />
         </div>
       </main>
     </AppFrame>
@@ -304,9 +344,9 @@ function ContractsPage() {
         <div className="contracts-shell">
           <aside className="contracts-list-panel" aria-label="Contract list">
             <header className="contracts-list-header">
-              <span className="section-kicker">Community workspace</span>
-              <h1>Contracts<span className="title-dot">.</span></h1>
+              <div className="contracts-list-heading-row"><div><span className="section-kicker">Community workspace</span><h1>Contracts<span className="title-dot">.</span></h1></div><div className="contracts-list-heading-actions"><button className="contracts-icon-button" type="button" aria-label="Search contracts"><Icon name="search" size={18} /></button><button className="contracts-icon-button" type="button" aria-label="More contract options"><Icon name="more" size={18} /></button></div></div>
               <p>{contracts.length} placeholder contracts</p>
+              <div className="contracts-list-filters"><button className="is-active" type="button">Active</button><button type="button">Recent</button></div>
             </header>
 
             <div className="contracts-list">
@@ -422,6 +462,7 @@ function ContractsPage() {
               </div>
             </div>
           </section>
+          <WorkspaceContextPanel kind="contract" item={selected} />
         </div>
       </main>
     </AppFrame>

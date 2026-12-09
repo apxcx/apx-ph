@@ -1659,3 +1659,62 @@ body, .app-frame { color: #111211; background: #f8f8f4; font-family: Arial, "Hel
 @media (max-width: 620px) {
   .opportunities-layout { width: calc(100% - 32px); }
 }
+
+
+/* Reference-style three-pane workspace for Messages and Contracts */
+.contracts-shell { grid-template-columns: 300px minmax(0, 1fr) 300px; }
+.contracts-detail-columns { grid-template-columns: minmax(0, 1fr); }
+.contracts-detail-side { display: none; }
+.workspace-context-panel { min-width: 0; height: 100vh; overflow-y: auto; padding: 16px 19px 30px; border-left: 1px solid #e4e7ea; background: #f5f6f8; }
+.workspace-context-top { display: flex; justify-content: flex-end; }
+.workspace-context-profile { display: grid; justify-items: center; padding: 4px 0 22px; text-align: center; }
+.workspace-context-profile .contract-avatar { width: 58px; height: 58px; font-size: 17px; }
+.workspace-context-profile h3 { margin: 10px 0 6px; color: #2b2f33; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; letter-spacing: -0.04em; }
+.workspace-context-profile p { display: inline-flex; align-items: center; gap: 5px; margin: 2px 0; color: #8d949a; font-size: 9px; }
+.workspace-context-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 13px; padding: 6px 4px; border: 0; color: #568a5e; background: transparent; font-size: 10px; font-weight: 600; }
+.workspace-context-link:hover { color: #3d7045; }
+.workspace-context-card { margin-bottom: 9px; border: 1px solid #e0e3e5; border-radius: 13px; background: #fff; overflow: hidden; }
+.workspace-context-card--activity { padding: 14px; }
+.workspace-context-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #353a3f; font-size: 11px; }
+.workspace-context-card-heading > span { display: inline-flex; align-items: center; gap: 8px; }
+.workspace-context-card-heading > svg { color: #8b9298; }
+.workspace-context-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px; border: 0; color: #353a3f; background: #fff; text-align: left; }
+.workspace-context-row:hover { background: #fafbfb; }
+.workspace-context-row strong { flex: 1; font-size: 11px; font-weight: 500; }
+.workspace-context-row > svg:last-child { color: #8b9298; }
+.workspace-activity-list { display: grid; padding-top: 14px; }
+.workspace-activity-item { position: relative; display: flex; align-items: flex-start; gap: 9px; padding-bottom: 17px; }
+.workspace-activity-item:last-child { padding-bottom: 1px; }
+.workspace-activity-marker { position: relative; z-index: 1; width: 21px; height: 21px; display: grid; flex: 0 0 auto; place-items: center; color: #5a8c62; border: 1px solid #e1e6e2; border-radius: 50%; background: #fff; }
+.workspace-activity-item--pending .workspace-activity-marker { color: #9ca3a8; }
+.workspace-activity-item > div { display: grid; gap: 3px; padding-top: 2px; }
+.workspace-activity-item strong { color: #3e454b; font-size: 10px; font-weight: 600; }
+.workspace-activity-item span:not(.workspace-activity-marker) { color: #9da3a8; font-size: 9px; }
+.workspace-activity-item > i { position: absolute; top: 20px; bottom: 0; left: 10px; width: 1px; background: #e1e5e7; }
+.workspace-activity-item:last-child > i { display: none; }
+
+@media (max-width: 1250px) {
+  .contracts-shell { grid-template-columns: 280px minmax(0, 1fr) 270px; }
+}
+
+@media (max-width: 1050px) {
+  .contracts-shell { grid-template-columns: 260px minmax(0, 1fr) 240px; }
+  .workspace-context-panel { padding-left: 14px; padding-right: 14px; }
+}
+
+@media (max-width: 900px) {
+  .contracts-shell { grid-template-columns: 270px minmax(0, 1fr); }
+  .workspace-context-panel { display: none; }
+}
+
+@media (max-width: 700px) {
+  .contracts-shell { grid-template-columns: 235px minmax(0, 1fr); }
+}
+
+.contracts-list-heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.contracts-list-heading-actions { display: flex; align-items: center; gap: 2px; margin-top: 7px; }
+.contracts-list-heading-actions .contracts-icon-button { width: 30px; height: 30px; }
+.contracts-list-filters { display: flex; align-items: center; gap: 7px; margin-top: 15px; }
+.contracts-list-filters button { padding: 7px 12px; border: 1px solid #dce0e4; border-radius: 999px; color: #6a7076; background: transparent; font-size: 10px; }
+.contracts-list-filters button:hover { color: var(--ink); border-color: #bcc2c7; }
+.contracts-list-filters button.is-active { color: var(--ink); border-color: #cfd4d8; background: #fff; }
