@@ -17,3 +17,4 @@
 - [x] Rebuild Messages as a footer-free two-column master-detail workspace matching Contracts, with selectable conversations and a local reply composer.
 - [x] Evenly distribute the persistent rail navigation between the avatar and utilities so Home, Messages, Contracts, Finances, and Brand follow the reference spacing.
 - [x] Save the extracted live brand tokens and logo rules in `brand-tokens.md`.
+- [x] Restructure Brand Guidelines into a vertical five-chapter document with a sticky contents index, full-height scrolling sections, and dedicated Typography, Color Palette, Logo Guidelines, Imagery & Photography, and Brand Elements areas.
