@@ -90,6 +90,15 @@ function App() {
   return (
     <AppFrame current="profile">
       <div className="site-shell" id="top">
+      <div className="container profile-topbar" aria-label="Profile header">
+        <Brand />
+        <div className="profile-topbar-actions">
+          <button type="button" aria-label="Language"><Icon name="globe" size={15} /></button>
+          <button type="button" aria-label="Highlights"><Icon name="sparkle" size={15} /></button>
+          <button className="profile-login-button" type="button">Login</button>
+          <button type="button" aria-label="Menu"><Icon name="menu" size={15} /></button>
+        </div>
+      </div>
       <main>
         <section className="container profile-grid" id="profile" aria-label="Member overview">
           <article className="profile-photo-card card-surface">
