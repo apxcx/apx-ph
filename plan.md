@@ -1,5 +1,5 @@
 
 
-## Persistent application rail
+## Workspace extension
 
-Both Profile and Opportunities render inside `AppFrame`, which provides a fixed 92px desktop / 78px mobile left rail and a rounded main content frame. `AppRail` owns the crisp line-art SVG navigation, active item state, avatar, notification dot, and bottom Help utility. Home and Opportunities both route to `/opportunities`, while the active highlight is chosen by the current page view.
+`src/Workspace.jsx` provides the shared Messages and Contracts three-pane layout: a light list pane, a white center workspace, and a light details/activity pane. Messages includes local conversation filters, search, selection, and message composition. Contracts reuses the same shell with contract metrics, milestones, activity, terms, payments, and file panels. Both routes render through `AppFrame` and intentionally omit `CompactFooter`. The rail now routes brand and Home to `/opportunities`, avatar to `/profile`, Messages to `/messages`, and Contracts to `/contracts`; `/` defaults to Opportunities.

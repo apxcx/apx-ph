@@ -89,7 +89,7 @@ function App() {
   };
 
   return (
-    <AppFrame current="home">
+    <AppFrame current="profile">
       <div className="site-shell" id="top">
       <header className="topbar">
         <div className="container topbar-inner">

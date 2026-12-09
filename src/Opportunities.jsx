@@ -115,7 +115,7 @@ function OpportunityHeader({ menuOpen, setMenuOpen }) {
       </div>
       {menuOpen && (
         <div className="mobile-menu container">
-          <a href="/" onClick={() => setMenuOpen(false)}>Profile</a>
+          <a href="/profile" onClick={() => setMenuOpen(false)}>Profile</a>
           <a href="#feed" onClick={() => setMenuOpen(false)}>Feed</a>
           <a href="#saved" onClick={() => setMenuOpen(false)}>Saved</a>
           <a href="#footer" onClick={() => setMenuOpen(false)}>About APX</a>
@@ -256,7 +256,7 @@ export default function Opportunities() {
   };
 
   return (
-    <AppFrame current="opportunities">
+    <AppFrame current="home">
       <div className="site-shell" id="top">
       <OpportunityHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main className="opportunities-page" id="feed">

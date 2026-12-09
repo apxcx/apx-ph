@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import Opportunities from './Opportunities.jsx';
+import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import './styles.css';
 
 function Router() {
@@ -13,7 +14,10 @@ function Router() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  return path.startsWith('/opportunities') ? <Opportunities /> : <App />;
+  if (path.startsWith('/messages')) return <MessagesPage />;
+  if (path.startsWith('/contracts')) return <ContractsPage />;
+  if (path.startsWith('/profile')) return <App />;
+  return <Opportunities />;
 }
 
 createRoot(document.getElementById('root')).render(

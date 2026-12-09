@@ -24,6 +24,19 @@ export function Icon({ name, size = 18, strokeWidth = 1.8 }) {
     send: <path d="m21 3-7.2 18-3.4-7.4L3 10.2 21 3ZM10.4 13.6 21 3" />,
     paperclip: <path d="m20.5 11.4-8 8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.6 3.6 0 0 1 5.1 5.1l-8.2 8.2a2.1 2.1 0 0 1-3-3l7.5-7.5" />,
     search: <><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></>,
+    more: <><circle cx="5" cy="12" r="1.2" fill="currentColor" /><circle cx="12" cy="12" r="1.2" fill="currentColor" /><circle cx="19" cy="12" r="1.2" fill="currentColor" /></>,
+    filter: <><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h3M11 12h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /><circle cx="7" cy="12" r="2" /></>,
+    video: <><rect x="3.5" y="6.5" width="12.5" height="11" rx="2" /><path d="m16 10 4.5-2.5v9L16 14" /></>,
+    screen: <><rect x="3.5" y="5.5" width="17" height="12" rx="2" /><path d="M8 21h8M12 17.5V21M8 12l3-3 2 2 3-3" /></>,
+    document: <><path d="M6 3.5h8l4 4v13H6z" /><path d="M14 3.5v4h4M9 12h6M9 15.5h6" /></>,
+    external: <><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 13v5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H11" /></>,
+    clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></>,
+    settings: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.1 2.1-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-3v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L6.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H5v-3h.4a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L6.6 8 8.7 5.9l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h3v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v3H21a1.7 1.7 0 0 0-1.6 1Z" /></>,
+    smile: <><circle cx="12" cy="12" r="8.5" /><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0M9 9.7h.01M15 9.7h.01" /></>,
+    mic: <><rect x="9" y="3.5" width="6" height="10" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" /></>,
+    file: <><path d="M6 3.5h8l4 4v13H6z" /><path d="M14 3.5v4h4" /></>,
+    people: <><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 5" /></>,
+    checkCircle: <><circle cx="12" cy="12" r="8.5" /><path d="m8 12 2.5 2.5L16 9" /></>,
     home: <path d="m4 10 8-6 8 6v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5V10ZM9 21v-6h6v6" />,
     messages: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-14.5Z" /><path d="M8 8h8M8 11.5h5" /></>,
     trend: <><path d="M4 17 10 11l4 3 6-7" /><path d="M15 7h5v5" /></>,
@@ -59,18 +72,16 @@ export function Brand({ light = false, href = '#top' }) {
 export function PageSwitcher({ current }) {
   return (
     <nav className="page-switcher" aria-label="Primary pages">
-      <button className={current === 'profile' ? 'is-active' : ''} type="button" onClick={() => navigate('/')}>Profile</button>
+      <button className={current === 'profile' ? 'is-active' : ''} type="button" onClick={() => navigate('/profile')}>Profile</button>
       <button className={current === 'opportunities' ? 'is-active' : ''} type="button" onClick={() => navigate('/opportunities')}>Opportunities</button>
     </nav>
   );
 }
 
 const railItems = [
-  { key: 'search', label: 'Search', icon: 'search' },
   { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
-  { key: 'messages', label: 'Messages', icon: 'messages' },
-  { key: 'opportunities', label: 'Opportunities', icon: 'trend', path: '/opportunities' },
-  { key: 'contracts', label: 'Contracts', icon: 'briefcase' },
+  { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
+  { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
   { key: 'finances', label: 'Finances', icon: 'dollar' },
   { key: 'uma', label: 'Uma', icon: 'uma' }
 ];
@@ -82,8 +93,8 @@ export function AppRail({ current }) {
 
   return (
     <aside className="app-rail" aria-label="Application navigation">
-      <div className="rail-brand" aria-label="APX.ph"><span>up</span></div>
-      <img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" />
+      <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span>up</span></button>
+      <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
       <nav className="rail-nav" aria-label="Primary navigation">
         {railItems.map((item) => (
           <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined}>
@@ -110,7 +121,7 @@ export function CompactFooter() {
       <div className="container footer-inner">
         <Brand light />
         <nav className="footer-links" aria-label="Footer navigation">
-          <button type="button" onClick={() => navigate('/')}>Profile</button>
+          <button type="button" onClick={() => navigate('/profile')}>Profile</button>
           <button type="button" onClick={() => navigate('/opportunities')}>Opportunities</button>
           <a href="#top">Back to top ↑</a>
         </nav>
