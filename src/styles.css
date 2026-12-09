@@ -210,6 +210,13 @@ img { display: block; max-width: 100%; }
 /* Opportunities feed */
 .opportunities-page { padding: 44px 0 72px; background: var(--canvas); }
 .opportunities-layout { width: min(1320px, calc(100% - 56px)); display: grid; grid-template-columns: minmax(0, 1fr) 250px; justify-content: stretch; align-items: start; gap: 36px; }
+.utility-page { min-height: 100vh; background: var(--canvas); }
+.utility-page-main { padding-top: 60px; padding-bottom: 72px; }
+.utility-placeholder { min-height: 430px; display: grid; align-content: center; justify-items: start; max-width: 620px; padding: 52px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--shadow-soft); }
+.utility-placeholder-icon { width: 58px; height: 58px; display: grid; place-items: center; margin-bottom: 28px; border-radius: 18px; color: var(--ink); background: #f1f5d8; }
+.utility-placeholder h1 { margin: 14px 0 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(38px, 5vw, 64px); line-height: .92; letter-spacing: -.08em; }
+.utility-placeholder p { max-width: 420px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.utility-placeholder-note { margin-top: 38px; color: var(--muted-2); font-size: 10px; }
 .opp-right-rail { position: sticky; top: 20px; display: grid; align-content: start; gap: 30px; }
 .opp-sidebar { position: static; }
 .sidebar-block { display: grid; gap: 4px; }

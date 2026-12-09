@@ -74,7 +74,6 @@ const railItems = [
   { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
-  { key: 'finances', label: 'Finances', icon: 'dollar' },
   { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' }
 ];
 
@@ -98,8 +97,8 @@ export function AppRail({ current }) {
           ))}
         </nav>
         <div className="rail-utilities">
-          <button className="rail-item rail-item--utility" type="button" aria-label="Notifications"><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
-          <button className="rail-item rail-item--utility" type="button" aria-label="Help"><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
+          <button className={`rail-item rail-item--utility ${current === 'notifications' ? 'is-active' : ''}`} type="button" aria-label="Notifications" onClick={() => navigate('/notifications')}><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
+          <button className={`rail-item rail-item--utility ${current === 'help' ? 'is-active' : ''}`} type="button" aria-label="Help" onClick={() => navigate('/help')}><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
           <button className="rail-item rail-item--utility" type="button" aria-label="Login" onClick={() => setLoginOpen(true)}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Login</span></button>
         </div>
       </aside>
