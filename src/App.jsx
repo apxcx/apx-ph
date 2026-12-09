@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Brand, CompactFooter, Icon, PageSwitcher } from './shared.jsx';
+import { AppFrame, Brand, CompactFooter, Icon, PageSwitcher } from './shared.jsx';
 
 const profileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
@@ -89,7 +89,8 @@ function App() {
   };
 
   return (
-    <div className="site-shell" id="top">
+    <AppFrame current="home">
+      <div className="site-shell" id="top">
       <header className="topbar">
         <div className="container topbar-inner">
           <Brand />
@@ -248,7 +249,8 @@ function App() {
       </main>
 
       <CompactFooter />
-    </div>
+      </div>
+    </AppFrame>
   );
 }
 

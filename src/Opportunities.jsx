@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Brand, CompactFooter, Icon, PageSwitcher } from './shared.jsx';
+import { AppFrame, Brand, CompactFooter, Icon, PageSwitcher } from './shared.jsx';
 
 const opportunitySeed = [
   {
@@ -256,7 +256,8 @@ export default function Opportunities() {
   };
 
   return (
-    <div className="site-shell" id="top">
+    <AppFrame current="opportunities">
+      <div className="site-shell" id="top">
       <OpportunityHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main className="opportunities-page" id="feed">
         <div className="container opportunities-layout">
@@ -274,6 +275,7 @@ export default function Opportunities() {
       </main>
       <CompactFooter />
       <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} />
-    </div>
+      </div>
+    </AppFrame>
   );
 }

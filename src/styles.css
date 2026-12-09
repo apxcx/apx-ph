@@ -406,3 +406,34 @@ img { display: block; max-width: 100%; }
   .detail-actions { flex-wrap: wrap; }
   .detail-action { flex: 1 0 auto; justify-content: center; }
 }
+
+
+/* Persistent application navigation rail */
+.app-frame { min-height: 100vh; background: #f4f5f7; }
+.app-content { min-height: 100vh; margin-left: 92px; border-radius: 30px 0 0 30px; background: var(--paper); }
+.app-rail { position: fixed; z-index: 30; inset: 0 auto 0 0; width: 92px; display: flex; flex-direction: column; align-items: center; padding: 28px 10px 20px; color: var(--ink); background: #f4f5f7; }
+.rail-brand { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.13em; }
+.rail-brand span { transform: translateY(-1px); }
+.rail-avatar { width: 40px; height: 40px; margin-top: 38px; object-fit: cover; border: 3px solid #e2e5e8; border-radius: 50%; filter: saturate(0.72); }
+.rail-nav { width: 100%; display: grid; gap: 7px; margin-top: 27px; }
+.rail-item { width: 100%; min-height: 63px; display: grid; justify-items: center; align-content: center; gap: 4px; padding: 6px 2px; border: 0; border-radius: 13px; color: #4d535a; background: transparent; font-size: 9px; line-height: 1.1; text-align: center; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
+.rail-item:hover { color: var(--ink); transform: translateY(-1px); }
+.rail-icon { width: 36px; height: 33px; display: grid; position: relative; place-items: center; border-radius: 9px; transition: color 180ms ease, background 180ms ease; }
+.rail-item.is-active .rail-icon { color: var(--ink); background: #dfe3e8; }
+.rail-item:not(.is-active):hover .rail-icon { background: #e8ebee; }
+.rail-label { max-width: 83px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-utilities { width: 100%; display: grid; gap: 7px; margin-top: auto; }
+.rail-item--utility { min-height: 58px; }
+.rail-icon--badge i { position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border: 2px solid #f4f5f7; border-radius: 50%; background: #e65b5b; }
+
+@media (max-width: 620px) {
+  .app-content { margin-left: 78px; border-radius: 22px 0 0 22px; }
+  .app-rail { width: 78px; padding: 21px 7px 15px; }
+  .rail-brand { width: 42px; height: 42px; border-radius: 12px; font-size: 17px; }
+  .rail-avatar { width: 35px; height: 35px; margin-top: 25px; }
+  .rail-nav { gap: 4px; margin-top: 20px; }
+  .rail-item { min-height: 58px; font-size: 8px; }
+  .rail-icon { width: 32px; height: 30px; }
+  .rail-icon svg { width: 20px; height: 20px; }
+  .rail-item--utility { min-height: 53px; }
+}

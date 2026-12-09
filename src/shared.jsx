@@ -23,6 +23,15 @@ export function Icon({ name, size = 18, strokeWidth = 1.8 }) {
     bookmark: <path d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5v16L12 17l-5.5 3.5v-16Z" />,
     send: <path d="m21 3-7.2 18-3.4-7.4L3 10.2 21 3ZM10.4 13.6 21 3" />,
     paperclip: <path d="m20.5 11.4-8 8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.6 3.6 0 0 1 5.1 5.1l-8.2 8.2a2.1 2.1 0 0 1-3-3l7.5-7.5" />,
+    search: <><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></>,
+    home: <path d="m4 10 8-6 8 6v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5V10ZM9 21v-6h6v6" />,
+    messages: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-14.5Z" /><path d="M8 8h8M8 11.5h5" /></>,
+    trend: <><path d="M4 17 10 11l4 3 6-7" /><path d="M15 7h5v5" /></>,
+    briefcase: <><rect x="3.5" y="7" width="17" height="12" rx="2" /><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3.5 11h17M10 11v2h4v-2" /></>,
+    dollar: <><path d="M12 3v18M16 7.2c-.8-1-2.1-1.7-3.8-1.7-2.3 0-3.7 1.3-3.7 3 0 4.8 7.5 2.2 7.5 6.8 0 1.8-1.5 3.2-3.9 3.2-1.8 0-3.3-.7-4.2-1.9" /></>,
+    uma: <><circle cx="12" cy="7" r="3" /><circle cx="17" cy="10" r="3" /><circle cx="17" cy="16" r="3" /><circle cx="12" cy="19" r="3" /><circle cx="7" cy="16" r="3" /><circle cx="7" cy="10" r="3" /><circle cx="12" cy="13" r="2.4" /></>,
+    bell: <><path d="M6 17.5h12l-1.4-2.1V10a4.6 4.6 0 0 0-9.2 0v5.4L6 17.5Z" /><path d="M10 20h4" /></>,
+    help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.6 2.6 0 1 1 4.6 1.7c-.9 1-2.1 1.2-2.1 2.8M12 16.7h.01" /></>,
     instagram: <><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.5" /><path d="M17.4 6.7h.01" /></>,
     dribbble: <><circle cx="12" cy="12" r="8.5" /><path d="M5.2 8.1c4.2 2.5 8.6 2.7 13.5 1.3M7.1 18.1c2.9-3 7-4.4 12.3-3.9M9.1 3.9c2.8 3.4 4.5 7.7 5.1 12.8" /></>,
     linkedin: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 10v6M8 7.5v.01M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10v6" /></>
@@ -54,6 +63,45 @@ export function PageSwitcher({ current }) {
       <button className={current === 'opportunities' ? 'is-active' : ''} type="button" onClick={() => navigate('/opportunities')}>Opportunities</button>
     </nav>
   );
+}
+
+const railItems = [
+  { key: 'search', label: 'Search', icon: 'search' },
+  { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
+  { key: 'messages', label: 'Messages', icon: 'messages' },
+  { key: 'opportunities', label: 'Opportunities', icon: 'trend', path: '/opportunities' },
+  { key: 'contracts', label: 'Contracts', icon: 'briefcase' },
+  { key: 'finances', label: 'Finances', icon: 'dollar' },
+  { key: 'uma', label: 'Uma', icon: 'uma' }
+];
+
+export function AppRail({ current }) {
+  const handleClick = (item) => {
+    if (item.path) navigate(item.path);
+  };
+
+  return (
+    <aside className="app-rail" aria-label="Application navigation">
+      <div className="rail-brand" aria-label="APX.ph"><span>up</span></div>
+      <img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" />
+      <nav className="rail-nav" aria-label="Primary navigation">
+        {railItems.map((item) => (
+          <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined}>
+            <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
+            <span className="rail-label">{item.label}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="rail-utilities">
+        <button className="rail-item rail-item--utility" type="button" aria-label="Notifications"><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
+        <button className="rail-item rail-item--utility" type="button" aria-label="Help"><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
+      </div>
+    </aside>
+  );
+}
+
+export function AppFrame({ current, children }) {
+  return <div className="app-frame"><AppRail current={current} /><div className="app-content">{children}</div></div>;
 }
 
 export function CompactFooter() {
