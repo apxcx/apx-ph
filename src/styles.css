@@ -208,7 +208,7 @@ img { display: block; max-width: 100%; }
 .footer-links button:hover { color: white; }
 
 /* Opportunities feed */
-.opportunities-page { padding: 60px 0 72px; background: var(--canvas); }
+.opportunities-page { padding: 44px 0 72px; background: var(--canvas); }
 .opportunities-layout { width: min(1320px, calc(100% - 56px)); display: grid; grid-template-columns: minmax(0, 1fr) 250px; justify-content: stretch; align-items: start; gap: 36px; }
 .opp-right-rail { position: sticky; top: 20px; display: grid; align-content: start; gap: 30px; }
 .opp-sidebar { position: static; }
