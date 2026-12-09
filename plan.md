@@ -21,3 +21,7 @@ The extracted live tokens, typography, and CSS-built logo construction are recor
 ## Vertical brand document
 
 Brand Guidelines is now a scrolling five-chapter document rather than a single board. A sticky dark intro and contents index sits on the left, while the right column moves through Typography, Color Palette, Logo Guidelines, Imagery & Photography, and Brand Elements. Each chapter has a full-width editorial heading, a dedicated content area, and its own internal sub-sections; the sticky toolbar keeps the surface toggle and copy feedback available throughout the scroll. The former board modules were reorganized into these chapters, and a new imagery chapter adds photography principles, a hero image, treatment guidance, and a three-image crop strip.
+
+## Homepage spacing alignment
+
+The Opportunities layout now follows the same container rhythm as Profile: a 72px total side gutter at desktop widths, 40px below 940px, and 32px below 620px. This matches Profile's measured 36px left/right gutters at 1280px instead of the previous 28px homepage gutter, while preserving the wider feed and right utility rail.

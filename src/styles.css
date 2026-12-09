@@ -203,7 +203,7 @@ img { display: block; max-width: 100%; }
 
 /* Opportunities feed */
 .opportunities-page { padding: 44px 0 72px; background: var(--canvas); }
-.opportunities-layout { width: min(1320px, calc(100% - 56px)); display: grid; grid-template-columns: minmax(0, 1fr) 250px; justify-content: stretch; align-items: start; gap: 36px; }
+.opportunities-layout { width: min(1320px, calc(100% - 72px)); display: grid; grid-template-columns: minmax(0, 1fr) 250px; justify-content: stretch; align-items: start; gap: 36px; }
 .opp-right-rail { position: sticky; top: 20px; display: grid; align-content: start; gap: 30px; }
 .opp-sidebar { position: static; }
 .sidebar-block { display: grid; gap: 4px; }
@@ -343,11 +343,11 @@ img { display: block; max-width: 100%; }
 .detail-disclaimer { margin: 16px 0 0; color: var(--muted-2); font-size: 9px; line-height: 1.5; text-align: center; }
 
 @media (max-width: 1000px) {
-  .opportunities-layout { width: calc(100% - 40px); grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; }
+  .opportunities-layout { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; }
 }
 
 @media (max-width: 760px) {
-  .opportunities-layout { width: calc(100% - 32px); display: block; }
+  .opportunities-layout { width: calc(100% - 40px); display: block; }
   .opp-right-rail { position: static; display: grid; gap: 22px; margin-top: 22px; }
   .opp-sidebar--filters { position: static; display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
   .opp-sidebar--filters::-webkit-scrollbar { display: none; }
@@ -1650,4 +1650,12 @@ body, .app-frame { color: #111211; background: #f8f8f4; font-family: Arial, "Hel
   .brand-doc-imagery-hero { min-height: 330px; }
   .brand-doc-imagery-hero figcaption strong { font-size: 20px; }
   .brand-doc-elements-grid .brand-signage-stage, .brand-doc-elements-grid .brand-stationery-stage, .brand-doc-elements-grid .brand-mockup-stage { min-height: 250px; }
+}
+
+@media (max-width: 940px) {
+  .opportunities-layout { width: calc(100% - 40px); }
+}
+
+@media (max-width: 620px) {
+  .opportunities-layout { width: calc(100% - 32px); }
 }
