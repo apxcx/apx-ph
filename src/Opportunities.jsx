@@ -184,7 +184,7 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments
   return (
     <div className="detail-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside className="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <div className="detail-topbar"><span className="detail-kicker">Opportunity detail</span><button className="drawer-close" type="button" onClick={onClose} aria-label="Close opportunity details"><Icon name="close" size={19} /></button></div>
+        <div className="detail-topbar"><span className="detail-kicker">Opportunity detail</span><div className="detail-topbar-actions"><a className="detail-open-window" href={window.location.href} target="_blank" rel="noreferrer">Open job in a new window <Icon name="external" size={13} /></a><button className="drawer-close" type="button" onClick={onClose} aria-label="Close opportunity details"><Icon name="close" size={19} /></button></div></div>
         <div className="detail-scroll">
           <div className="detail-client"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.client} <i>·</i> {post.clientMeta.split('·')[0]}</span></div><span className="client-verified"><Icon name="check" size={12} /> Member</span></div>
           <h2 id="detail-title">{post.title}</h2>
