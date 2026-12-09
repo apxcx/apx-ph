@@ -131,7 +131,7 @@ function UserAvatar({ user, size = 'normal' }) {
 
 function FilterSidebar({ activeCategory, setActiveCategory, savedOnly, setSavedOnly, posts }) {
   return (
-    <aside className="opp-sidebar opp-sidebar--left" aria-label="Opportunity filters">
+    <aside className="opp-sidebar opp-sidebar--filters" aria-label="Opportunity filters">
       <div className="sidebar-block">
         <span className="sidebar-label">Explore</span>
         <button className={`filter-item ${activeCategory === 'All opportunities' && !savedOnly ? 'is-active' : ''}`} type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}><span className="filter-icon filter-icon--ink">✦</span> All opportunities</button>
@@ -149,7 +149,7 @@ function FilterSidebar({ activeCategory, setActiveCategory, savedOnly, setSavedO
 function SavedSidebar({ posts, onSelect }) {
   const savedPosts = posts.filter((post) => post.bookmarked);
   return (
-    <aside className="opp-sidebar opp-sidebar--right" id="saved" aria-label="Saved opportunities">
+    <aside className="opp-sidebar opp-sidebar--saved" id="saved" aria-label="Saved opportunities">
       <div className="saved-heading"><span className="sidebar-label">Your saves</span><Icon name="bookmark" size={15} /></div>
       {savedPosts.length === 0 ? (
         <div className="saved-empty"><span className="saved-empty-mark">＋</span><p>Bookmark an opportunity to keep it close.</p></div>
@@ -259,19 +259,17 @@ export default function Opportunities() {
     <div className="site-shell" id="top">
       <OpportunityHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main className="opportunities-page" id="feed">
-        <section className="container opportunity-intro">
-          <div><span className="section-kicker">05 / community board</span><h1>Opportunities<span className="title-dot">.</span></h1><p>Thoughtful work, open calls, and the next good collaboration.</p></div>
-          <div className="intro-meta"><span className="live-dot" /> <span>Placeholder feed · updated just now</span></div>
-        </section>
         <div className="container opportunities-layout">
-          <FilterSidebar activeCategory={activeCategory} setActiveCategory={setActiveCategory} savedOnly={savedOnly} setSavedOnly={setSavedOnly} posts={posts} />
           <section className="opportunity-feed" aria-label="Opportunities feed">
             <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><button type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}>Clear filters ↗</button></div>
             <div className="share-card"><UserAvatar user={{ name: 'You', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80' }} /><button type="button" onClick={() => setSelectedPostId('op-01')}>Share an opportunity with the community…</button><span className="share-icon"><Icon name="paperclip" size={16} /></span></div>
             {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>No saved opportunities yet</h2><p>Use the bookmark control on any post to keep it close.</p><button type="button" onClick={() => setSavedOnly(false)}>Browse all opportunities</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> All posts, users, and interactions are placeholder content for prototype review.</div>
           </section>
-          <SavedSidebar posts={posts} onSelect={(post) => setSelectedPostId(post.id)} />
+          <div className="opp-right-rail">
+            <FilterSidebar activeCategory={activeCategory} setActiveCategory={setActiveCategory} savedOnly={savedOnly} setSavedOnly={setSavedOnly} posts={posts} />
+            <SavedSidebar posts={posts} onSelect={(post) => setSelectedPostId(post.id)} />
+          </div>
         </div>
       </main>
       <CompactFooter />
