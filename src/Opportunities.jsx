@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 
-const opportunitySeed = [
+export const opportunitySeed = [
   {
     id: 'op-01',
     author: { name: 'Maya Chen', role: 'Community member', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80' },
@@ -184,7 +184,7 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments
   return (
     <div className="detail-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside className="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <div className="detail-topbar"><span className="detail-kicker">Opportunity detail</span><div className="detail-topbar-actions"><a className="detail-open-window" href={window.location.href} target="_blank" rel="noreferrer">Open job in a new window <Icon name="external" size={13} /></a><button className="drawer-close" type="button" onClick={onClose} aria-label="Close opportunity details"><Icon name="close" size={19} /></button></div></div>
+        <div className="detail-topbar"><span className="detail-kicker">Opportunity detail</span><div className="detail-topbar-actions"><a className="detail-open-window" href={`/opportunities/${post.id}`} target="_blank" rel="noopener noreferrer">Open job in a new window <Icon name="external" size={13} /></a><button className="drawer-close" type="button" onClick={onClose} aria-label="Close opportunity details"><Icon name="close" size={19} /></button></div></div>
         <div className="detail-scroll">
           <div className="detail-client"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.client} <i>·</i> {post.clientMeta.split('·')[0]}</span></div><span className="client-verified"><Icon name="check" size={12} /> Member</span></div>
           <h2 id="detail-title">{post.title}</h2>
@@ -200,6 +200,39 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments
         </div>
       </aside>
     </div>
+  );
+}
+
+export function OpportunityFullPage({ opportunityId }) {
+  const post = opportunitySeed.find((item) => item.id === opportunityId) || opportunitySeed[0];
+  const [saved, setSaved] = useState(false);
+  const [proposalOpen, setProposalOpen] = useState(false);
+
+  return (
+    <AppFrame current="home">
+      <div className="site-shell full-opportunity-page" id="top">
+        <main className="container full-opportunity-main">
+          <div className="full-detail-topbar"><a href="/opportunities">← Back to opportunities</a><span>Opportunity detail</span></div>
+          <article className="full-detail-card">
+            <div className="full-detail-client"><div className="detail-client"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.client} <i>·</i> {post.clientMeta.split('·')[0]}</span></div></div><span className="client-verified"><Icon name="check" size={12} /> Member</span></div>
+            <h1>{post.title}</h1>
+            <div className="detail-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
+            <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Community feed</small></div></div>
+            <div className="full-detail-grid">
+              <div>
+                <section className="detail-section"><span className="detail-section-label">About the opportunity</span><p>{post.description} This is placeholder copy for a fuller client brief so the detail view can be evaluated as an Upwork-style listing.</p></section>
+                <section className="detail-section"><span className="detail-section-label">Scope of work</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></section>
+                <section className="detail-section"><span className="detail-section-label">Skills and experience</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></section>
+                <section className="detail-section"><span className="detail-section-label">Reference attachment</span><div className="full-detail-attachment"><img src={post.image} alt="Placeholder opportunity reference" /><div><strong>{post.attachmentLabel}</strong><span>{post.attachmentMeta}</span></div></div></section>
+              </div>
+              <aside className="full-detail-side"><div className="full-detail-side-card"><span className="detail-section-label">About the client</span><strong>{post.client}</strong><p>{post.clientMeta}</p><span className="client-status"><i /> Active community member</span></div><div className="full-detail-side-card"><span className="detail-section-label">Community activity</span><div className="full-detail-comments">{post.comments.length ? post.comments.map((comment) => <div key={comment.author}><strong>{comment.author}</strong><span>{comment.text}</span><small>{comment.time}</small></div>) : <p>No comments yet. Be the first to respond.</p>}</div></div></aside>
+            </div>
+            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save opportunity'}</button>{!proposalOpen ? <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Apply / Submit proposal <Icon name="arrowRight" size={16} /></button> : <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); setProposalOpen(false); }}><div className="proposal-heading"><span>Mock proposal</span><span>Local only</span></div><textarea rows="5" placeholder="Write a short introduction and outline how you could help…" /><button className="apply-button" type="submit">Send proposal <Icon name="send" size={15} /></button></form>}</div>
+          </article>
+        </main>
+        <CompactFooter />
+      </div>
+    </AppFrame>
   );
 }
 

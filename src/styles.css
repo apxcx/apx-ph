@@ -224,6 +224,36 @@ img { display: block; max-width: 100%; }
 .utility-sample span:not(.utility-sample-icon) { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .utility-sample small { color: var(--muted-2); font-size: 9px; white-space: nowrap; }
 .utility-placeholder-note { margin-top: 38px; color: var(--muted-2); font-size: 10px; }
+.full-opportunity-page { min-height: 100vh; background: var(--canvas); }
+.full-opportunity-main { width: min(1100px, calc(100% - 56px)); margin-left: 132px; padding: 44px 0 72px; }
+.full-detail-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 19px; color: var(--muted-2); font-size: 10px; }
+.full-detail-topbar a:hover { color: var(--ink); }
+.full-detail-card { padding: 38px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--shadow-soft); }
+.full-detail-client { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.full-detail-card > h1 { max-width: 850px; margin: 31px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(40px, 5vw, 70px); line-height: .96; letter-spacing: -.085em; }
+.full-detail-card > .detail-tags { margin-top: 21px; }
+.full-detail-card > .detail-metrics { max-width: 760px; margin-top: 30px; }
+.full-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; margin-top: 26px; }
+.full-detail-grid .detail-section { padding-top: 28px; }
+.full-detail-side { display: grid; align-content: start; gap: 12px; }
+.full-detail-side-card { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--canvas); }
+.full-detail-side-card > strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; letter-spacing: -.04em; }
+.full-detail-side-card > p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.client-status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 9px; }
+.client-status i { width: 6px; height: 6px; border-radius: 50%; background: #8df0ae; }
+.full-detail-attachment { display: flex; align-items: center; gap: 13px; margin-top: 13px; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--canvas); }
+.full-detail-attachment img { width: 92px; height: 62px; object-fit: cover; border-radius: 8px; }
+.full-detail-attachment div { display: grid; gap: 5px; }
+.full-detail-attachment strong { font-size: 11px; }
+.full-detail-attachment span { color: var(--muted-2); font-size: 9px; }
+.full-detail-comments { display: grid; gap: 13px; }
+.full-detail-comments > div { display: grid; gap: 4px; }
+.full-detail-comments strong { font-size: 10px; }
+.full-detail-comments span, .full-detail-comments p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.full-detail-comments small { color: var(--muted-2); font-size: 9px; }
+.full-detail-actions { display: flex; align-items: center; gap: 10px; margin-top: 34px; padding-top: 19px; border-top: 1px solid var(--line); }
+.full-detail-actions .apply-button { width: auto; margin-top: 0; margin-left: auto; padding-inline: 22px; }
+.full-detail-actions .proposal-form { width: 100%; margin-top: 0; }
 .opp-right-rail { position: sticky; top: 20px; display: grid; align-content: start; gap: 30px; }
 .opp-sidebar { position: static; }
 .sidebar-block { display: grid; gap: 4px; }
@@ -368,11 +398,19 @@ img { display: block; max-width: 100%; }
 @media (max-width: 1000px) {
   .opportunities-page { padding-top: 36px; }
   .opportunities-layout { width: calc(100% - 40px); grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; margin-left: auto; margin-right: auto; }
+  .full-opportunity-main { width: calc(100% - 40px); margin-left: auto; margin-right: auto; }
 }
 
 @media (max-width: 760px) {
   .opportunities-page { padding-top: 24px; }
   .opportunities-layout { width: calc(100% - 32px); display: block; margin-left: auto; margin-right: auto; }
+  .full-opportunity-main { width: calc(100% - 32px); padding-top: 24px; }
+  .full-detail-card { padding: 22px; }
+  .full-detail-card > h1 { font-size: 39px; }
+  .full-detail-grid { grid-template-columns: 1fr; gap: 0; }
+  .full-detail-side { grid-row: 1; }
+  .full-detail-actions { align-items: stretch; flex-direction: column; }
+  .full-detail-actions .apply-button { width: 100%; margin-left: 0; }
   .detail-drawer { width: 100%; }
   .opp-right-rail { position: static; display: grid; gap: 22px; margin-top: 22px; }
   .opp-sidebar--filters { position: static; display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
