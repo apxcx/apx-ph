@@ -1443,7 +1443,7 @@ body, .app-frame { color: #111211; background: #f8f8f4; font-family: Arial, "Hel
 .brand-doc-page { padding: 24px; background: #eceee8; }
 .brand-doc { width: min(1500px, 100%); min-height: calc(100vh - 48px); display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; overflow: visible; }
 .brand-doc-intro { position: sticky; top: 24px; height: calc(100vh - 48px); min-height: 680px; overflow-y: auto; }
-.brand-doc-intro .brand-board-title h1 { font-size: clamp(40px, 3.7vw, 52px); }
+.brand-doc-intro .brand-board-title h1 { font-size: clamp(37px, 3.7vw, 49px); }
 .brand-doc-intro .brand-board-summary { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(248,248,244,0.18); }
 .brand-doc-intro .brand-board-footer { margin-top: auto; }
 
@@ -1614,7 +1614,7 @@ body, .app-frame { color: #111211; background: #f8f8f4; font-family: Arial, "Hel
 @media (max-width: 720px) {
   .brand-doc-page { padding: 14px; }
   .brand-doc-intro { padding: 24px; }
-  .brand-doc-intro .brand-board-title h1 { font-size: 42px; }
+  .brand-doc-intro .brand-board-title h1 { font-size: 39px; }
   .brand-doc-nav { grid-template-columns: 1fr; }
   .brand-doc-toolbar { flex-wrap: wrap; gap: 10px; padding: 13px 18px; }
   .brand-doc-heading h2 { font-size: 48px; }
