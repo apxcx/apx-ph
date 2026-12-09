@@ -3,3 +3,7 @@
 - [x] Build a three-pane Messages workspace matching the reference template with conversation list, thread, details/activity panels, local search/filter selection, and local message composition.
 - [x] Build a Contracts workspace using the same three-pane template with contract list, contract detail, milestones, activity, terms, payments, and responsive behavior.
 - [x] Hide the global footer on Messages and Contracts so those views use the full viewport height.
+
+- [x] Remove the Uma rail item and add a Brand Guidelines destination at `/brand-guidelines` with a full brand-system page for color, typography, principles, and components.
+- [x] Add a clickable Login utility at the bottom of the rail below Notifications and Help, with a local placeholder sign-in dialog.
+- [x] Widen the Opportunities feed column and reduce excess left-side spacing while preserving the two-column feed and right utility rail.

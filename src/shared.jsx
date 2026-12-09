@@ -42,7 +42,8 @@ export function Icon({ name, size = 18, strokeWidth = 1.8 }) {
     trend: <><path d="M4 17 10 11l4 3 6-7" /><path d="M15 7h5v5" /></>,
     briefcase: <><rect x="3.5" y="7" width="17" height="12" rx="2" /><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3.5 11h17M10 11v2h4v-2" /></>,
     dollar: <><path d="M12 3v18M16 7.2c-.8-1-2.1-1.7-3.8-1.7-2.3 0-3.7 1.3-3.7 3 0 4.8 7.5 2.2 7.5 6.8 0 1.8-1.5 3.2-3.9 3.2-1.8 0-3.3-.7-4.2-1.9" /></>,
-    uma: <><circle cx="12" cy="7" r="3" /><circle cx="17" cy="10" r="3" /><circle cx="17" cy="16" r="3" /><circle cx="12" cy="19" r="3" /><circle cx="7" cy="16" r="3" /><circle cx="7" cy="10" r="3" /><circle cx="12" cy="13" r="2.4" /></>,
+    brand: <><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="9" cy="9" r="2" /><path d="M4.5 16.5 10 11l3.5 3.5 2-2 4 4" /></>,
+    login: <><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14" /><path d="M10 16l4-4-4-4M14 12H3" /></>,
     bell: <><path d="M6 17.5h12l-1.4-2.1V10a4.6 4.6 0 0 0-9.2 0v5.4L6 17.5Z" /><path d="M10 20h4" /></>,
     help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.6 2.6 0 1 1 4.6 1.7c-.9 1-2.1 1.2-2.1 2.8M12 16.7h.01" /></>,
     instagram: <><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.5" /><path d="M17.4 6.7h.01" /></>,
@@ -74,31 +75,36 @@ const railItems = [
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
   { key: 'finances', label: 'Finances', icon: 'dollar' },
-  { key: 'uma', label: 'Uma', icon: 'uma' }
+  { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' }
 ];
 
 export function AppRail({ current }) {
+  const [loginOpen, setLoginOpen] = React.useState(false);
   const handleClick = (item) => {
     if (item.path) navigate(item.path);
   };
 
   return (
-    <aside className="app-rail" aria-label="Application navigation">
-      <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span>up</span></button>
-      <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
-      <nav className="rail-nav" aria-label="Primary navigation">
-        {railItems.map((item) => (
-          <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined}>
-            <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
-            <span className="rail-label">{item.label}</span>
-          </button>
-        ))}
-      </nav>
-      <div className="rail-utilities">
-        <button className="rail-item rail-item--utility" type="button" aria-label="Notifications"><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
-        <button className="rail-item rail-item--utility" type="button" aria-label="Help"><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
-      </div>
-    </aside>
+    <>
+      <aside className="app-rail" aria-label="Application navigation">
+        <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span>up</span></button>
+        <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
+        <nav className="rail-nav" aria-label="Primary navigation">
+          {railItems.map((item) => (
+            <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
+              <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
+              <span className="rail-label">{item.label}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="rail-utilities">
+          <button className="rail-item rail-item--utility" type="button" aria-label="Notifications"><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
+          <button className="rail-item rail-item--utility" type="button" aria-label="Help"><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
+          <button className="rail-item rail-item--utility" type="button" aria-label="Login" onClick={() => setLoginOpen(true)}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Login</span></button>
+        </div>
+      </aside>
+      {loginOpen && <div className="rail-login-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLoginOpen(false); }}><form className="rail-login-card" onSubmit={(event) => { event.preventDefault(); setLoginOpen(false); }}><button className="rail-login-close" type="button" onClick={() => setLoginOpen(false)} aria-label="Close login"><Icon name="close" size={17} /></button><span className="rail-login-mark">up</span><span className="rail-login-kicker">Welcome back</span><h2>Login to APX.ph</h2><p>Use a placeholder account to continue exploring the prototype.</p><label>Email address<input type="email" placeholder="you@example.com" required /></label><button className="rail-login-submit" type="submit">Continue <Icon name="arrowRight" size={15} /></button><small>UI prototype only. No account is created or authenticated.</small></form></div>}
+    </>
   );
 }
 

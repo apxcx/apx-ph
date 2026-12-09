@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import Opportunities from './Opportunities.jsx';
+import BrandGuidelines from './BrandGuidelines.jsx';
 import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import './styles.css';
 
@@ -16,6 +17,7 @@ function Router() {
 
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
+  if (path.startsWith('/brand-guidelines')) return <BrandGuidelines />;
   if (path.startsWith('/profile')) return <App />;
   return <Opportunities />;
 }
