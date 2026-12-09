@@ -75,7 +75,8 @@ img { display: block; max-width: 100%; }
 .line-arrow { color: var(--ink); font-size: 19px; }
 
 .services-section { padding: 90px 0 78px; }
-.profile-topbar ~ main .services-section { width: min(1210px, calc(100% - 40px)); margin-left: 132px; }
+.profile-topbar ~ main .services-section { width: min(1210px, calc(100% - 40px)); margin-left: 132px; padding-top: 74px; }
+.profile-topbar ~ main .section-topline h2 { font-size: 52px; }
 .section-kicker { display: block; color: var(--muted-2); }
 .section-topline h2 { margin: 14px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(34px, 4.3vw, 63px); line-height: 0.92; letter-spacing: -0.085em; }
 .title-dot { color: var(--coral); }
@@ -164,7 +165,7 @@ img { display: block; max-width: 100%; }
   .container { width: min(100% - 40px, 720px); }
   .profile-topbar { width: min(100% - 40px, 720px); margin-left: auto; margin-right: auto; }
   .profile-grid { width: min(100% - 40px, 720px); grid-template-columns: 1fr 1fr; margin-top: 36px; margin-left: auto; margin-right: auto; }
-  .profile-topbar ~ main .services-section { width: min(100% - 40px, 720px); margin-left: auto; margin-right: auto; }
+  .profile-topbar ~ main .services-section { width: min(100% - 40px, 720px); margin-left: auto; margin-right: auto; padding-top: 59px; }
   .profile-grid .card-surface { min-height: 400px; }
   .profile-photo-card { grid-row: span 2; min-height: 530px; }
   .profile-photo-card img { min-height: 530px; }
