@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Brand, CompactFooter, Icon, PageSwitcher } from './shared.jsx';
+import { Brand, CompactFooter, Icon } from './shared.jsx';
 
 const profileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
@@ -93,7 +93,6 @@ function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <Brand />
-          <PageSwitcher current="profile" />
           <div className="topbar-actions">
             <button className="utility-button" type="button" aria-label="Change language"><Icon name="globe" size={17} /></button>
             <button className="utility-button utility-button--spark" type="button" aria-label="View highlights"><Icon name="sparkle" size={17} /></button>
@@ -106,7 +105,6 @@ function App() {
         {menuOpen && (
           <div className="mobile-menu container">
             <a href="#profile" onClick={() => setMenuOpen(false)}>Profile</a>
-            <a href="/opportunities" onClick={() => setMenuOpen(false)}>Opportunities</a>
             <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
             <a href="#reviews" onClick={() => setMenuOpen(false)}>Reviews</a>
             <a href="#footer" onClick={() => setMenuOpen(false)}>About APX</a>
