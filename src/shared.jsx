@@ -74,7 +74,6 @@ const railItems = [
   { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
-  { key: 'finances', label: 'Finances', icon: 'dollar', path: '/finances' },
   { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' }
 ];
 

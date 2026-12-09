@@ -1720,7 +1720,7 @@ body, .app-frame { color: #111211; background: #f8f8f4; font-family: Arial, "Hel
 .contracts-list-filters button.is-active { color: var(--ink); border-color: #cfd4d8; background: #fff; }
 
 
-/* Finances, Notifications, and Help placeholders */
+/* Notifications and Help placeholders */
 .placeholder-page { min-height: 100vh; padding: 64px 0; background: var(--canvas); }
 .placeholder-layout { width: min(1050px, calc(100% - 72px)); min-height: calc(100vh - 128px); display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 70px; margin: 0 auto; }
 .placeholder-hero { max-width: 420px; }

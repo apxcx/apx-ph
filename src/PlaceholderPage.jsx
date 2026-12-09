@@ -2,14 +2,6 @@ import { useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
 
 const pageContent = {
-  finances: {
-    icon: 'dollar',
-    kicker: '04 / money workspace',
-    title: 'Finances',
-    description: 'A clear home for earnings, pending payments, and financial activity will live here.',
-    stats: [['Available balance', '$0.00'], ['Pending', '$0.00'], ['This month', '$0.00']],
-    rows: ['Payments and withdrawals', 'Invoices and receipts', 'Tax documents']
-  },
   notifications: {
     icon: 'bell',
     kicker: '05 / updates',
@@ -68,6 +60,5 @@ function PlaceholderPage({ type }) {
   );
 }
 
-export function FinancesPage() { return <PlaceholderPage type="finances" />; }
 export function NotificationsPage() { return <PlaceholderPage type="notifications" />; }
 export function HelpPage() { return <PlaceholderPage type="help" />; }
