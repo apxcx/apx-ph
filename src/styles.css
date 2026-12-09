@@ -8,7 +8,7 @@
   --muted-2: #a3a7ab;
   --line: #e8eaec;
   --tile: #f4f5f5;
-  --coral: #f29d8f;
+  --coral: #cff628;
   --lilac: #e7e1f4;
   --sage: #dce7dc;
   --butter: #f4e6ab;
@@ -643,7 +643,7 @@ img { display: block; max-width: 100%; }
 .color-swatch { height: 142px; border-radius: 11px; }
 .swatch--canvas { background: #f8f9fa; border: 1px solid #e9ebed; }
 .swatch--ink { background: #18191b; }
-.swatch--coral { background: #f29d8f; }
+.swatch--lime { background: #cff628; }
 .swatch--lilac { background: #e7e1f4; }
 .color-card-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 13px 4px 4px; }
 .color-card-meta strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; letter-spacing: -0.04em; }

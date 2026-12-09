@@ -3,7 +3,7 @@ import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 const colors = [
   { name: 'Canvas', value: '#F8F9FA', role: 'Quiet space', className: 'swatch--canvas' },
   { name: 'Ink', value: '#18191B', role: 'Primary text', className: 'swatch--ink' },
-  { name: 'Coral', value: '#F29D8F', role: 'Signature accent', className: 'swatch--coral' },
+  { name: 'Lime', value: '#CFF628', role: 'Signature accent', className: 'swatch--lime' },
   { name: 'Lilac', value: '#E7E1F4', role: 'Soft highlight', className: 'swatch--lilac' }
 ];
 
