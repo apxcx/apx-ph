@@ -7,3 +7,7 @@
 - [x] Remove the Uma rail item and add a Brand Guidelines destination at `/brand-guidelines` with a full brand-system page for color, typography, principles, and components.
 - [x] Add a clickable Login utility at the bottom of the rail below Notifications and Help, with a local placeholder sign-in dialog.
 - [x] Widen the Opportunities feed column and reduce excess left-side spacing while preserving the two-column feed and right utility rail.
+
+- [x] Increase the Profile top spacing to 64px and apply the same shared offset to Opportunities for consistent vertical alignment.
+- [x] Reduce Messages to a clean placeholder screen with no detailed inbox layout and no footer.
+- [x] Rebuild Contracts as a footer-free two-column master-detail view with selectable Contract 1–4 items and dynamically updating details.

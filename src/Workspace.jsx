@@ -1,298 +1,327 @@
-import { useMemo, useState } from 'react';
-import { AppFrame, Icon } from './shared.jsx';
+import { useState } from 'react';
+import { AppFrame, Icon, navigate } from './shared.jsx';
 
-const messageSeed = [
+const contracts = [
   {
-    id: 'm1',
-    initials: 'AA',
-    name: 'Aldrey John Arellano, Appen',
-    role: 'Appen',
-    project: 'ACC120| Poliwag Batch ...',
-    projectLong: 'ACC120| Poliwag Batch 2 Arabic - Audio Transcription Project - High V...',
-    preview: 'You: Thank you for the in...',
-    date: '10/21/26',
-    time: '11:38 AM local time',
-    unread: true,
-    favorite: true,
-    tone: 'gray',
-    thread: [
-      {
-        date: 'Wednesday, Oct 21',
-        messages: [
-          { author: 'Aldrey John Arellano', initials: 'AA', time: '2:52 AM', tone: 'gray', paragraphs: ['Hi Philippe Soriano,', 'Your profile looks like a great match for ACC120| Poliwag Batch 2 Arabic - Audio Transcription Project - High Volume so I wanted to invite you to submit a proposal to work with an Enterprise client. It won’t cost you any Connects and increases your chance of winning the work.', 'Not interested? Do you know someone who might be perfect for the project? When you decline the invite, you’ll have the option to refer them. It’s quick and won’t affect your profile.', 'If you have any questions, contact the client directly through Upwork Messages.', 'Best of luck!', 'AJ Arellano\nLifted, an Upwork company, Talent Specialist'] },
-          { author: 'Philippe Soriano', initials: 'PS', time: '2:52 AM', tone: 'photo', paragraphs: ['Thank you for the invite. This is quite an interesting role and happy to apply for this.'] }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'm2',
-    initials: 'UA',
-    name: 'Upwork Administrator, Proc...',
-    role: 'Upwork',
-    project: 'Automation COE Wordp...',
-    preview: 'Contract ended',
-    date: '5/13/23',
-    time: '9:12 AM local time',
-    unread: false,
-    favorite: false,
-    tone: 'gray',
-    thread: [{ date: 'May 13, 2023', messages: [{ author: 'Upwork Administrator', initials: 'UA', time: '9:12 AM', tone: 'gray', paragraphs: ['Your contract has ended. Thank you for the thoughtful work on the Automation COE WordPress project.', 'You can still view the contract details and any files shared in the workspace.'] }] }]
-  },
-  {
-    id: 'm3',
-    initials: 'AC',
-    name: 'Automation COE Wordpres...',
-    role: 'William',
-    project: 'Great news -- yo...',
-    preview: 'William: Great news -- yo...',
-    date: '11/16/22',
-    time: '4:20 PM local time',
-    unread: false,
-    favorite: true,
+    id: 'contract-1',
+    label: 'Contract 1',
+    client: 'Placeholder Studio',
+    title: 'Editorial website design and build',
+    initials: 'PS',
     tone: 'photo',
-    thread: [{ date: 'November 16, 2022', messages: [{ author: 'William', initials: 'W', time: '4:20 PM', tone: 'photo', paragraphs: ['Great news -- your final milestone has been approved.', 'It was a pleasure working together. I’ll keep you in mind for the next phase.'] }] }]
-  }
-];
-
-const contractSeed = [
-  {
-    id: 'c1',
-    initials: 'AA',
-    name: 'Aldrey John Arellano',
-    client: 'Appen',
-    title: 'ACC120| Poliwag Batch 2 Arabic - Audio Transcription',
-    preview: 'Audio transcription project',
-    date: 'Oct 21, 2026',
     status: 'Active',
-    rate: '$25.00 / hr',
-    contractId: 'CT-1042',
-    start: 'Oct 21, 2026',
-    end: 'Nov 18, 2026',
-    hours: '12 of 20 hrs',
-    progress: 62,
-    category: 'Audio Transcription',
-    tone: 'gray',
-    description: 'A high-volume Arabic audio transcription engagement supporting a batch review and quality pass. The contract includes weekly milestone check-ins and a final delivery review.',
+    statusKey: 'active',
+    rate: '$1,800 fixed',
+    contractId: 'APX-2401',
+    start: 'Oct 12, 2026',
+    due: 'Nov 30, 2026',
+    progress: 64,
+    category: 'Web Design',
+    description: 'A calm, editorial website for a small independent studio. The engagement covers the content structure, visual direction, responsive homepage, and a thoughtful launch handoff.',
+    scope: [
+      'Shape the site structure and page hierarchy',
+      'Create the visual direction, type, and image system',
+      'Build the responsive homepage and a reusable page template'
+    ],
     milestones: [
-      { label: 'Kickoff and file handoff', date: 'Oct 21', state: 'complete' },
-      { label: 'First batch review', date: 'Oct 28', state: 'complete' },
-      { label: 'Final delivery and approval', date: 'Nov 18', state: 'pending' }
+      { label: 'Discovery and content outline', date: 'Oct 18', state: 'complete' },
+      { label: 'Visual direction review', date: 'Nov 04', state: 'complete' },
+      { label: 'Responsive build and handoff', date: 'Nov 30', state: 'pending' }
+    ],
+    terms: [
+      { label: 'Contract type', value: 'Fixed price' },
+      { label: 'Payment', value: 'Milestone based' },
+      { label: 'Revision rounds', value: '2 included' }
+    ],
+    payments: [
+      { label: 'Approved', value: '$1,150.00' },
+      { label: 'Next milestone', value: '$650.00' }
     ],
     activity: [
-      { label: 'Contract offer', detail: 'Accepted Oct 21', state: 'complete' },
-      { label: 'Work in progress', detail: '12 hours logged', state: 'complete' },
-      { label: 'Final approval', detail: 'Due Nov 18', state: 'pending' }
+      { label: 'Contract started', detail: 'Oct 12, 2026', state: 'complete' },
+      { label: 'Second milestone approved', detail: 'Nov 04, 2026', state: 'complete' },
+      { label: 'Final handoff', detail: 'Due Nov 30, 2026', state: 'pending' }
     ]
   },
   {
-    id: 'c2',
-    initials: 'UA',
-    name: 'Upwork Administrator',
-    client: 'Upwork',
-    title: 'Automation COE WordPress support',
-    preview: 'Completed contract',
-    date: 'May 13, 2023',
+    id: 'contract-2',
+    label: 'Contract 2',
+    client: 'Northline Tools',
+    title: 'Product launch content partner',
+    initials: 'NT',
+    tone: 'gray',
+    status: 'In review',
+    statusKey: 'review',
+    rate: '$95 / hr',
+    contractId: 'APX-2388',
+    start: 'Nov 02, 2026',
+    due: 'Dec 18, 2026',
+    progress: 42,
+    category: 'Marketing',
+    description: 'A focused launch partnership for a small product team. The work turns the product story into a clear content set, a lightweight channel plan, and a launch sequence that feels human instead of noisy.',
+    scope: [
+      'Clarify the product story and audience promise',
+      'Build a small content set for web, email, and social',
+      'Create a launch sequence with owners and timing'
+    ],
+    milestones: [
+      { label: 'Positioning workshop', date: 'Nov 08', state: 'complete' },
+      { label: 'Content draft review', date: 'Nov 26', state: 'pending' },
+      { label: 'Launch sequence handoff', date: 'Dec 18', state: 'pending' }
+    ],
+    terms: [
+      { label: 'Contract type', value: 'Hourly' },
+      { label: 'Weekly limit', value: '12 hours' },
+      { label: 'Billing cycle', value: 'Weekly' }
+    ],
+    payments: [
+      { label: 'In review', value: '$1,140.00' },
+      { label: 'Next invoice', value: 'Dec 02, 2026' }
+    ],
+    activity: [
+      { label: 'Contract started', detail: 'Nov 02, 2026', state: 'complete' },
+      { label: 'Positioning approved', detail: 'Nov 08, 2026', state: 'complete' },
+      { label: 'Content review', detail: 'Due Nov 26, 2026', state: 'pending' }
+    ]
+  },
+  {
+    id: 'contract-3',
+    label: 'Contract 3',
+    client: 'Field Notes',
+    title: 'Member journey research sprint',
+    initials: 'FN',
+    tone: 'gray',
     status: 'Completed',
-    rate: '$18.00 / hr',
-    contractId: 'CT-0831',
-    start: 'Mar 02, 2023',
-    end: 'May 13, 2023',
-    hours: '38 of 40 hrs',
+    statusKey: 'completed',
+    rate: '$2,400 fixed',
+    contractId: 'APX-2260',
+    start: 'Aug 19, 2026',
+    due: 'Sep 30, 2026',
     progress: 100,
-    category: 'Development',
-    tone: 'gray',
-    description: 'A completed WordPress support engagement covering site maintenance, small improvements, and documentation for the Automation COE team.',
+    category: 'Consulting',
+    description: 'A short research sprint to understand the member journey, identify the points that create friction, and leave the team with a prioritized set of next moves.',
+    scope: [
+      'Audit the current member journey and touchpoints',
+      'Interview six members and synthesize the patterns',
+      'Present a prioritized experience roadmap'
+    ],
     milestones: [
-      { label: 'Discovery and access', date: 'Mar 02', state: 'complete' },
-      { label: 'Improvement sprint', date: 'Apr 10', state: 'complete' },
-      { label: 'Handoff and final review', date: 'May 13', state: 'complete' }
+      { label: 'Research plan', date: 'Aug 24', state: 'complete' },
+      { label: 'Member interviews', date: 'Sep 12', state: 'complete' },
+      { label: 'Final roadmap presentation', date: 'Sep 30', state: 'complete' }
+    ],
+    terms: [
+      { label: 'Contract type', value: 'Fixed price' },
+      { label: 'Payment', value: 'Paid in full' },
+      { label: 'Final files', value: 'Delivered' }
+    ],
+    payments: [
+      { label: 'Paid to date', value: '$2,400.00' },
+      { label: 'Balance', value: '$0.00' }
     ],
     activity: [
-      { label: 'Contract started', detail: 'Mar 02, 2023', state: 'complete' },
-      { label: 'Milestones approved', detail: '3 of 3', state: 'complete' },
-      { label: 'Contract ended', detail: 'May 13, 2023', state: 'complete' }
+      { label: 'Contract started', detail: 'Aug 19, 2026', state: 'complete' },
+      { label: 'Research delivered', detail: 'Sep 30, 2026', state: 'complete' },
+      { label: 'Contract closed', detail: 'Oct 02, 2026', state: 'complete' }
     ]
   },
   {
-    id: 'c3',
-    initials: 'AC',
-    name: 'Automation COE',
-    client: 'William',
-    title: 'Design support for a small internal toolkit',
-    preview: 'Awaiting milestone',
-    date: 'Nov 16, 2022',
-    status: 'Pending',
-    rate: '$30.00 / hr',
-    contractId: 'CT-0714',
-    start: 'Nov 16, 2022',
-    end: 'Dec 12, 2022',
-    hours: '0 of 15 hrs',
-    progress: 12,
-    category: 'Product design',
+    id: 'contract-4',
+    label: 'Contract 4',
+    client: 'Small Hours',
+    title: 'Brand identity exploration',
+    initials: 'SH',
     tone: 'photo',
-    description: 'A short design engagement for a small internal toolkit, with a focus on clear navigation, compact cards, and a lightweight handoff for the engineering team.',
+    status: 'Draft',
+    statusKey: 'draft',
+    rate: '$1,200 fixed',
+    contractId: 'APX-2412',
+    start: 'Not started',
+    due: 'Jan 15, 2027',
+    progress: 12,
+    category: 'Brand Design',
+    description: 'An early-stage identity engagement for a new community project. The scope is still being shaped around a monogram, a restrained color system, and a small set of launch-ready brand applications.',
+    scope: [
+      'Explore the monogram and core mark',
+      'Build a restrained color and type system',
+      'Prepare a small set of launch applications'
+    ],
     milestones: [
-      { label: 'Brief and alignment', date: 'Nov 16', state: 'complete' },
-      { label: 'First design pass', date: 'Nov 24', state: 'pending' },
-      { label: 'Final handoff', date: 'Dec 12', state: 'pending' }
+      { label: 'Brief alignment', date: 'Dec 08', state: 'complete' },
+      { label: 'First direction review', date: 'Dec 20', state: 'pending' },
+      { label: 'Final identity handoff', date: 'Jan 15', state: 'pending' }
+    ],
+    terms: [
+      { label: 'Contract type', value: 'Fixed price' },
+      { label: 'Payment', value: 'Not started' },
+      { label: 'Revision rounds', value: '2 included' }
+    ],
+    payments: [
+      { label: 'Deposit', value: '$0.00' },
+      { label: 'Proposed total', value: '$1,200.00' }
     ],
     activity: [
-      { label: 'Offer sent', detail: 'Awaiting acceptance', state: 'pending' },
-      { label: 'Contract starts', detail: 'After acceptance', state: 'pending' },
-      { label: 'First milestone', detail: 'Nov 24', state: 'pending' }
+      { label: 'Draft created', detail: 'Dec 05, 2026', state: 'complete' },
+      { label: 'Awaiting client review', detail: 'Not started', state: 'pending' },
+      { label: 'Project kickoff', detail: 'After approval', state: 'pending' }
     ]
   }
 ];
 
-function InitialsAvatar({ initials, tone = 'gray', size = 'normal' }) {
-  return <span className={`workspace-avatar workspace-avatar--${tone} workspace-avatar--${size}`}>{initials}</span>;
-}
-
-function WorkspaceHeader({ title, searchOpen, setSearchOpen, search, setSearch, onMore }) {
-  return (
-    <div className="workspace-header">
-      <div className="workspace-title-row"><h1>{title}</h1><div className="workspace-heading-actions"><button className="workspace-icon-button" type="button" onClick={() => setSearchOpen((value) => !value)} aria-label={`Search ${title.toLowerCase()}`}><Icon name="search" size={19} /></button><button className="workspace-icon-button" type="button" onClick={onMore} aria-label="More options"><Icon name="more" size={20} /></button></div></div>
-      {searchOpen && <label className="workspace-search"><Icon name="search" size={15} /><input autoFocus value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Search ${title.toLowerCase()}…`} aria-label={`Search ${title.toLowerCase()}`} /></label>}
-    </div>
-  );
-}
-
-function WorkspaceFilterRow({ filters, active, onChange }) {
-  return <div className="workspace-filter-row"><button className="workspace-filter-icon" type="button" aria-label="Filter list"><Icon name="filter" size={18} /></button>{filters.map((filter) => <button className={`workspace-filter ${active === filter ? 'is-active' : ''}`} type="button" key={filter} onClick={() => onChange(filter)}>{filter}</button>)}</div>;
-}
-
-function WorkspaceRightCard({ title, icon, open, onToggle, children }) {
-  return (
-    <section className={`workspace-detail-card ${open ? 'is-open' : ''}`}>
-      <button className="workspace-detail-heading" type="button" onClick={onToggle} aria-expanded={open}><span><Icon name={icon} size={18} />{title}</span><Icon name="chevron" size={16} /></button>
-      {open && <div className="workspace-detail-body">{children}</div>}
-    </section>
-  );
-}
-
-function ActivityTimeline({ items }) {
-  return <div className="activity-timeline">{items.map((item, index) => <div className={`activity-item activity-item--${item.state}`} key={item.label}><span className="activity-marker"><Icon name={item.state === 'complete' ? 'checkCircle' : 'clock'} size={16} /></span><div><strong>{item.label}</strong><span>{item.detail}</span></div>{index < items.length - 1 && <i />}</div>)}</div>;
+function ContractAvatar({ initials, tone }) {
+  return <span className={`contract-avatar contract-avatar--${tone}`}>{initials}</span>;
 }
 
 function MessagesPage() {
-  const [conversations, setConversations] = useState(messageSeed);
-  const [selectedId, setSelectedId] = useState('m1');
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [search, setSearch] = useState('');
-  const [draft, setDraft] = useState('');
-  const [openPanels, setOpenPanels] = useState({ activity: true, search: false, people: false, files: false });
-
-  const selected = conversations.find((conversation) => conversation.id === selectedId) || conversations[0];
-  const visibleConversations = useMemo(() => conversations.filter((conversation) => {
-    const matchesFilter = activeFilter === 'All' || (activeFilter === 'Unread' && conversation.unread) || (activeFilter === 'Favorites' && conversation.favorite);
-    const term = search.toLowerCase();
-    return matchesFilter && (!term || `${conversation.name} ${conversation.project}`.toLowerCase().includes(term));
-  }), [conversations, activeFilter, search]);
-
-  const sendMessage = () => {
-    if (!draft.trim()) return;
-    setConversations((current) => current.map((conversation) => {
-      if (conversation.id !== selected.id) return conversation;
-      const thread = [...conversation.thread];
-      const lastGroup = thread[thread.length - 1];
-      thread[thread.length - 1] = { ...lastGroup, messages: [...lastGroup.messages, { author: 'Philippe Soriano', initials: 'PS', time: 'Just now', tone: 'photo', paragraphs: [draft.trim()] }] };
-      return { ...conversation, preview: `You: ${draft.trim().slice(0, 22)}${draft.trim().length > 22 ? '...' : ''}`, thread };
-    }));
-    setDraft('');
-  };
-
-  const togglePanel = (key) => setOpenPanels((current) => ({ ...current, [key]: !current[key] }));
-
   return (
     <AppFrame current="messages">
-      <div className="workspace-page" id="top">
-        <div className="workspace-shell">
-          <section className="workspace-left" aria-label="Messages list">
-            <WorkspaceHeader title="Messages" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} onMore={() => setSearchOpen(true)} />
-            <WorkspaceFilterRow filters={['Unread', 'Favorites']} active={activeFilter} onChange={(filter) => setActiveFilter(activeFilter === filter ? 'All' : filter)} />
-            <div className="workspace-list">
-              {visibleConversations.length === 0 ? <div className="workspace-empty">No conversations match this filter.</div> : visibleConversations.map((conversation, index) => (
-                <button className={`conversation-item ${selected.id === conversation.id ? 'is-active' : ''}`} type="button" key={conversation.id} onClick={() => { setSelectedId(conversation.id); setConversations((current) => current.map((item) => item.id === conversation.id ? { ...item, unread: false } : item)); }}>
-                  <span className="conversation-avatar-wrap"><InitialsAvatar initials={conversation.initials} tone={conversation.tone} />{conversation.unread && <i className="unread-dot" />}</span>
-                  <span className="conversation-content"><span className="conversation-top"><strong>{conversation.name}</strong><time>{conversation.date}</time></span><span className="conversation-project">{conversation.project}</span><span className="conversation-preview">{conversation.preview}</span></span>
-                  {index === 0 && <span className="conversation-chevron">›</span>}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="workspace-center" aria-label={`Conversation with ${selected.name}`}>
-            <header className="thread-header"><div className="thread-heading"><h2>{selected.name}</h2><button className="workspace-icon-button" type="button" aria-label="Conversation options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> {selected.time}</span><span className="thread-project"><Icon name="briefcase" size={14} /> {selected.projectLong}</span><div className="thread-tool-buttons"><button type="button" aria-label="Video call"><Icon name="video" size={19} /></button><button type="button" aria-label="Share screen"><Icon name="screen" size={19} /><i /></button><button type="button" aria-label="Documents"><Icon name="document" size={19} /></button></div></div></header>
-            <div className="message-scroll">
-              {selected.thread.map((group) => <div className="message-group" key={group.date}><div className="message-date"><span>{group.date}</span></div>{group.messages.map((message, index) => <div className="message-row" key={`${message.author}-${message.time}-${index}`}><InitialsAvatar initials={message.initials} tone={message.tone} size="small" /><div className="message-content"><div className="message-author"><strong>{message.author}</strong><time>{message.time}</time></div>{message.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}{message.author === 'Aldrey John Arellano' && index === 0 && <button className="message-link" type="button">View proposal <Icon name="external" size={14} /></button>}</div></div>)}</div>)}
-            </div>
-            <div className="message-composer"><textarea rows="2" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Send a message..." aria-label="Message text" /><div className="composer-bottom"><div className="composer-tools"><button type="button" aria-label="Add attachment"><Icon name="paperclip" size={18} /></button><button type="button" aria-label="Add emoji"><Icon name="smile" size={18} /></button><button type="button" aria-label="Add a file"><Icon name="file" size={18} /></button></div><div className="composer-send"><button className="composer-settings" type="button" aria-label="Message settings"><Icon name="settings" size={17} /></button><button className="composer-send-button" type="button" onClick={sendMessage} aria-label="Send message"><Icon name="send" size={18} /></button></div></div></div>
-          </section>
-
-          <aside className="workspace-right" aria-label="Conversation details">
-            <div className="workspace-right-top"><button className="workspace-icon-button" type="button" onClick={() => setSelectedId('m1')} aria-label="Reset conversation"><Icon name="close" size={19} /></button></div>
-            <div className="details-profile"><InitialsAvatar initials={selected.initials} tone={selected.tone} size="large" /><h3>{selected.name.split(',')[0]}</h3><p><Icon name="briefcase" size={14} /> {selected.role}</p><p><Icon name="clock" size={14} /> {selected.time}</p>{selected.id === 'm1' && <button className="view-proposal-button" type="button"><Icon name="external" size={15} /> View proposal</button>}</div>
-            <WorkspaceRightCard title="Activity timeline" icon="clock" open={openPanels.activity} onToggle={() => togglePanel('activity')}><ActivityTimeline items={[{ label: 'Proposal submitted', detail: 'Oct 21', state: 'complete' }, { label: 'Contract offer', detail: 'Awaiting offer from client', state: 'pending' }, { label: 'Offer acceptance', detail: 'Not started', state: 'pending' }, { label: 'Contract starts', detail: 'Not started', state: 'pending' }]} /></WorkspaceRightCard>
-            <WorkspaceRightCard title="Search messages" icon="search" open={openPanels.search} onToggle={() => togglePanel('search')}><p className="workspace-detail-note">Search the current conversation for a project detail, file, or next step.</p></WorkspaceRightCard>
-            <WorkspaceRightCard title="People" icon="people" open={openPanels.people} onToggle={() => togglePanel('people')}><div className="people-list"><div><InitialsAvatar initials={selected.initials} tone={selected.tone} size="small" /><span><strong>{selected.name.split(',')[0]}</strong><small>Client</small></span></div><div><InitialsAvatar initials="PS" tone="photo" size="small" /><span><strong>Philippe Soriano</strong><small>You</small></span></div></div></WorkspaceRightCard>
-            <WorkspaceRightCard title="Files and links" icon="paperclip" open={openPanels.files} onToggle={() => togglePanel('files')}><div className="files-list"><button type="button"><Icon name="document" size={15} /> Project brief.pdf</button><button type="button"><Icon name="external" size={15} /> Proposal link</button></div></WorkspaceRightCard>
-          </aside>
-        </div>
-      </div>
+      <main className="messages-placeholder-page">
+        <section className="messages-placeholder-card" aria-labelledby="messages-placeholder-title">
+          <span className="messages-placeholder-icon"><Icon name="messages" size={28} /></span>
+          <span className="section-kicker">Messages workspace</span>
+          <h1 id="messages-placeholder-title">Messages are<br /><em>coming soon.</em></h1>
+          <p>This is a placeholder screen for the community inbox. The final Messages experience will live here later, without the detailed reference layout for now.</p>
+          <div className="messages-placeholder-actions">
+            <button className="messages-placeholder-button" type="button" onClick={() => navigate('/contracts')}>View contracts <Icon name="arrowRight" size={16} /></button>
+            <span>Placeholder screen only</span>
+          </div>
+          <div className="messages-placeholder-note"><span /> No conversations or account data are connected.</div>
+        </section>
+      </main>
     </AppFrame>
   );
 }
 
 function ContractsPage() {
-  const [contracts] = useState(contractSeed);
-  const [selectedId, setSelectedId] = useState('c1');
-  const [activeFilter, setActiveFilter] = useState('Active');
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [search, setSearch] = useState('');
-  const [openPanels, setOpenPanels] = useState({ activity: true, terms: false, payments: false, files: false });
+  const [selectedId, setSelectedId] = useState(contracts[0].id);
   const selected = contracts.find((contract) => contract.id === selectedId) || contracts[0];
-  const visibleContracts = useMemo(() => contracts.filter((contract) => {
-    const matchesFilter = activeFilter === 'All' || contract.status === activeFilter;
-    const term = search.toLowerCase();
-    return matchesFilter && (!term || `${contract.name} ${contract.title}`.toLowerCase().includes(term));
-  }), [contracts, activeFilter, search]);
-  const togglePanel = (key) => setOpenPanels((current) => ({ ...current, [key]: !current[key] }));
 
   return (
     <AppFrame current="contracts">
-      <div className="workspace-page" id="top">
-        <div className="workspace-shell">
-          <section className="workspace-left" aria-label="Contracts list">
-            <WorkspaceHeader title="Contracts" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} onMore={() => setSearchOpen(true)} />
-            <WorkspaceFilterRow filters={['Active', 'Completed']} active={activeFilter} onChange={(filter) => setActiveFilter(activeFilter === filter ? 'All' : filter)} />
-            <div className="workspace-list">
-              {visibleContracts.length === 0 ? <div className="workspace-empty">No contracts match this filter.</div> : visibleContracts.map((contract, index) => <button className={`conversation-item contract-list-item ${selected.id === contract.id ? 'is-active' : ''}`} type="button" key={contract.id} onClick={() => setSelectedId(contract.id)}><span className="conversation-avatar-wrap"><InitialsAvatar initials={contract.initials} tone={contract.tone} /></span><span className="conversation-content"><span className="conversation-top"><strong>{contract.name}</strong><time>{contract.date}</time></span><span className="conversation-project">{contract.title}</span><span className="conversation-preview"><span className={`contract-status contract-status--${contract.status.toLowerCase()}`}>{contract.status}</span> {contract.rate}</span></span>{index === 0 && <span className="conversation-chevron">›</span>}</button>)}
-            </div>
-          </section>
+      <main className="contracts-page" id="top">
+        <div className="contracts-shell">
+          <aside className="contracts-list-panel" aria-label="Contract list">
+            <header className="contracts-list-header">
+              <span className="section-kicker">Community workspace</span>
+              <h1>Contracts<span className="title-dot">.</span></h1>
+              <p>{contracts.length} placeholder contracts</p>
+            </header>
 
-          <section className="workspace-center contract-center" aria-label={`Contract ${selected.title}`}>
-            <header className="thread-header"><div className="thread-heading"><div><h2>{selected.title}</h2><p className="contract-header-sub"><span className={`contract-status contract-status--${selected.status.toLowerCase()}`}>{selected.status}</span> {selected.client} <i>·</i> {selected.contractId}</p></div><button className="workspace-icon-button" type="button" aria-label="Contract options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> Started {selected.start}</span><span className="thread-project"><Icon name="briefcase" size={14} /> {selected.category}</span><div className="thread-tool-buttons"><button type="button" aria-label="Video call"><Icon name="video" size={19} /></button><button type="button" aria-label="Documents"><Icon name="document" size={19} /></button></div></div></header>
-            <div className="contract-scroll">
-              <div className="contract-summary-grid"><div><span>Contract value</span><strong>{selected.rate}</strong><small>Hourly rate</small></div><div><span>Hours logged</span><strong>{selected.hours}</strong><small>This contract</small></div><div><span>Progress</span><strong>{selected.progress}%</strong><small>Estimated</small></div></div>
-              <div className="contract-section"><span className="contract-section-label">Overview</span><p>{selected.description}</p><div className="contract-progress"><span style={{ width: `${selected.progress}%` }} /></div></div>
-              <div className="contract-section"><span className="contract-section-label">Milestones</span><div className="milestone-list">{selected.milestones.map((milestone) => <div className="milestone-item" key={milestone.label}><span className={`milestone-icon milestone-icon--${milestone.state}`}><Icon name={milestone.state === 'complete' ? 'check' : 'clock'} size={14} /></span><div><strong>{milestone.label}</strong><span>{milestone.date} · {milestone.state === 'complete' ? 'Approved' : 'Upcoming'}</span></div></div>)}</div></div>
-              <div className="contract-actions"><button className="apply-button" type="button"><Icon name="briefcase" size={16} /> View contract <Icon name="arrowRight" size={16} /></button><button className="contract-secondary-button" type="button"><Icon name="document" size={16} /> Download summary</button></div>
-              <p className="workspace-detail-note contract-note">Placeholder contract data for prototype review. No contract actions are sent or stored.</p>
+            <div className="contracts-list">
+              {contracts.map((contract) => (
+                <button
+                  className={`contracts-list-item ${selected.id === contract.id ? 'is-active' : ''}`}
+                  type="button"
+                  key={contract.id}
+                  onClick={() => setSelectedId(contract.id)}
+                  aria-pressed={selected.id === contract.id}
+                >
+                  <span className="contracts-list-top">
+                    <span className="contracts-list-label">{contract.label}</span>
+                    <span className={`contracts-status contracts-status--${contract.statusKey}`}>{contract.status}</span>
+                  </span>
+                  <span className="contracts-list-title">{contract.title}</span>
+                  <span className="contracts-list-client">{contract.client}</span>
+                  <span className="contracts-list-meta"><span>{contract.rate}</span><span>Due {contract.due}</span></span>
+                </button>
+              ))}
             </div>
-          </section>
 
-          <aside className="workspace-right" aria-label="Contract details">
-            <div className="workspace-right-top"><button className="workspace-icon-button" type="button" onClick={() => setSelectedId('c1')} aria-label="Reset contract"><Icon name="close" size={19} /></button></div>
-            <div className="details-profile"><InitialsAvatar initials={selected.initials} tone={selected.tone} size="large" /><h3>{selected.name}</h3><p><Icon name="briefcase" size={14} /> {selected.client}</p><p><Icon name="clock" size={14} /> Started {selected.start}</p><button className="view-proposal-button" type="button"><Icon name="external" size={15} /> View contract</button></div>
-            <WorkspaceRightCard title="Activity timeline" icon="clock" open={openPanels.activity} onToggle={() => togglePanel('activity')}><ActivityTimeline items={selected.activity} /></WorkspaceRightCard>
-            <WorkspaceRightCard title="Contract terms" icon="briefcase" open={openPanels.terms} onToggle={() => togglePanel('terms')}><div className="terms-list"><div><span>Contract ID</span><strong>{selected.contractId}</strong></div><div><span>Rate</span><strong>{selected.rate}</strong></div><div><span>Ends</span><strong>{selected.end}</strong></div></div></WorkspaceRightCard>
-            <WorkspaceRightCard title="Payments" icon="dollar" open={openPanels.payments} onToggle={() => togglePanel('payments')}><div className="terms-list"><div><span>Next milestone</span><strong>$450.00</strong></div><div><span>Status</span><strong>{selected.status === 'Completed' ? 'Paid' : 'Scheduled'}</strong></div></div></WorkspaceRightCard>
-            <WorkspaceRightCard title="Files and links" icon="paperclip" open={openPanels.files} onToggle={() => togglePanel('files')}><div className="files-list"><button type="button"><Icon name="document" size={15} /> Contract summary.pdf</button><button type="button"><Icon name="external" size={15} /> Project workspace</button></div></WorkspaceRightCard>
+            <div className="contracts-list-note"><span /> All contracts and details are placeholder content for prototype review.</div>
           </aside>
+
+          <section className="contracts-detail-panel" aria-label={`${selected.label} details`}>
+            <header className="contracts-detail-header">
+              <div>
+                <div className="contracts-detail-kicker">
+                  <span>{selected.label}</span>
+                  <i>·</i>
+                  <span>{selected.contractId}</span>
+                </div>
+                <h2>{selected.title}</h2>
+                <p>{selected.client} <i>·</i> {selected.category}</p>
+              </div>
+              <div className="contracts-header-actions">
+                <span className={`contracts-status contracts-status--${selected.statusKey}`}>{selected.status}</span>
+                <button className="contracts-icon-button" type="button" aria-label="Contract options"><Icon name="more" size={20} /></button>
+              </div>
+            </header>
+
+            <div className="contracts-detail-scroll" key={selected.id}>
+              <div className="contracts-summary-grid">
+                <div><span>Contract value</span><strong>{selected.rate}</strong><small>{selected.status === 'Completed' ? 'Paid in full' : 'Placeholder value'}</small></div>
+                <div><span>Timeline</span><strong>{selected.progress}%</strong><small>Estimated progress</small></div>
+                <div><span>Started</span><strong>{selected.start}</strong><small>Contract start</small></div>
+                <div><span>Due</span><strong>{selected.due}</strong><small>Final milestone</small></div>
+              </div>
+
+              <div className="contracts-detail-columns">
+                <div className="contracts-detail-main">
+                  <section className="contracts-section">
+                    <span className="contracts-section-label">Overview</span>
+                    <p>{selected.description}</p>
+                    <div className="contracts-progress"><span style={{ width: `${selected.progress}%` }} /></div>
+                  </section>
+
+                  <section className="contracts-section">
+                    <span className="contracts-section-label">Scope of work</span>
+                    <ul className="contracts-scope-list">
+                      {selected.scope.map((item) => <li key={item}><span><Icon name="check" size={13} /></span>{item}</li>)}
+                    </ul>
+                  </section>
+
+                  <section className="contracts-section">
+                    <span className="contracts-section-label">Milestones</span>
+                    <div className="contracts-milestone-list">
+                      {selected.milestones.map((milestone) => (
+                        <div className="contracts-milestone" key={milestone.label}>
+                          <span className={`contracts-milestone-icon contracts-milestone-icon--${milestone.state}`}><Icon name={milestone.state === 'complete' ? 'check' : 'clock'} size={14} /></span>
+                          <div><strong>{milestone.label}</strong><span>{milestone.date} · {milestone.state === 'complete' ? 'Approved' : 'Upcoming'}</span></div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <div className="contracts-detail-actions">
+                    <button className="contracts-primary-button" type="button">Message client <Icon name="arrowRight" size={15} /></button>
+                    <button className="contracts-secondary-button" type="button"><Icon name="document" size={15} /> Download summary</button>
+                  </div>
+                </div>
+
+                <aside className="contracts-detail-side">
+                  <section className="contracts-info-card">
+                    <div className="contracts-info-heading"><span className="contracts-section-label">Client</span><Icon name="people" size={16} /></div>
+                    <div className="contracts-client"><ContractAvatar initials={selected.initials} tone={selected.tone} /><div><strong>{selected.client}</strong><span>Community member</span></div></div>
+                  </section>
+
+                  <section className="contracts-info-card">
+                    <span className="contracts-section-label">Terms</span>
+                    <div className="contracts-info-list">{selected.terms.map((term) => <div key={term.label}><span>{term.label}</span><strong>{term.value}</strong></div>)}</div>
+                  </section>
+
+                  <section className="contracts-info-card">
+                    <div className="contracts-info-heading"><span className="contracts-section-label">Payments</span><Icon name="dollar" size={16} /></div>
+                    <div className="contracts-info-list">{selected.payments.map((payment) => <div key={payment.label}><span>{payment.label}</span><strong>{payment.value}</strong></div>)}</div>
+                  </section>
+
+                  <section className="contracts-info-card">
+                    <span className="contracts-section-label">Activity</span>
+                    <div className="contracts-activity">
+                      {selected.activity.map((item, index) => (
+                        <div className={`contracts-activity-item contracts-activity-item--${item.state}`} key={item.label}>
+                          <span className="contracts-activity-marker"><Icon name={item.state === 'complete' ? 'check' : 'clock'} size={12} /></span>
+                          <div><strong>{item.label}</strong><span>{item.detail}</span></div>
+                          {index < selected.activity.length - 1 && <i />}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </aside>
+              </div>
+            </div>
+          </section>
         </div>
-      </div>
+      </main>
     </AppFrame>
   );
 }

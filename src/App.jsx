@@ -90,7 +90,7 @@ function App() {
   return (
     <AppFrame current="profile">
       <div className="site-shell" id="top">
-      <main>
+      <main className="profile-page">
         <section className="container profile-grid" id="profile" aria-label="Member overview">
           <article className="profile-photo-card card-surface">
             <div className="photo-overlay" />
