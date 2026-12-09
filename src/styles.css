@@ -407,15 +407,15 @@ img { display: block; max-width: 100%; }
 /* Persistent application navigation rail */
 .app-frame { min-height: 100vh; background: #f4f5f7; }
 .app-content { min-height: 100vh; margin-left: 92px; border-radius: 30px 0 0 30px; background: var(--paper); }
-.app-rail { position: fixed; z-index: 30; inset: 0 auto 0 0; width: 92px; display: flex; flex-direction: column; align-items: center; padding: 28px 10px 20px; color: var(--ink); background: #f4f5f7; }
-.rail-brand { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 14px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.13em; transition: transform 180ms ease, background 180ms ease; }
+.app-rail { position: fixed; z-index: 30; inset: 0 auto 0 0; width: 92px; display: flex; flex-direction: column; align-items: center; padding: 31px 10px 20px; color: var(--ink); background: #f4f5f7; }
+.rail-brand { width: 58px; height: 58px; display: grid; place-items: center; border: 0; border-radius: 16px; color: white; background: #050505; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -0.13em; transition: transform 180ms ease, background 180ms ease; }
 .rail-brand:hover { background: #272a2d; transform: translateY(-2px); }
 .rail-brand span { transform: translateY(-1px); }
-.rail-avatar-button { width: 48px; height: 48px; display: grid; place-items: center; margin-top: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; transition: background 180ms ease; }
+.rail-avatar-button { width: 48px; height: 48px; display: grid; place-items: center; margin-top: 50px; padding: 0; border: 0; border-radius: 50%; background: transparent; transition: background 180ms ease; }
 .rail-avatar-button:hover, .rail-avatar-button.is-active { background: #dfe3e8; }
 .rail-avatar { width: 40px; height: 40px; margin-top: 0; object-fit: cover; border: 3px solid #e2e5e8; border-radius: 50%; filter: saturate(0.72); }
-.rail-nav { width: 100%; display: grid; gap: 7px; margin-top: 27px; }
-.rail-item { width: 100%; min-height: 63px; display: grid; justify-items: center; align-content: center; gap: 4px; padding: 6px 2px; border: 0; border-radius: 13px; color: #4d535a; background: transparent; font-size: 9px; line-height: 1.1; text-align: center; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
+.rail-nav { width: 100%; display: grid; gap: 7px; margin-top: 44px; }
+.rail-item { width: 100%; min-height: 80px; display: grid; justify-items: center; align-content: center; gap: 4px; padding: 6px 2px; border: 0; border-radius: 13px; color: #4d535a; background: transparent; font-size: 9px; line-height: 1.1; text-align: center; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
 .rail-item:hover { color: var(--ink); transform: translateY(-1px); }
 .rail-icon { width: 36px; height: 33px; display: grid; position: relative; place-items: center; border-radius: 9px; transition: color 180ms ease, background 180ms ease; }
 .rail-item.is-active .rail-icon { color: var(--ink); background: #dfe3e8; }
