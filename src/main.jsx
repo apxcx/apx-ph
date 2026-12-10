@@ -6,6 +6,7 @@ import BrandGuidelines from './BrandGuidelines.jsx';
 import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 import LoginPage from './Login.jsx';
+import { supabase } from './supabase.js';
 import './styles.css';
 
 function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
@@ -32,22 +33,34 @@ function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
 
 function Router() {
   const [path, setPath] = useState(window.location.pathname);
-  const [authenticated, setAuthenticated] = useState(() => window.localStorage.getItem('apxph-authenticated') === 'true');
+  const [authenticated, setAuthenticated] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
     const handlePopState = () => setPath(window.location.pathname);
-    const handleLogout = () => {
-      window.localStorage.removeItem('apxph-authenticated');
-      setAuthenticated(false);
-      setPath('/login');
-    };
+    let mounted = true;
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!mounted) return;
+      setAuthenticated(Boolean(session));
+      setAuthLoading(false);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      setAuthenticated(Boolean(session));
+      if (!session && window.location.pathname !== '/login') {
+        window.history.replaceState({}, '', '/login');
+        setPath('/login');
+      }
+    });
     window.addEventListener('popstate', handlePopState);
-    window.addEventListener('apx-logout', handleLogout);
     return () => {
+      mounted = false;
       window.removeEventListener('popstate', handlePopState);
-      window.removeEventListener('apx-logout', handleLogout);
+      subscription.unsubscribe();
     };
   }, []);
+
+  if (authLoading) return <div className="auth-loading">Checking your APX.ph session…</div>;
 
   if (path === '/login') {
     if (authenticated) {
@@ -55,7 +68,6 @@ function Router() {
       return <Opportunities />;
     }
     return <LoginPage onSuccess={() => {
-      window.localStorage.setItem('apxph-authenticated', 'true');
       setAuthenticated(true);
       window.history.replaceState({}, '', '/opportunities');
       setPath('/opportunities');
@@ -63,7 +75,6 @@ function Router() {
   }
 
   if (!authenticated) return <LoginPage onSuccess={() => {
-    window.localStorage.setItem('apxph-authenticated', 'true');
     setAuthenticated(true);
     window.history.replaceState({}, '', '/opportunities');
     setPath('/opportunities');

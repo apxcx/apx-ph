@@ -1,18 +1,30 @@
 import React, { useState } from 'react';
 import { Icon } from './shared.jsx';
+import { supabase } from './supabase.js';
 
 export default function LoginPage({ onSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (!email.trim() || !password.trim()) {
       setError('Enter an email address and password to continue.');
       return;
     }
     setError('');
+    setLoading(true);
+    const { error: authError } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password
+    });
+    setLoading(false);
+    if (authError) {
+      setError(authError.message === 'Invalid login credentials' ? 'The email or password is incorrect.' : authError.message);
+      return;
+    }
     onSuccess();
   };
 
@@ -27,7 +39,7 @@ export default function LoginPage({ onSuccess }) {
           <h1>Good work<br /><em>starts here</em><span className="title-dot">.</span></h1>
           <p>A calm, practical space for people, opportunities, and the thoughtful conversations between them.</p>
         </div>
-        <div className="login-visual-footer"><span><i /> Frontend prototype</span><span>APX.ph</span></div>
+        <div className="login-visual-footer"><span><i /> Community workspace</span><span>APX.ph</span></div>
       </section>
 
       <section className="login-panel" aria-label="Sign in to APX.ph">
@@ -39,9 +51,9 @@ export default function LoginPage({ onSuccess }) {
             <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" autoComplete="current-password" required /></label>
             {error && <p className="login-error" role="alert">{error}</p>}
-            <button className="login-submit" type="submit">Continue to APX.ph <Icon name="arrowRight" size={16} /></button>
+            <button className="login-submit" type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Continue to APX.ph'} {!loading && <Icon name="arrowRight" size={16} />}</button>
           </form>
-          <div className="login-note"><Icon name="checkCircle" size={15} /><span>Prototype access only. No account or password is stored on a server.</span></div>
+          <div className="login-note"><Icon name="checkCircle" size={15} /><span>Your session is securely managed by Supabase. No credentials are stored in this app.</span></div>
         </div>
         <p className="login-panel-footer">By continuing, you agree to keep this community clear, useful, and kind.</p>
       </section>
