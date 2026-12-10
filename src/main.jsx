@@ -39,6 +39,10 @@ function Router() {
   useEffect(() => {
     const handlePopState = () => setPath(window.location.pathname);
     let mounted = true;
+    if (!supabase) {
+      setAuthLoading(false);
+      return () => { mounted = false; };
+    }
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!mounted) return;
       setAuthenticated(Boolean(session));

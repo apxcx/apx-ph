@@ -15,6 +15,10 @@ export default function LoginPage({ onSuccess }) {
       return;
     }
     setError('');
+    if (!supabase) {
+      setError('Authentication is not configured for this deployment. Please refresh after the site environment is updated.');
+      return;
+    }
     setLoading(true);
     const { error: authError } = await supabase.auth.signInWithPassword({
       email: email.trim(),
