@@ -5,6 +5,7 @@ import Opportunities, { OpportunityFullPage } from './Opportunities.jsx';
 import BrandGuidelines from './BrandGuidelines.jsx';
 import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import { AppFrame, CompactFooter, Icon } from './shared.jsx';
+import LoginPage from './Login.jsx';
 import './styles.css';
 
 function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
@@ -31,12 +32,42 @@ function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
 
 function Router() {
   const [path, setPath] = useState(window.location.pathname);
+  const [authenticated, setAuthenticated] = useState(() => window.localStorage.getItem('apxph-authenticated') === 'true');
 
   useEffect(() => {
     const handlePopState = () => setPath(window.location.pathname);
+    const handleLogout = () => {
+      window.localStorage.removeItem('apxph-authenticated');
+      setAuthenticated(false);
+      setPath('/login');
+    };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('apx-logout', handleLogout);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('apx-logout', handleLogout);
+    };
   }, []);
+
+  if (path === '/login') {
+    if (authenticated) {
+      window.history.replaceState({}, '', '/opportunities');
+      return <Opportunities />;
+    }
+    return <LoginPage onSuccess={() => {
+      window.localStorage.setItem('apxph-authenticated', 'true');
+      setAuthenticated(true);
+      window.history.replaceState({}, '', '/opportunities');
+      setPath('/opportunities');
+    }} />;
+  }
+
+  if (!authenticated) return <LoginPage onSuccess={() => {
+    window.localStorage.setItem('apxph-authenticated', 'true');
+    setAuthenticated(true);
+    window.history.replaceState({}, '', '/opportunities');
+    setPath('/opportunities');
+  }} />;
 
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;

@@ -78,9 +78,13 @@ const railItems = [
 ];
 
 export function AppRail({ current }) {
-  const [loginOpen, setLoginOpen] = React.useState(false);
   const handleClick = (item) => {
     if (item.path) navigate(item.path);
+  };
+  const handleLogout = () => {
+    window.localStorage.removeItem('apxph-authenticated');
+    window.dispatchEvent(new Event('apx-logout'));
+    navigate('/login');
   };
 
   return (
@@ -99,10 +103,9 @@ export function AppRail({ current }) {
         <div className="rail-utilities">
           <button className={`rail-item rail-item--utility ${current === 'notifications' ? 'is-active' : ''}`} type="button" aria-label="Notifications" onClick={() => navigate('/notifications')}><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
           <button className={`rail-item rail-item--utility ${current === 'help' ? 'is-active' : ''}`} type="button" aria-label="Help" onClick={() => navigate('/help')}><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
-          <button className="rail-item rail-item--utility" type="button" aria-label="Login" onClick={() => setLoginOpen(true)}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Login</span></button>
+          <button className="rail-item rail-item--utility" type="button" aria-label="Log out" onClick={handleLogout}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Logout</span></button>
         </div>
       </aside>
-      {loginOpen && <div className="rail-login-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLoginOpen(false); }}><form className="rail-login-card" onSubmit={(event) => { event.preventDefault(); setLoginOpen(false); }}><button className="rail-login-close" type="button" onClick={() => setLoginOpen(false)} aria-label="Close login"><Icon name="close" size={17} /></button><span className="rail-login-mark">APX<span>.ph</span></span><span className="rail-login-kicker">Welcome back</span><h2>Login to APX.ph</h2><p>Use a placeholder account to continue exploring the prototype.</p><label>Email address<input type="email" placeholder="you@example.com" required /></label><button className="rail-login-submit" type="submit">Continue <Icon name="arrowRight" size={15} /></button><small>UI prototype only. No account is created or authenticated.</small></form></div>}
     </>
   );
 }
