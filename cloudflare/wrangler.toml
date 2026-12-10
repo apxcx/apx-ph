@@ -1,0 +1,8 @@
+name = "apxph-user-admin"
+main = "user-admin-worker.js"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://apx.ph,http://localhost:3000"
+ADMIN_EMAILS = "admin@apx.ph"

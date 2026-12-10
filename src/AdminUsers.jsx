@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
+import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 const emptyForm = { email: '', password: '', display_name: '', role: 'profile' };
@@ -24,10 +24,13 @@ export default function AdminUsers() {
   const [form, setForm] = useState(emptyForm);
 
   const callAdmin = async (body) => {
-    if (!supabase) throw new Error('Supabase is not configured for this deployment.');
-    const { data, error: invokeError } = await supabase.functions.invoke('admin-users', { body });
-    if (invokeError) throw new Error(invokeError.message || 'The admin operation failed.');
-    if (data?.error) throw new Error(data.error);
+    const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL;
+    if (!supabase || !workerUrl) throw new Error('The Cloudflare user-management Worker is not configured for this deployment.');
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) throw new Error('Your session has expired. Please sign in again.');
+    const response = await fetch(workerUrl, { method: 'POST', headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data?.error) throw new Error(data?.error || 'The Cloudflare user-management Worker failed.');
     return data;
   };
 
@@ -125,7 +128,7 @@ export default function AdminUsers() {
                 </tbody>
               </table>
             </div>
-            <div className="admin-panel-foot"><span><i className="admin-live-dot" /> Changes are applied through a protected Supabase Edge Function.</span><button type="button" onClick={loadUsers}><Icon name="arrowRight" size={14} /> Refresh directory</button></div>
+            <div className="admin-panel-foot"><span><i className="admin-live-dot" /> Changes are applied through a protected Cloudflare Worker.</span><button type="button" onClick={loadUsers}><Icon name="arrowRight" size={14} /> Refresh directory</button></div>
           </section>
         </main>
         <CompactFooter />
