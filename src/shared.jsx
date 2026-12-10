@@ -1,4 +1,5 @@
 import React from 'react';
+import { supabase } from './supabase.js';
 
 export function navigate(path) {
   window.history.pushState({}, '', path);
@@ -81,9 +82,8 @@ export function AppRail({ current }) {
   const handleClick = (item) => {
     if (item.path) navigate(item.path);
   };
-  const handleLogout = () => {
-    window.localStorage.removeItem('apxph-authenticated');
-    window.dispatchEvent(new Event('apx-logout'));
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
     navigate('/login');
   };
 
