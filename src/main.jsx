@@ -6,6 +6,7 @@ import BrandGuidelines from './BrandGuidelines.jsx';
 import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 import LoginPage from './Login.jsx';
+import AdminUsers from './AdminUsers.jsx';
 import { supabase } from './supabase.js';
 import './styles.css';
 
@@ -34,6 +35,7 @@ function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
 function Router() {
   const [path, setPath] = useState(window.location.pathname);
   const [authenticated, setAuthenticated] = useState(false);
+  const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
@@ -46,11 +48,13 @@ function Router() {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!mounted) return;
       setAuthenticated(Boolean(session));
+      setUser(session?.user || null);
       setAuthLoading(false);
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!mounted) return;
       setAuthenticated(Boolean(session));
+      setUser(session?.user || null);
       if (!session && window.location.pathname !== '/login') {
         window.history.replaceState({}, '', '/login');
         setPath('/login');
@@ -84,6 +88,8 @@ function Router() {
     setPath('/opportunities');
   }} />;
 
+  const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin';
+  if (path.startsWith('/admin/users')) return isAdmin ? <AdminUsers /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="This workspace area is reserved for APX.ph administrators." samples={[{ icon: 'people', title: 'Protected directory', copy: 'User management is available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
   if (path.startsWith('/brand-guidelines')) return <BrandGuidelines />;

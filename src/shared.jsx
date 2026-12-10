@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 
 export function navigate(path) {
@@ -75,10 +75,19 @@ const railItems = [
   { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
-  { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' }
+  { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' },
+  { key: 'admin', label: 'Admin', icon: 'settings', path: '/admin/users' }
 ];
 
 export function AppRail({ current }) {
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    supabase?.auth.getUser().then(({ data }) => {
+      if (mounted) setIsAdmin(data.user?.email?.toLowerCase() === 'admin@apx.ph' || data.user?.app_metadata?.role === 'admin');
+    });
+    return () => { mounted = false; };
+  }, []);
   const handleClick = (item) => {
     if (item.path) navigate(item.path);
   };
@@ -93,7 +102,7 @@ export function AppRail({ current }) {
         <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-wordmark">APX<span>.ph</span></span></button>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
         <nav className="rail-nav" aria-label="Primary navigation">
-          {railItems.map((item) => (
+          {railItems.filter((item) => item.key !== 'admin' || isAdmin).map((item) => (
             <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
               <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
               <span className="rail-label">{item.label}</span>
