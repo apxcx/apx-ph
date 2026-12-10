@@ -11,7 +11,7 @@ export default function LoginPage({ onSuccess }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!email.trim() || !password.trim()) {
-      setError('Enter an email address and password to continue.');
+      setError('Enter a username or email address and password to continue.');
       return;
     }
     setError('');
@@ -20,8 +20,10 @@ export default function LoginPage({ onSuccess }) {
       return;
     }
     setLoading(true);
+    const identifier = email.trim().toLowerCase();
+    const loginEmail = identifier.includes('@') ? identifier : `${identifier}@apx.ph`;
     const { error: authError } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
+      email: loginEmail,
       password
     });
     setLoading(false);
@@ -52,7 +54,7 @@ export default function LoginPage({ onSuccess }) {
           <h2>Sign in to<br /><em>APX.ph</em></h2>
           <p className="login-intro">Enter your details to continue to your community workspace.</p>
           <form className="login-form" onSubmit={handleSubmit}>
-            <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" required /></label>
+            <label>Username or email<input type="text" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="admin or you@example.com" autoComplete="username" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" autoComplete="current-password" required /></label>
             {error && <p className="login-error" role="alert">{error}</p>}
             <button className="login-submit" type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Continue to APX.ph'} {!loading && <Icon name="arrowRight" size={16} />}</button>
