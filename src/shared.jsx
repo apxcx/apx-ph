@@ -102,8 +102,13 @@ export function AppRail({ current, collapsed, onToggle }) {
   return (
     <>
       <aside className={`app-rail ${collapsed ? 'is-collapsed' : ''}`} aria-label="Application navigation">
-        <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-wordmark">APX<span>.ph</span></span></button>
+        <div className="rail-header">
+          <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark">⌃</span><span className="rail-brand-copy"><strong>APX<span>.ph</span></strong><small>BUSINESS NETWORK</small></span></button>
+          <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
+        </div>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
+        <button className="rail-action" type="button" onClick={() => navigate('/opportunities')}><Icon name="plus" size={18} /><span className="rail-label">New opportunity</span><kbd className="rail-shortcut">N</kbd></button>
+        <span className="rail-section-label">Workspace</span>
         <nav className="rail-nav" aria-label="Primary navigation">
           {railItems.filter((item) => item.key !== 'admin' || isAdmin).map((item) => (
             <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
@@ -116,7 +121,6 @@ export function AppRail({ current, collapsed, onToggle }) {
           <button className={`rail-item rail-item--utility ${current === 'notifications' ? 'is-active' : ''}`} type="button" aria-label="Notifications" onClick={() => navigate('/notifications')}><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
           <button className={`rail-item rail-item--utility ${current === 'help' ? 'is-active' : ''}`} type="button" aria-label="Help" onClick={() => navigate('/help')}><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
           <button className="rail-item rail-item--utility" type="button" aria-label="Log out" onClick={handleLogout}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Logout</span></button>
-          <button className="rail-item rail-item--utility rail-collapse-button" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><span className="rail-icon"><Icon name="collapse" size={22} /></span><span className="rail-label">{collapsed ? 'Expand' : 'Collapse'}</span></button>
         </div>
       </aside>
     </>
