@@ -1158,3 +1158,6 @@ body { font-size: 19px; }
   .profile-page-toolbar { width: calc(100% - 32px); margin-top: 19px; }
   .profile-edit-button { padding: 9px 12px; }
 }
+
+.verified-tile--link { color: inherit; text-decoration: none; cursor: pointer; transition: border-color 180ms ease, background 180ms ease, transform 180ms ease; }
+.verified-tile--link:hover { border-color: #cfd5d8; background: #eef0f0; transform: translateY(-2px); }

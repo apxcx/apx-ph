@@ -132,13 +132,13 @@ function App({ user }) {
                 { label: 'Identity', value: displayName, detail: role },
                 { label: 'Email address', value: user?.email || 'Not provided', detail: 'Verified account' },
                 { label: 'Phone number', value: phone, detail: 'Contact detail' },
-                { label: 'Location / portfolio', value: location, detail: portfolio ? 'Portfolio link ↗' : 'No portfolio link' }
-              ].map((item) => (
-                <div className="verified-tile" key={item.label}>
-                  <span className="check-badge"><Icon name="check" size={14} /></span>
-                  <span className="verified-tile-copy"><span>{item.label}</span><strong title={item.value}>{item.value}</strong><small>{item.detail}</small></span>
-                </div>
-              ))}
+                { label: 'Location / portfolio', value: location, detail: portfolio ? 'Portfolio link ↗' : 'No portfolio link', link: portfolio }
+              ].map((item) => {
+                const tileContent = <><span className="check-badge"><Icon name="check" size={14} /></span><span className="verified-tile-copy"><span>{item.label}</span><strong title={item.value}>{item.value}</strong><small>{item.detail}</small></span></>;
+                return item.link
+                  ? <a className="verified-tile verified-tile--link" href={item.link} target="_blank" rel="noreferrer" key={item.label}>{tileContent}</a>
+                  : <div className="verified-tile" key={item.label}>{tileContent}</div>;
+              })}
             </div>
             <div className="info-footer"><span>Profile details saved to your APX.ph account.</span>{portfolio ? <a className="tiny-arrow" href={portfolio} target="_blank" rel="noreferrer" aria-label="Open portfolio">↗</a> : <span className="tiny-arrow">↗</span>}</div>
           </article>
