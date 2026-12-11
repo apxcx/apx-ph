@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
+import { defaultServices } from './profileData.js';
 
 const starterCompanies = [
   { id: 'northstar', name: 'Northstar Studio', type: 'Design & digital products', location: 'Manila, Philippines', initials: 'NS', tone: 'lilac', note: 'A small product studio helping practical businesses turn ideas into clear digital experiences.' },
@@ -8,16 +9,35 @@ const starterCompanies = [
   { id: 'atlas-works', name: 'Atlas Works', type: 'Technology services', location: 'Remote / APAC', initials: 'AW', tone: 'rose', note: 'Builders of dependable tools for distributed teams and growing communities.' }
 ];
 
+const companyReviews = [
+  { name: 'Markus L.', date: 'Aug 2026', score: '4.9', quote: 'A clear, thoughtful partner. The team made a complicated brief feel practical and easy to act on.', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' },
+  { name: 'Richard J.', date: 'Jul 2026', score: '4.8', quote: 'Clear communication, useful thinking, and a process that kept our team moving forward.', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80' },
+  { name: 'Nina K.', date: 'Jun 2026', score: '5.0', quote: 'It felt like working with people who could see both the detail and the bigger picture.', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80' },
+  { name: 'Jules A.', date: 'May 2026', score: '4.9', quote: 'Calm, responsive, and exactly the kind of practical support we needed before launch.', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80' },
+  { name: 'Sofia M.', date: 'Apr 2026', score: '4.8', quote: 'Thoughtful feedback, no ego, and a beautiful instinct for what to leave out.', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80' }
+];
+
 function CompanyMark({ company }) {
-  return company.logo ? <img className="company-mark company-mark--image" src={company.logo} alt={`${company.name} logo`} /> : <span className={`company-mark company-mark--${company.tone}`}>{company.initials}</span>;
+  return company.logo
+    ? <img className="company-mark company-mark--image" src={company.logo} alt={`${company.name} logo`} />
+    : <span className={`company-mark company-mark--${company.tone}`}>{company.initials}</span>;
 }
 
 function CompanyCard({ company, followed, onToggle }) {
   return <article className="company-card">
-    <button className="company-card-link" type="button" onClick={() => navigate(`/network/companies/${company.id}`)}><div className="company-card-top"><CompanyMark company={company} /><span className="company-card-index">{String(company.id.length).padStart(2, '0')} / COMPANY</span></div>
-    <div className="company-card-copy"><h3>{company.name}</h3><span className="company-type">{company.type}</span><span className="company-location"><Icon name="globe" size={14} /> {company.location}</span><p>{company.note}</p></div></button>
+    <button className="company-card-link" type="button" onClick={() => navigate(`/network/companies/${company.id}`)}>
+      <div className="company-card-top"><CompanyMark company={company} /><span className="company-card-index">{String(company.id.length).padStart(2, '0')} / COMPANY</span></div>
+      <div className="company-card-copy"><h3>{company.name}</h3><span className="company-type">{company.type}</span><span className="company-location"><Icon name="globe" size={14} /> {company.location}</span><p>{company.note}</p></div>
+    </button>
     <button className={`company-follow ${followed ? 'is-following' : ''}`} type="button" onClick={() => onToggle(company.id)}>{followed ? <><Icon name="check" size={15} /> Following</> : <><Icon name="plus" size={15} /> Follow</>}</button>
   </article>;
+}
+
+function RailControls({ onPrev, onNext, label }) {
+  return <div className="rail-controls" aria-label={label}>
+    <button className="icon-button icon-button--light" type="button" onClick={onPrev} aria-label="Previous"><Icon name="arrowLeft" size={17} /></button>
+    <button className="icon-button icon-button--dark" type="button" onClick={onNext} aria-label="Next"><Icon name="arrowRight" size={17} /></button>
+  </div>;
 }
 
 export default function CompaniesPage() {
@@ -41,6 +61,11 @@ export default function CompaniesPage() {
 export function CompanyProfilePage({ companyId }) {
   const [company, setCompany] = useState(null);
   const [followed, setFollowed] = useState(false);
+  const [openService, setOpenService] = useState(null);
+  const [activeReview, setActiveReview] = useState(0);
+  const servicesRail = useRef(null);
+  const reviewsRail = useRef(null);
+
   useEffect(() => {
     let companies = [];
     try { companies = JSON.parse(window.localStorage.getItem('apx-companies') || 'null') || starterCompanies; } catch { companies = starterCompanies; }
@@ -48,8 +73,12 @@ export function CompanyProfilePage({ companyId }) {
     setCompany(match || null);
     try { setFollowed(Boolean(JSON.parse(window.localStorage.getItem('apx-following') || '{}')[companyId])); } catch { setFollowed(false); }
   }, [companyId]);
+
   if (!company) return <AppFrame current="companies"><main className="company-profile-missing"><Icon name="briefcase" size={28} /><h1>Company not found</h1><button className="company-submit" type="button" onClick={() => navigate('/network/companies')}><Icon name="arrowLeft" size={16} /> Back to companies</button></main></AppFrame>;
+
   const setFollow = () => { const next = !followed; let current = {}; try { current = JSON.parse(window.localStorage.getItem('apx-following') || '{}'); } catch { current = {}; } window.localStorage.setItem('apx-following', JSON.stringify({ ...current, [company.id]: next })); setFollowed(next); };
+  const slideServices = (direction) => servicesRail.current?.scrollBy({ left: direction * 340, behavior: 'smooth' });
+  const slideReviews = (direction) => { const nextIndex = Math.max(0, Math.min(companyReviews.length - 1, activeReview + direction)); setActiveReview(nextIndex); reviewsRail.current?.scrollBy({ left: direction * 360, behavior: 'smooth' }); };
   const website = company.website || '';
   const email = company.email || '';
   const capabilities = [
@@ -57,7 +86,18 @@ export function CompanyProfilePage({ companyId }) {
     { number: '02', title: 'Partnerships', copy: 'Open to thoughtful conversations with teams and professionals doing meaningful work.' },
     { number: '03', title: 'Ways to work', copy: 'Remote-friendly collaboration with a calm, direct, and dependable process.' }
   ];
-  return <AppFrame current="companies"><div className="site-shell company-profile-page" id="top"><div className="profile-page-toolbar container"><button className="profile-edit-button" type="button" onClick={() => navigate('/network/companies')}><Icon name="arrowLeft" size={15} /> Back to companies</button></div><section className="container profile-grid" aria-label="Company overview"><article className="profile-photo-card card-surface company-profile-photo"><div className="photo-overlay" /><div className={`company-profile-mark company-mark--${company.tone}`}>{company.logo ? <img src={company.logo} alt={`${company.name} logo`} /> : company.initials}</div><div className="verified-orb" aria-label="Company profile"><Icon name="check" size={15} /></div><div className="member-badge"><span className="eyebrow">Company</span><strong>{company.name}</strong></div><div className="photo-actions"><button className={`profile-connect-button ${followed ? 'is-connected' : ''}`} type="button" onClick={setFollow}><Icon name={followed ? 'check' : 'plus'} size={14} /> {followed ? 'Following' : 'Follow'}</button></div></article><article className="info-card card-surface"><div className="card-heading-row"><div><span className="section-kicker">01 / company</span><h1>{company.name}<br /><em>Information</em></h1></div><span className="micro-label">Directory<br />Profile</span></div><div className="verified-grid">{[{ label: 'Company type', value: company.type, detail: 'Business category' }, { label: 'Location', value: company.location, detail: 'Operating location' }, { label: 'Website', value: website || 'Not provided', detail: website ? 'Open website' : 'No website link', link: website }, { label: 'Contact email', value: email || 'Not provided', detail: email ? 'Email company' : 'No email listed', link: email ? `mailto:${email}` : '' }].map((item) => { const content = <><span className="check-badge"><Icon name="check" size={14} /></span><span className="verified-tile-copy"><span>{item.label}</span><strong title={item.value}>{item.value}</strong><small>{item.detail}</small></span></>; return item.link ? <a className="verified-tile verified-tile--link" href={item.link} target="_blank" rel="noreferrer" key={item.label}>{content}</a> : <div className="verified-tile" key={item.label}>{content}</div>; })}</div><div className="info-footer"><span>Company details from the APX.ph directory.</span><span className="tiny-arrow">↗</span></div></article><article className="about-card card-surface"><div className="about-card-top"><span className="section-kicker">02 / introduction</span><span className="circle-number">02</span></div><h2>About {company.name}</h2><span className="location-pill"><span className="location-pin" /> {company.location}</span><div className="about-copy"><p>{company.note}</p><p>Connect with {company.name} to explore a useful next conversation.</p></div><div className="about-bottom"><span>APX.ph company directory</span><span className="line-arrow">→</span></div></article></section><section className="container services-section company-capabilities" aria-labelledby="company-capabilities-title"><div className="section-topline"><div><span className="section-kicker">03 / how {company.name} works</span><h2 id="company-capabilities-title">Capabilities<span className="title-dot">.</span></h2></div><span className="rail-note">Company profile</span></div><div className="company-capability-grid">{capabilities.map((item) => <article className="company-capability-card" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div></section></div></AppFrame>;
+  const companyServices = defaultServices.map((service, index) => ({ ...service, category: index === 0 ? company.type : service.category, summary: index === 0 ? `A focused way to work with ${company.name}.` : service.summary, detail: index === 0 ? company.note : service.detail }));
+
+  return <AppFrame current="companies"><div className="site-shell company-profile-page" id="top"><main>
+    <div className="profile-page-toolbar container"><button className="profile-edit-button" type="button" onClick={() => navigate('/network/companies')}><Icon name="arrowLeft" size={15} /> Back to companies</button></div>
+    <section className="container profile-grid" aria-label="Company overview"><article className="profile-photo-card card-surface company-profile-photo"><div className="photo-overlay" /><div className={`company-profile-mark company-mark--${company.tone}`}>{company.logo ? <img src={company.logo} alt={`${company.name} logo`} /> : company.initials}</div><div className="verified-orb" aria-label="Company profile"><Icon name="check" size={15} /></div><div className="member-badge"><span className="eyebrow">Company</span><strong>{company.name}</strong></div><div className="photo-actions"><button className={`profile-connect-button ${followed ? 'is-connected' : ''}`} type="button" onClick={setFollow}><Icon name={followed ? 'check' : 'plus'} size={14} /> {followed ? 'Following' : 'Follow'}</button></div></article><article className="info-card card-surface"><div className="card-heading-row"><div><span className="section-kicker">01 / company</span><h1>{company.name}<br /><em>Information</em></h1></div><span className="micro-label">Directory<br />Profile</span></div><div className="verified-grid">{[{ label: 'Company type', value: company.type, detail: 'Business category' }, { label: 'Location', value: company.location, detail: 'Operating location' }, { label: 'Website', value: website || 'Not provided', detail: website ? 'Open website' : 'No website link', link: website }, { label: 'Contact email', value: email || 'Not provided', detail: email ? 'Email company' : 'No email listed', link: email ? `mailto:${email}` : '' }].map((item) => { const content = <><span className="check-badge"><Icon name="check" size={14} /></span><span className="verified-tile-copy"><span>{item.label}</span><strong title={item.value}>{item.value}</strong><small>{item.detail}</small></span></>; return item.link ? <a className="verified-tile verified-tile--link" href={item.link} target="_blank" rel="noreferrer" key={item.label}>{content}</a> : <div className="verified-tile" key={item.label}>{content}</div>; })}</div><div className="info-footer"><span>Company details from the APX.ph directory.</span><span className="tiny-arrow">↗</span></div></article><article className="about-card card-surface"><div className="about-card-top"><span className="section-kicker">02 / introduction</span><span className="circle-number">02</span></div><h2>About {company.name}</h2><span className="location-pill"><span className="location-pin" /> {company.location}</span><div className="about-copy"><p>{company.note}</p><p>Connect with {company.name} to explore a useful next conversation.</p></div><div className="about-bottom"><span>APX.ph company directory</span><span className="line-arrow">→</span></div></article></section>
+
+    <section className="container services-section company-capabilities" id="services" aria-labelledby="company-services-title"><div className="section-topline"><div><span className="section-kicker">03 / what {company.name} offers</span><h2 id="company-services-title">Services<span className="title-dot">.</span></h2></div><div className="section-actions"><span className="rail-note">Scroll to explore</span><RailControls label="Service navigation" onPrev={() => slideServices(-1)} onNext={() => slideServices(1)} /></div></div><div className="services-rail" ref={servicesRail}>{companyServices.map((service, index) => { const isOpen = openService === index; return <article className={`service-card ${isOpen ? 'service-card--open' : ''}`} key={service.title}><div className="service-media" style={{ backgroundImage: `url(${service.image})` }} role="img" aria-label={`${service.title} placeholder image`}><div className="service-media-shade" /><span className="service-tag">{service.category}</span><span className="service-rating"><Icon name="star" size={12} /> {service.rating}</span><span className="service-index">0{index + 1}</span></div><div className="service-card-body"><div className="service-card-heading"><div><h3>{service.title}</h3><p>{service.summary}</p></div><span className="service-price">{service.price}</span></div><button className="service-toggle" type="button" onClick={() => setOpenService(isOpen ? null : index)} aria-expanded={isOpen}><span>{isOpen ? 'Close details' : 'View details'}</span><span className={`toggle-icon ${isOpen ? 'toggle-icon--open' : ''}`}><Icon name={isOpen ? 'close' : 'plus'} size={16} /></span></button><div className={`service-details ${isOpen ? 'service-details--open' : ''}`}><p>{service.detail}</p><span className="deliverables-label">Includes</span><ul>{service.deliverables.map((item) => <li key={item}><Icon name="check" size={13} />{item}</li>)}</ul><button className="cta-button" type="button" onClick={() => email && (window.location.href = `mailto:${email}`)}>Ask about this service <Icon name="arrowRight" size={15} /></button></div></div></article>; })}<div className="rail-spacer" aria-hidden="true" /></div><div className="section-footnote"><span><span className="footnote-dot" /> Services and details are managed by {company.name}</span><span className="footnote-count">{companyServices.length} services</span></div></section>
+
+    <section className="reviews-section" id="reviews" aria-labelledby="company-reviews-title"><div className="container reviews-inner"><div className="section-topline reviews-heading"><div><span className="section-kicker">04 / community notes</span><h2 id="company-reviews-title">{company.name}'s Reviews<span className="title-dot">.</span></h2><p className="review-subtitle">In total 256 placeholder reviews</p></div><div className="section-actions review-actions"><span className="review-count"><strong>{String(activeReview + 1).padStart(2, '0')}</strong> / 05</span><RailControls label="Review navigation" onPrev={() => slideReviews(-1)} onNext={() => slideReviews(1)} /></div></div><div className="reviews-row"><div className="reviews-rail" ref={reviewsRail}>{companyReviews.map((review) => <article className="review-card" key={review.name}><div className="review-card-top"><div className="reviewer"><img src={review.image} alt={`${review.name} placeholder avatar`} /><div><strong>{review.name}</strong><span>{review.date}</span></div></div><div className="score"><span className="stars">★★★★★</span><strong>{review.score}</strong></div></div><p>“{review.quote}”</p><div className="review-card-bottom"><span>Community review</span><span>↗</span></div></article>)}</div><button className="show-all-button" type="button"><span>Show all</span><Icon name="arrowUp" size={15} /></button></div><div className="reviews-footnote"><span className="footnote-dot" /> Reviews are placeholder content for layout exploration.</div></div></section>
+
+    <section className="container services-section company-capabilities" aria-labelledby="company-capabilities-title"><div className="section-topline"><div><span className="section-kicker">05 / how {company.name} works</span><h2 id="company-capabilities-title">Capabilities<span className="title-dot">.</span></h2></div><span className="rail-note">Company profile</span></div><div className="company-capability-grid">{capabilities.map((item) => <article className="company-capability-card" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div></section>
+  </main></div></AppFrame>;
 }
 
 export function CreateCompanyPage() {
