@@ -173,11 +173,11 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
     <article className="opportunity-card">
       <div className="opportunity-card-header">
         <div className="opportunity-author"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.author.role} <i>·</i> {post.posted}</span></div></div>
+        <div className="opportunity-budget opportunity-budget--header"><strong>{post.budget}</strong><span>Negotiable</span></div>
         <button className={`post-menu-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}><Icon name="bookmark" size={17} /></button>
       </div>
       <button className="opportunity-title-button" type="button" onClick={() => onOpenDetails(post)}><h2>{post.title}</h2></button>
       <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
-      <div className="opportunity-budget"><strong>{post.budget}</strong><span>Negotiable</span></div>
       <p className="opportunity-description">{post.description}</p>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
       <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>

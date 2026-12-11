@@ -1498,3 +1498,7 @@ body { font-size: 24px; }
 /* Opportunity cards: keep budget information anchored to the left edge. */
 .opportunity-budget { justify-items: start; text-align: left; }
 .opportunity-budget { width: fit-content; margin-right: auto; margin-left: 0; align-self: flex-start; }
+
+.opportunity-budget--header { width: auto; margin: 0 12px 0 auto; align-self: center; justify-items: end; text-align: right; }
+.opportunity-budget--header strong { font-size: 17px; white-space: nowrap; }
+.opportunity-budget--header span { font-size: 11px; white-space: nowrap; }
