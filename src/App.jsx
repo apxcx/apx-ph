@@ -74,6 +74,7 @@ function RailControls({ onPrev, onNext, label }) {
 function App() {
   const [openService, setOpenService] = useState(null);
   const [activeReview, setActiveReview] = useState(0);
+  const [connected, setConnected] = useState(false);
   const servicesRail = useRef(null);
   const reviewsRail = useRef(null);
 
@@ -101,6 +102,7 @@ function App() {
               <strong>Karen</strong>
             </div>
             <div className="photo-caption">Available for select collaborations <span className="status-dot" /></div>
+            <button className={`profile-connect-button ${connected ? 'is-connected' : ''}`} type="button" onClick={() => setConnected((value) => !value)}><Icon name={connected ? 'check' : 'plus'} size={14} /> {connected ? 'Connected' : 'Connect'}</button>
           </article>
 
           <article className="info-card card-surface">

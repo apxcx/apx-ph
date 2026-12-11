@@ -49,7 +49,9 @@ export function Icon({ name, size = 18, strokeWidth = 1.8 }) {
     help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.6 2.6 0 1 1 4.6 1.7c-.9 1-2.1 1.2-2.1 2.8M12 16.7h.01" /></>,
     instagram: <><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.5" /><path d="M17.4 6.7h.01" /></>,
     dribbble: <><circle cx="12" cy="12" r="8.5" /><path d="M5.2 8.1c4.2 2.5 8.6 2.7 13.5 1.3M7.1 18.1c2.9-3 7-4.4 12.3-3.9M9.1 3.9c2.8 3.4 4.5 7.7 5.1 12.8" /></>,
-    linkedin: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 10v6M8 7.5v.01M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10v6" /></>
+    linkedin: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 10v6M8 7.5v.01M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10v6" /></>,
+    network: <><circle cx="8" cy="8" r="3" /><circle cx="17" cy="7" r="2.5" /><circle cx="16" cy="17" r="3" /><path d="m10.6 9.2 3.8-1.1M9.6 10.7l4.1 4.1M17 9.5v4.2" /></>,
+    collapse: <><path d="M14 5 7 12l7 7" /><path d="M7 12h13" /></>,
   };
 
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
@@ -73,13 +75,14 @@ export function Brand({ light = false, href = '#top' }) {
 
 const railItems = [
   { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
+  { key: 'network', label: 'Network', icon: 'network', path: '/network' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
   { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' },
   { key: 'admin', label: 'Admin', icon: 'settings', path: '/admin/users' }
 ];
 
-export function AppRail({ current }) {
+export function AppRail({ current, collapsed, onToggle }) {
   const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
     let mounted = true;
@@ -98,7 +101,7 @@ export function AppRail({ current }) {
 
   return (
     <>
-      <aside className="app-rail" aria-label="Application navigation">
+      <aside className={`app-rail ${collapsed ? 'is-collapsed' : ''}`} aria-label="Application navigation">
         <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-wordmark">APX<span>.ph</span></span></button>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
         <nav className="rail-nav" aria-label="Primary navigation">
@@ -113,6 +116,7 @@ export function AppRail({ current }) {
           <button className={`rail-item rail-item--utility ${current === 'notifications' ? 'is-active' : ''}`} type="button" aria-label="Notifications" onClick={() => navigate('/notifications')}><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
           <button className={`rail-item rail-item--utility ${current === 'help' ? 'is-active' : ''}`} type="button" aria-label="Help" onClick={() => navigate('/help')}><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
           <button className="rail-item rail-item--utility" type="button" aria-label="Log out" onClick={handleLogout}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Logout</span></button>
+          <button className="rail-item rail-item--utility rail-collapse-button" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><span className="rail-icon"><Icon name="collapse" size={22} /></span><span className="rail-label">{collapsed ? 'Expand' : 'Collapse'}</span></button>
         </div>
       </aside>
     </>
@@ -120,7 +124,9 @@ export function AppRail({ current }) {
 }
 
 export function AppFrame({ current, children }) {
-  return <div className="app-frame"><AppRail current={current} /><div className="app-content">{children}</div></div>;
+  const [collapsed, setCollapsed] = useState(() => window.localStorage.getItem('apx-rail-collapsed') === 'true');
+  const toggle = () => setCollapsed((value) => { const next = !value; window.localStorage.setItem('apx-rail-collapsed', String(next)); return next; });
+  return <div className={`app-frame ${collapsed ? 'is-rail-collapsed' : ''}`}><AppRail current={current} collapsed={collapsed} onToggle={toggle} /><div className="app-content">{children}</div></div>;
 }
 
 export function CompactFooter() {

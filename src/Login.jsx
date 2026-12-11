@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Icon } from './shared.jsx';
+import { Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 export default function LoginPage({ onSuccess }) {
@@ -41,11 +41,11 @@ export default function LoginPage({ onSuccess }) {
           <span>APX</span><small>.ph</small>
         </a>
         <div className="login-visual-copy">
-          <span className="section-kicker">Community workspace / 01</span>
+          <span className="section-kicker">Business Network / 01</span>
           <h1>Good work<br /><em>starts here</em><span className="title-dot">.</span></h1>
-          <p>A calm, practical space for people, opportunities, and the thoughtful conversations between them.</p>
+          <p>A portal for partnerships and growth</p>
         </div>
-        <div className="login-visual-footer"><span><i /> Community workspace</span><span>APX.ph</span></div>
+        <div className="login-visual-footer"><span><i /> Business Network</span><span>APX.ph</span></div>
       </section>
 
       <section className="login-panel" aria-label="Sign in to APX.ph">
@@ -60,6 +60,7 @@ export default function LoginPage({ onSuccess }) {
             <button className="login-submit" type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Continue to APX.ph'} {!loading && <Icon name="arrowRight" size={16} />}</button>
           </form>
           <div className="login-note"><Icon name="checkCircle" size={15} /><span>Your session is securely managed by Supabase. No credentials are stored in this app.</span></div>
+          <button className="login-secondary-link" type="button" onClick={() => navigate('/register')}>Create an account <Icon name="arrowRight" size={14} /></button>
         </div>
         <p className="login-panel-footer">By continuing, you agree to keep this community clear, useful, and kind.</p>
       </section>

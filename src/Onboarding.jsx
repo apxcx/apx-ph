@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import { Icon } from './shared.jsx';
+import { supabase } from './supabase.js';
+
+export default function OnboardingPage({ user, onComplete }) {
+  const metadata = user?.user_metadata || {};
+  const [form, setForm] = useState({
+    display_name: metadata.display_name || user?.email?.split('@')[0] || '',
+    role: metadata.role || 'Member',
+    phone: metadata.phone || '',
+    location: metadata.location || '',
+    portfolio: metadata.portfolio || '',
+    bio: metadata.bio || ''
+  });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setError('');
+    if (!form.display_name.trim() || !form.role.trim() || !form.location.trim() || !form.bio.trim()) {
+      setError('Complete your name, role, location, and introduction to continue.');
+      return;
+    }
+    if (!supabase) { setError('Authentication is not configured for this deployment.'); return; }
+    setLoading(true);
+    const { error: updateError } = await supabase.auth.updateUser({ data: { ...form, display_name: form.display_name.trim(), profile_complete: true } });
+    setLoading(false);
+    if (updateError) { setError(updateError.message); return; }
+    onComplete();
+  };
+
+  return (
+    <main className="onboarding-page">
+      <section className="onboarding-card">
+        <div className="onboarding-heading"><span className="section-kicker">Welcome to APX.ph</span><span className="login-index">Profile setup</span></div>
+        <h1>Make your profile<br /><em>easy to trust</em><span className="title-dot">.</span></h1>
+        <p className="onboarding-intro">A few clear details help people understand who you are, what you do, and where a useful conversation can begin.</p>
+        <form className="onboarding-form" onSubmit={submit}>
+          <div className="onboarding-form-grid">
+            <label>Identity / full name<input value={form.display_name} onChange={(event) => update('display_name', event.target.value)} required /></label>
+            <label>Role or title<input value={form.role} onChange={(event) => update('role', event.target.value)} placeholder="Designer, founder, consultant…" required /></label>
+            <label>Phone number<input type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} placeholder="Optional" /></label>
+            <label>Location<input value={form.location} onChange={(event) => update('location', event.target.value)} placeholder="City, country" required /></label>
+            <label className="onboarding-wide">Location / portfolio link<input type="url" value={form.portfolio} onChange={(event) => update('portfolio', event.target.value)} placeholder="https://example.com" /></label>
+            <label className="onboarding-wide">About you<textarea rows="4" value={form.bio} onChange={(event) => update('bio', event.target.value)} placeholder="A short introduction for your network" required /></label>
+          </div>
+          {error && <p className="login-error" role="alert">{error}</p>}
+          <div className="onboarding-actions"><span><Icon name="checkCircle" size={15} /> Your email is {user?.email}</span><button className="login-submit" type="submit" disabled={loading}>{loading ? 'Saving profile…' : 'Save and continue'} <Icon name="arrowRight" size={16} /></button></div>
+        </form>
+      </section>
+    </main>
+  );
+}

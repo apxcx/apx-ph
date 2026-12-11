@@ -6,6 +6,9 @@ import BrandGuidelines from './BrandGuidelines.jsx';
 import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 import LoginPage from './Login.jsx';
+import RegisterPage from './Register.jsx';
+import OnboardingPage from './Onboarding.jsx';
+import NetworkPage from './Network.jsx';
 import AdminUsers from './AdminUsers.jsx';
 import { supabase } from './supabase.js';
 import './styles.css';
@@ -38,7 +41,22 @@ function Router() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
+  const profileIsIncomplete = (account) => {
+    const metadata = account?.user_metadata || {};
+    return !metadata.profile_complete || !metadata.display_name || !metadata.role || !metadata.location || !metadata.bio;
+  };
+
+  const continueAfterAuth = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    const nextPath = profileIsIncomplete(session?.user) ? '/onboarding' : '/opportunities';
+    setAuthenticated(Boolean(session));
+    setUser(session?.user || null);
+    window.history.replaceState({}, '', nextPath);
+    setPath(nextPath);
+  };
+
   useEffect(() => {
+    document.title = path === '/login' || path === '/register' ? 'B2B Opportunity' : 'APX.ph · Business Network';
     const handlePopState = () => setPath(window.location.pathname);
     let mounted = true;
     if (!supabase) {
@@ -72,26 +90,29 @@ function Router() {
 
   if (path === '/login') {
     if (authenticated) {
-      window.history.replaceState({}, '', '/opportunities');
-      return <Opportunities />;
+      const nextPath = profileIsIncomplete(user) ? '/onboarding' : '/opportunities';
+      window.history.replaceState({}, '', nextPath);
+      return nextPath === '/onboarding' ? <OnboardingPage user={user} onComplete={() => continueAfterAuth()} /> : <Opportunities />;
     }
-    return <LoginPage onSuccess={() => {
-      setAuthenticated(true);
-      window.history.replaceState({}, '', '/opportunities');
-      setPath('/opportunities');
-    }} />;
+    return <LoginPage onSuccess={continueAfterAuth} />;
   }
 
-  if (!authenticated) return <LoginPage onSuccess={() => {
-    setAuthenticated(true);
-    window.history.replaceState({}, '', '/opportunities');
-    setPath('/opportunities');
-  }} />;
+  if (path === '/register') {
+    if (authenticated) {
+      window.history.replaceState({}, '', '/onboarding');
+      return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
+    }
+    return <RegisterPage onRegistered={continueAfterAuth} />;
+  }
+
+  if (!authenticated) return <LoginPage onSuccess={continueAfterAuth} />;
+  if (path === '/onboarding' || profileIsIncomplete(user)) return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
 
   const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin';
   if (path.startsWith('/admin/users')) return isAdmin ? <AdminUsers /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="This workspace area is reserved for APX.ph administrators." samples={[{ icon: 'people', title: 'Protected directory', copy: 'User management is available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
+  if (path.startsWith('/network')) return <NetworkPage />;
   if (path.startsWith('/brand-guidelines')) return <BrandGuidelines />;
   if (path.startsWith('/notifications')) return <UtilityPlaceholder current="notifications" icon="bell" eyebrow="Utility / notifications" title="Notifications" copy="Your updates, replies, and community activity will appear here." samples={[{ icon: 'comment', title: 'Maya replied to your opportunity', copy: '“This direction feels like a thoughtful fit.”', meta: '2h ago' }, { icon: 'people', title: 'New community connection', copy: 'Theo Alvarez started following your profile.', meta: 'Yesterday' }]} />;
   if (path.startsWith('/help')) return <UtilityPlaceholder current="help" icon="help" eyebrow="Utility / help" title="Help" copy="Helpful guidance and support resources will be available here soon." samples={[{ icon: 'document', title: 'Getting started with APX.ph', copy: 'A short guide to profiles, opportunities, and proposals.', meta: 'Guide' }, { icon: 'people', title: 'Contact community support', copy: 'Find a clear next step when you need a hand.', meta: 'Support' }]} />;
