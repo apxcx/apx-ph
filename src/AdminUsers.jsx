@@ -47,7 +47,18 @@ export default function AdminUsers({ mode = 'dashboard' }) {
     }
   };
 
-  useEffect(() => { loadUsers(); }, []);
+  useEffect(() => {
+    loadUsers();
+    const refreshWhenVisible = () => { if (document.visibilityState === 'visible') loadUsers(); };
+    const interval = window.setInterval(loadUsers, 30000);
+    window.addEventListener('focus', refreshWhenVisible);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refreshWhenVisible);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
+    };
+  }, []);
 
   const filteredUsers = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -86,6 +97,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
           <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>{mode === 'users' ? 'User management' : 'Admin dashboard'}</strong></div><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div></header>
 
           <section className="admin-welcome"><div><span className="admin-welcome-kicker"><i /> {mode === 'users' ? 'Directory / access control' : `Admin dashboard · ${formatDate(new Date())}`}</span><h1>{mode === 'users' ? 'Manage members' : <>Good morning, APX<span className="title-dot">.</span></>}</h1><p>{mode === 'users' ? 'Create, review, and manage access for the APX.ph business network.' : 'The full picture for APX.ph — members, access, and the business network.'}</p></div><div className="admin-welcome-actions">{mode === 'users' ? <button className="admin-secondary-button" type="button" onClick={() => navigate('/admin')}>Admin dashboard</button> : <button className="admin-secondary-button" type="button" onClick={() => navigate('/admin/users')}>Manage users</button>}<button className="admin-primary-button" type="button" onClick={() => setShowCreate(true)}><Icon name="plus" size={16} /> Add user</button></div></section>
+          {error && mode === 'dashboard' && <div className="admin-alert admin-alert--error" role="alert"><Icon name="close" size={15} />{error}</div>}
 
           {mode === 'dashboard' && <section className="admin-dashboard-metrics" aria-label="Workspace summary">
             <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="people" size={17} /></span><span className="admin-metric-label">Total members</span><strong>{String(users.length).padStart(2, '0')}</strong><small>{users.filter((user) => roleFor(user) === 'admin').length} admin · {users.length} total accounts</small><span className="admin-metric-arrow">↗</span></div>

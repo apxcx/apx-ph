@@ -46,7 +46,7 @@ async function callerFromToken(request, env) {
 
 function callerIsAdmin(user, env) {
   const configured = String(env.ADMIN_EMAILS || 'admin@apx.ph').split(',').map((value) => value.trim().toLowerCase()).filter(Boolean);
-  return Boolean(user?.email && (configured.includes(user.email.toLowerCase()) || user.app_metadata?.role === 'admin'));
+  return Boolean(user?.email && (configured.includes(user.email.toLowerCase()) || user.app_metadata?.role === 'admin' || user.user_metadata?.role === 'admin'));
 }
 
 export default {
