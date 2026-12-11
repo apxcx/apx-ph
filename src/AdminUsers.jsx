@@ -128,7 +128,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
   const updateField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
 
   return (
-    <AppFrame current={mode === 'users' ? 'admin-users' : 'admin-dashboard'}>
+    <AppFrame current="admin-dashboard">
       <div className="site-shell admin-shell" id="top">
         <main className="container admin-main">
           <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>{mode === 'users' ? 'User management' : 'Admin dashboard'}</strong></div><div className="admin-header-actions"><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div><button className="admin-logout-button" type="button" onClick={logout}><Icon name="login" size={15} /> Log out</button></div></header>
@@ -155,7 +155,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
             <div className="admin-control-grid">
               <article className="admin-control-card"><span className="admin-control-icon"><Icon name="trend" size={20} /></span><div><span className="section-kicker">Feed / opportunities</span><h3>Review the opportunity feed</h3><p>Open the live feed to review posts, saved items, and opportunity details.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/opportunities')}>Open feed <Icon name="arrowRight" size={14} /></button><button type="button" onClick={() => navigate('/opportunities/new')}>Create opportunity <Icon name="plus" size={14} /></button></div></article>
               <article className="admin-control-card"><span className="admin-control-icon"><Icon name="messages" size={20} /></span><div><span className="section-kicker">Messages</span><h3>Open message workspace</h3><p>Review the full split-view messaging workspace and conversation details.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/messages')}>Open messages <Icon name="arrowRight" size={14} /></button></div></article>
-              <article className="admin-control-card"><span className="admin-control-icon"><Icon name="people" size={20} /></span><div><span className="section-kicker">Profiles / access</span><h3>Manage member profiles</h3><p>Review registered profiles, change roles, confirm accounts, suspend access, or delete users.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/admin/users')}>Manage profiles <Icon name="arrowRight" size={14} /></button><button type="button" onClick={() => navigate('/network')}>View network <Icon name="arrowRight" size={14} /></button></div></article>
+              <article className="admin-control-card"><span className="admin-control-icon"><Icon name="people" size={20} /></span><div><span className="section-kicker">Profiles / access</span><h3>User management</h3><p>Review registered profiles, change roles, confirm accounts, suspend access, or delete users.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/admin/users')}>Open user management <Icon name="arrowRight" size={14} /></button><button type="button" onClick={() => navigate('/network')}>View network <Icon name="arrowRight" size={14} /></button></div></article>
             </div>
           </section>}
 
