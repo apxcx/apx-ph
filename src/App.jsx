@@ -79,7 +79,6 @@ function App({ user }) {
   const displayName = metadata.display_name || user?.email?.split('@')[0] || 'Member';
   const firstName = displayName.trim().split(/\s+/)[0] || 'Member';
   const role = metadata.role || 'Member';
-  const availability = metadata.availability || 'Available for select collaborations';
   const phone = metadata.phone || 'Not provided';
   const location = metadata.location || 'Location not provided';
   const portfolio = metadata.portfolio || '';
@@ -115,7 +114,6 @@ function App({ user }) {
               <strong>{displayName}</strong>
             </div>
             <div className="photo-actions">
-              <div className="photo-caption" title={availability}>{availability} <span className="status-dot" /></div>
               <button className={`profile-connect-button ${connected ? 'is-connected' : ''}`} type="button" onClick={() => setConnected((value) => !value)}><Icon name={connected ? 'check' : 'plus'} size={14} /> {connected ? 'Connected' : 'Connect'}</button>
             </div>
           </article>
