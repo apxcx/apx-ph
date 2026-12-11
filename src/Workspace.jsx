@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AppFrame, Icon } from './shared.jsx';
 
 const messageSeed = [
@@ -176,13 +176,24 @@ function ActivityTimeline({ items }) {
 }
 
 function MessagesPage() {
-  const [conversations, setConversations] = useState(messageSeed);
+  const [conversations, setConversations] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('apx-conversations');
+      return saved ? JSON.parse(saved) : messageSeed;
+    } catch {
+      return messageSeed;
+    }
+  });
   const [selectedId, setSelectedId] = useState('m1');
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [draft, setDraft] = useState('');
   const [openPanels, setOpenPanels] = useState({ activity: true, search: false, people: false, files: false });
+
+  useEffect(() => {
+    window.localStorage.setItem('apx-conversations', JSON.stringify(conversations));
+  }, [conversations]);
 
   const selected = conversations.find((conversation) => conversation.id === selectedId) || conversations[0];
   const visibleConversations = useMemo(() => conversations.filter((conversation) => {
