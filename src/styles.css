@@ -1815,3 +1815,9 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .app-rail .rail-icon { width: 29px; height: 29px; }
   .opportunities-layout { width: calc(100% - 48px); grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; margin-left: auto; margin-right: auto; }
 }
+
+/* Final feed-width override: the Opportunities shell should use the available content area,
+   not the legacy 70% width that compresses cards on iPad and browser zoom levels. */
+@media (min-width: 761px) {
+  .opportunities-layout { width: min(1320px, calc(100% - 48px)); margin-left: auto; margin-right: auto; }
+}
