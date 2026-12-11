@@ -59,7 +59,7 @@ export default function NetworkPage() {
       if (!mounted) return;
       if (!response.ok) { setLoadError(payload.error || 'Unable to load registered members.'); setLoading(false); return; }
       const { data: connectionRows, error: connectionError } = await supabase.from('network_connections').select('id, requester_id, recipient_id, status, created_at, updated_at').or(`requester_id.eq.${session.user.id},recipient_id.eq.${session.user.id}`);
-      if (connectionError) { setLoadError(connectionError.message || 'Unable to load connection requests.'); setLoading(false); return; }
+      if (connectionError) setLoadError(connectionError.message || 'Unable to load connection requests.');
       const statusByMember = new Map();
       (connectionRows || []).forEach((connection) => {
         const otherId = connection.requester_id === session.user.id ? connection.recipient_id : connection.requester_id;
