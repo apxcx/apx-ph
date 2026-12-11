@@ -325,7 +325,7 @@ img { display: block; max-width: 100%; }
 .attachment-preview:hover .attachment-copy > span:last-child { color: var(--ink); }
 .engagement-bar { display: flex; align-items: center; justify-content: space-between; padding: 13px 2px 10px; color: var(--muted-2); font-size: 13px; }
 .engagement-heart { color: var(--coral); font-size: 14px; }
-.post-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line); }
+.post-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .post-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 13px 5px 2px; border: 0; color: var(--muted); background: transparent; font-size: 14px; }
 .post-actions button:hover, .post-actions button.is-commenting { color: var(--ink); }
 .post-actions button.is-liked, .post-actions button.is-bookmarked { color: var(--coral); }
