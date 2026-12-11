@@ -3,7 +3,7 @@ import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 const emptyForm = { email: '', password: '', display_name: '', role: 'profile' };
-const defaultAdminWorkerUrl = 'https://apx-ph.apxph.workers.dev';
+const defaultAdminWorkerUrl = '/api/admin';
 
 function formatDate(value) {
   if (!value) return '—';
