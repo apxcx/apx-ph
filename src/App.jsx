@@ -130,7 +130,7 @@ function App({ user }) {
             <div className="verified-grid">
               {[
                 { label: 'Identity', value: displayName, detail: role },
-                { label: 'Email address', value: user?.email || 'Not provided', detail: 'Verified account' },
+                { label: 'Email address', value: user?.email || 'Not provided', detail: 'Verified account', link: user?.email ? `mailto:${user.email}` : '' },
                 { label: 'Phone number', value: phone, detail: 'Contact detail' },
                 { label: 'Location / portfolio', value: location, detail: portfolio ? 'Portfolio link ↗' : 'No portfolio link', link: portfolio }
               ].map((item) => {
