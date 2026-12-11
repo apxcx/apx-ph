@@ -16,6 +16,7 @@ export default function OnboardingPage({ user, onComplete }) {
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(metadata.avatar_url || '');
+  const [resumeFile, setResumeFile] = useState(null);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
 
   useEffect(() => () => { if (imagePreview.startsWith('blob:')) URL.revokeObjectURL(imagePreview); }, [imagePreview]);
@@ -29,6 +30,17 @@ export default function OnboardingPage({ user, onComplete }) {
     if (imagePreview.startsWith('blob:')) URL.revokeObjectURL(imagePreview);
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleResumeChange = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    const allowedExtension = /\.(pdf|doc|docx)$/i.test(file.name);
+    if (!allowedTypes.includes(file.type) && !allowedExtension) { setError('Choose a PDF, DOC, or DOCX resume.'); return; }
+    if (file.size > 10 * 1024 * 1024) { setError('Resumes must be 10 MB or smaller.'); return; }
+    setError('');
+    setResumeFile(file);
   };
 
   const submit = async (event) => {
@@ -49,7 +61,18 @@ export default function OnboardingPage({ user, onComplete }) {
       const { data: publicData } = supabase.storage.from('avatars').getPublicUrl(path);
       avatarUrl = publicData.publicUrl;
     }
-    const { error: updateError } = await supabase.auth.updateUser({ data: { ...form, display_name: form.display_name.trim(), avatar_url: avatarUrl, profile_complete: true } });
+    let resumeUrl = metadata.resume_url || '';
+    let resumeName = metadata.resume_name || '';
+    if (resumeFile) {
+      const extension = resumeFile.name.split('.').pop()?.toLowerCase() || 'pdf';
+      const path = `${user.id}/resume-${Date.now()}.${extension}`;
+      const { error: resumeUploadError } = await supabase.storage.from('resumes').upload(path, resumeFile, { cacheControl: '3600', upsert: true, contentType: resumeFile.type || 'application/octet-stream' });
+      if (resumeUploadError) { setLoading(false); setError(`Resume upload failed: ${resumeUploadError.message}`); return; }
+      const { data: publicData } = supabase.storage.from('resumes').getPublicUrl(path);
+      resumeUrl = publicData.publicUrl;
+      resumeName = resumeFile.name;
+    }
+    const { error: updateError } = await supabase.auth.updateUser({ data: { ...form, display_name: form.display_name.trim(), avatar_url: avatarUrl, resume_url: resumeUrl, resume_name: resumeName, profile_complete: true } });
     setLoading(false);
     if (updateError) { setError(updateError.message); return; }
     onComplete();
@@ -69,8 +92,9 @@ export default function OnboardingPage({ user, onComplete }) {
             <label>Email address<input type="email" value={user?.email || ''} readOnly aria-readonly="true" /></label>
             <label>Phone number<input type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} placeholder="Optional" /></label>
             <label className="onboarding-wide">Location<input value={form.location} onChange={(event) => update('location', event.target.value)} placeholder="City, country" required /></label>
-            <label className="onboarding-wide">Location / portfolio link<input type="url" value={form.portfolio} onChange={(event) => update('portfolio', event.target.value)} placeholder="https://example.com" /></label>
+            <label className="onboarding-wide">Portfolio Link<input type="url" value={form.portfolio} onChange={(event) => update('portfolio', event.target.value)} placeholder="https://example.com" /></label>
             <label className="onboarding-wide">About you<textarea rows="4" value={form.bio} onChange={(event) => update('bio', event.target.value)} placeholder="A short introduction for your network" required /></label>
+            <div className="onboarding-wide onboarding-resume-field"><div><span className="onboarding-upload-label">Resume<span>PDF, DOC, or DOCX · max 10 MB</span></span>{resumeFile && <span className="onboarding-file-name">{resumeFile.name}</span>}</div><input id="profile-resume" className="onboarding-file-input" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={handleResumeChange} /><label className="onboarding-upload-button" htmlFor="profile-resume">{resumeFile ? 'Change resume' : metadata.resume_name ? 'Replace resume' : 'Upload resume'} <Icon name="arrowRight" size={14} /></label></div>
           </div>
           {error && <p className="login-error" role="alert">{error}</p>}
           <div className="onboarding-actions"><span><Icon name="checkCircle" size={15} /> Your email is {user?.email}</span><button className="login-submit" type="submit" disabled={loading}>{loading ? 'Saving profile…' : 'Save and continue'} <Icon name="arrowRight" size={16} /></button></div>

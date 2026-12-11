@@ -948,6 +948,8 @@ body { font-size: 19px; }
 .onboarding-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
 .onboarding-upload-button { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--paper); font-size: 10px; cursor: pointer; }
 .onboarding-upload-button:hover { border-color: #bcc3c7; background: var(--tile); }
+.onboarding-resume-field { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 2px; border-top: 1px solid var(--line); }
+.onboarding-file-name { display: block; max-width: 360px; overflow: hidden; margin-top: 6px; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .onboarding-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
 .onboarding-form label { display: grid; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 600; }
 .onboarding-form input, .onboarding-form textarea { width: 100%; resize: vertical; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; outline: none; color: var(--ink); background: var(--canvas); font: inherit; font-size: 12px; font-weight: 400; }
@@ -1034,6 +1036,7 @@ body { font-size: 19px; }
   .onboarding-wide { grid-column: auto; }
   .onboarding-actions { align-items: stretch; flex-direction: column; }
   .onboarding-actions .login-submit { width: 100%; }
+  .onboarding-resume-field { align-items: flex-start; flex-direction: column; }
   .network-main { padding-top: 35px; }
   .network-header { align-items: flex-start; flex-direction: column; }
   .network-layout { margin-top: 32px; }
