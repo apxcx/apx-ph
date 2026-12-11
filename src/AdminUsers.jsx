@@ -23,6 +23,10 @@ export default function AdminUsers({ mode = 'dashboard' }) {
   const [notice, setNotice] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [form, setForm] = useState(emptyForm);
+  const logout = async () => {
+    await supabase?.auth.signOut();
+    navigate('/login');
+  };
 
   const callAdmin = async (body) => {
     const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL || defaultAdminWorkerUrl;
@@ -95,7 +99,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
     <AppFrame current={mode === 'users' ? 'admin-users' : 'admin-dashboard'}>
       <div className="site-shell admin-shell" id="top">
         <main className="container admin-main">
-          <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>{mode === 'users' ? 'User management' : 'Admin dashboard'}</strong></div><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div></header>
+          <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>{mode === 'users' ? 'User management' : 'Admin dashboard'}</strong></div><div className="admin-header-actions"><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div><button className="admin-logout-button" type="button" onClick={logout}><Icon name="login" size={15} /> Log out</button></div></header>
 
           <section className="admin-welcome"><div><span className="admin-welcome-kicker"><i /> {mode === 'users' ? 'Directory / access control' : `Admin dashboard · ${formatDate(new Date())}`}</span><h1>{mode === 'users' ? 'Manage members' : <>Good morning, APX<span className="title-dot">.</span></>}</h1><p>{mode === 'users' ? 'Create, review, and manage access for the APX.ph business network.' : 'The full picture for APX.ph — members, access, and the business network.'}</p></div><div className="admin-welcome-actions">{mode === 'users' ? <button className="admin-secondary-button" type="button" onClick={() => navigate('/admin')}>Admin dashboard</button> : <button className="admin-secondary-button" type="button" onClick={() => navigate('/admin/users')}>Manage users</button>}<button className="admin-primary-button" type="button" onClick={() => setShowCreate(true)}><Icon name="plus" size={16} /> Add user</button></div></section>
           {error && mode === 'dashboard' && <div className="admin-alert admin-alert--error" role="alert"><Icon name="close" size={15} />{error}</div>}

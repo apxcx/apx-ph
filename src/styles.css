@@ -1243,12 +1243,15 @@ body { font-size: 22px; }
 .admin-reference-topbar > div:first-child { display: grid; gap: 7px; }
 .admin-reference-topbar > div:first-child > span { color: var(--muted-2); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
 .admin-reference-topbar > div:first-child > strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; letter-spacing: -.05em; }
+.admin-header-actions { display: flex; align-items: center; gap: 9px; }
 .admin-account-pill { display: flex; align-items: center; gap: 9px; min-width: 155px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
 .admin-account-pill > span:first-child { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--ink); font-size: 12px; font-weight: 700; }
 .admin-account-pill > div { display: grid; gap: 2px; flex: 1; }
 .admin-account-pill strong { font-size: 13px; }
 .admin-account-pill small { color: var(--muted-2); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .admin-account-pill > span:last-child { color: var(--muted); font-size: 18px; }
+.admin-logout-button { display: inline-flex; align-items: center; gap: 6px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--paper); font-size: 13px; }
+.admin-logout-button:hover { color: var(--ink); border-color: #cfd5d8; background: var(--tile); }
 .admin-welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; padding: 39px 0 27px; }
 .admin-welcome-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--muted-2); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .admin-welcome-kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
