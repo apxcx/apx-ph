@@ -1502,3 +1502,23 @@ body { font-size: 24px; }
 .opportunity-budget--header { width: auto; margin: 0 12px 0 auto; align-self: center; justify-items: end; text-align: right; }
 .opportunity-budget--header strong { font-size: 21px; white-space: nowrap; }
 .opportunity-budget--header span { font-size: 11px; white-space: nowrap; }
+
+/* Readability scale: optimized for 80% browser zoom and larger Mac displays. */
+body { font-size: 19px; }
+.rail-action { font-size: 18px; }
+.rail-section-label { font-size: 15px; }
+.rail-item { font-size: 19px; }
+.feed-toolbar, .feed-toolbar button { font-size: 16px; }
+.sidebar-label { font-size: 15px; }
+.filter-item { font-size: 17px; }
+.filter-count { font-size: 16px; }
+.sidebar-note p, .saved-mini-card > span:last-child, .saved-empty p { font-size: 16px; }
+.saved-mini-category { font-size: 15px; }
+.saved-mini-card strong { font-size: 18px; }
+.opportunity-author strong { font-size: 18px; }
+.opportunity-author span { font-size: 16px; }
+.opportunity-category, .opportunity-tag, .budget-pill { font-size: 15px; }
+.opportunity-description { font-size: 19px; }
+.engagement-bar { font-size: 16px; }
+.post-actions button { font-size: 17px; }
+.opportunity-budget--header span { font-size: 13px; }
