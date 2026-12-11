@@ -1530,16 +1530,16 @@ body { font-size: 19px; }
   .app-frame:not(.is-rail-collapsed) .rail-header { min-height: 72px; }
   .app-frame:not(.is-rail-collapsed) .rail-brand { height: 68px; gap: 17px; }
   .app-frame:not(.is-rail-collapsed) .rail-brand-mark { width: 68px; height: 68px; border-radius: 21px; }
-  .app-frame:not(.is-rail-collapsed) .rail-brand-copy strong { font-size: 30px; }
-  .app-frame:not(.is-rail-collapsed) .rail-brand-copy strong span { font-size: 18px; }
-  .app-frame:not(.is-rail-collapsed) .rail-brand-copy small { font-size: 13px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy strong { font-size: 26px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy strong span { font-size: 16px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy small { font-size: 11px; }
   .app-frame:not(.is-rail-collapsed) .rail-collapse-toggle { top: 43px; right: 27px; width: 34px; height: 34px; }
   .app-frame:not(.is-rail-collapsed) .rail-avatar-button { width: 45px; height: 45px; margin: 19px 0 17px; }
   .app-frame:not(.is-rail-collapsed) .rail-avatar { width: 39px; height: 39px; }
-  .app-frame:not(.is-rail-collapsed) .rail-action { min-height: 52px; margin: 7px 0 48px; padding: 0 20px; font-size: 21px; }
-  .app-frame:not(.is-rail-collapsed) .rail-section-label { margin: 0 18px 18px; font-size: 15px; }
+  .app-frame:not(.is-rail-collapsed) .rail-action { min-height: 52px; margin: 7px 0 48px; padding: 0 20px; font-size: 19px; }
+  .app-frame:not(.is-rail-collapsed) .rail-section-label { margin: 0 18px 18px; font-size: 13px; }
   .app-frame:not(.is-rail-collapsed) .rail-nav { gap: 10px; }
-  .app-frame:not(.is-rail-collapsed) .rail-item { min-height: 60px; gap: 18px; padding: 0 21px; font-size: 21px; }
+  .app-frame:not(.is-rail-collapsed) .rail-item { min-height: 60px; gap: 18px; padding: 0 21px; font-size: 19px; }
   .app-frame:not(.is-rail-collapsed) .rail-icon { width: 28px; height: 28px; }
   .app-frame:not(.is-rail-collapsed) .rail-utilities { gap: 10px; }
   .app-frame:not(.is-rail-collapsed) .rail-item--utility { min-height: 55px; }
