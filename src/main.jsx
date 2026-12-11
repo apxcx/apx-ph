@@ -42,7 +42,10 @@ function Router() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
+  const isAdminAccount = (account) => account?.email?.toLowerCase() === 'admin@apx.ph' || account?.app_metadata?.role === 'admin' || account?.user_metadata?.role === 'admin';
+
   const profileIsIncomplete = (account) => {
+    if (isAdminAccount(account)) return false;
     const metadata = account?.user_metadata || {};
     return !metadata.profile_complete || !metadata.display_name || !metadata.role || !metadata.location || !metadata.bio;
   };
@@ -100,8 +103,9 @@ function Router() {
 
   if (path === '/register') {
     if (authenticated) {
-      window.history.replaceState({}, '', '/onboarding');
-      return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
+      const nextPath = isAdminAccount(user) ? '/opportunities' : '/onboarding';
+      window.history.replaceState({}, '', nextPath);
+      return nextPath === '/onboarding' ? <OnboardingPage user={user} onComplete={() => continueAfterAuth()} /> : <Opportunities user={user} />;
     }
     return <RegisterPage onRegistered={continueAfterAuth} />;
   }
@@ -111,7 +115,7 @@ function Router() {
 
   if (!authenticated) return <LoginPage onSuccess={continueAfterAuth} />;
   if (path === '/profile/edit') return <OnboardingPage user={user} editing onCancel={() => { window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} onComplete={async () => { const { data: { session } } = await supabase.auth.getSession(); setUser(session?.user || user); window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} />;
-  if (path === '/onboarding' || profileIsIncomplete(user)) return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
+  if ((path === '/onboarding' && !isAdminAccount(user)) || profileIsIncomplete(user)) return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
 
   const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin' || user?.user_metadata?.role === 'admin';
   if (path === '/admin' || path === '/admin/dashboard') return isAdmin ? <AdminUsers mode="dashboard" /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="This workspace area is reserved for APX.ph administrators." samples={[{ icon: 'people', title: 'Protected dashboard', copy: 'The admin dashboard is available to approved administrator accounts.', meta: 'Private' }]} />;
