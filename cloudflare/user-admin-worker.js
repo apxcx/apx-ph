@@ -143,7 +143,34 @@ export default {
 
       if (body.action === 'update') {
         const updates = {};
-        if (typeof body.role === 'string' && ['admin', 'profile', 'member'].includes(body.role)) updates.app_metadata = { role: body.role };
+        const username = body.username === undefined ? undefined : normalizeUsername(body.username);
+        if (username !== undefined && username && !/^[a-z0-9._-]{3,40}$/.test(username)) return response({ error: 'Username must be 3–40 characters using letters, numbers, dots, underscores, or hyphens.' }, 400, origin, env);
+        if (username) {
+          const directoryResult = await supabaseRequest(env, '/auth/v1/admin/users?page=1&per_page=1000');
+          const directoryPayload = await directoryResult.json();
+          if (!directoryResult.ok) return response({ error: 'Unable to check username availability.' }, directoryResult.status, origin, env);
+          const duplicate = (directoryPayload.users || []).find((user) => user.id !== userId && normalizeUsername(user.user_metadata?.username) === username);
+          if (duplicate) return response({ error: 'That username is already in use.' }, 409, origin, env);
+        }
+        if (typeof body.password === 'string' && body.password) {
+          if (body.password.length < 8) return response({ error: 'Password must be at least 8 characters.' }, 400, origin, env);
+          updates.password = body.password;
+        }
+        if (typeof body.role === 'string' && ['admin', 'profile', 'member'].includes(body.role)) {
+          if (userId === caller.id && body.role !== 'admin') return response({ error: 'You cannot remove admin access from your own account.' }, 400, origin, env);
+          const currentResult = await supabaseRequest(env, `/auth/v1/admin/users/${encodeURIComponent(userId)}`);
+          const currentPayload = await currentResult.json();
+          if (!currentResult.ok) return response({ error: currentPayload.msg || currentPayload.message || 'Unable to read the current user metadata.' }, currentResult.status, origin, env);
+          updates.app_metadata = { ...(currentPayload.app_metadata || {}), role: body.role };
+        }
+        if (username !== undefined) {
+          const currentResult = await supabaseRequest(env, `/auth/v1/admin/users/${encodeURIComponent(userId)}`);
+          const currentPayload = await currentResult.json();
+          if (!currentResult.ok) return response({ error: currentPayload.msg || currentPayload.message || 'Unable to read the current user metadata.' }, currentResult.status, origin, env);
+          updates.user_metadata = { ...(currentPayload.user_metadata || {}) };
+          if (username) updates.user_metadata.username = username;
+          else delete updates.user_metadata.username;
+        }
         if (body.confirm_email === true) updates.email_confirm = true;
         if (typeof body.banned === 'boolean') updates.ban_duration = body.banned ? '876000h' : 'none';
         if (!Object.keys(updates).length) return response({ error: 'No valid changes were supplied.' }, 400, origin, env);

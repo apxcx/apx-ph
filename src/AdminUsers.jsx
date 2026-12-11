@@ -3,6 +3,7 @@ import { AppFrame, Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 const emptyForm = { email: '', password: '', display_name: '', role: 'profile' };
+const emptyEditForm = { user_id: '', email: '', username: '', password: '', role: 'member' };
 const defaultAdminWorkerUrl = '/api/admin';
 
 function formatDate(value) {
@@ -23,6 +24,8 @@ export default function AdminUsers({ mode = 'dashboard' }) {
   const [notice, setNotice] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [form, setForm] = useState(emptyForm);
+  const [showEdit, setShowEdit] = useState(false);
+  const [editForm, setEditForm] = useState(emptyEditForm);
   const logout = async () => {
     await supabase?.auth.signOut();
     navigate('/login');
@@ -79,8 +82,10 @@ export default function AdminUsers({ mode = 'dashboard' }) {
       await callAdmin(body);
       setNotice(message);
       await loadUsers();
+      return true;
     } catch (actionError) {
       setError(actionError.message);
+      return false;
     } finally {
       setWorking('');
     }
@@ -91,6 +96,33 @@ export default function AdminUsers({ mode = 'dashboard' }) {
     await runAction('create', { action: 'create', ...form }, 'User created and email confirmed.');
     setForm(emptyForm);
     setShowCreate(false);
+  };
+
+  const openEdit = (user) => {
+    setEditForm({ user_id: user.id, email: user.email || '', username: user.user_metadata?.username || '', password: '', role: roleFor(user) });
+    setError('');
+    setNotice('');
+    setShowEdit(true);
+  };
+
+  const updateUser = async (event) => {
+    event.preventDefault();
+    const username = editForm.username.trim().replace(/^@/, '').toLowerCase();
+    if (username && !/^[a-z0-9._-]{3,40}$/.test(username)) {
+      setError('Username must be 3–40 characters using letters, numbers, dots, underscores, or hyphens.');
+      return;
+    }
+    if (editForm.password && editForm.password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    const changes = { action: 'update', user_id: editForm.user_id, username, role: editForm.role };
+    if (editForm.password) changes.password = editForm.password;
+    const saved = await runAction(editForm.user_id, changes, 'User details updated.');
+    if (saved) {
+      setEditForm(emptyEditForm);
+      setShowEdit(false);
+    }
   };
 
   const updateField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
@@ -148,6 +180,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
                       <td><span className={`admin-status ${banned ? 'admin-status--blocked' : user.email_confirmed_at ? 'admin-status--active' : 'admin-status--pending'}`}><i />{banned ? 'Suspended' : user.email_confirmed_at ? 'Active' : 'Unconfirmed'}</span></td>
                       <td className="admin-muted">{formatDate(user.created_at)}</td>
                       <td><div className="admin-actions">
+                        <button type="button" disabled={isWorking} onClick={() => openEdit(user)} title="Edit username, password, or role"><Icon name="edit" size={15} /></button>
                         {!user.email_confirmed_at && <button type="button" disabled={isWorking} onClick={() => runAction(user.id, { action: 'update', user_id: user.id, confirm_email: true }, 'Email marked as confirmed.')} title="Confirm email"><Icon name="checkCircle" size={15} /></button>}
                         <button type="button" disabled={isWorking} onClick={() => runAction(user.id, { action: 'update', user_id: user.id, banned: !banned }, banned ? 'User reactivated.' : 'User suspended.')} title={banned ? 'Reactivate user' : 'Suspend user'}><Icon name={banned ? 'check' : 'close'} size={15} /></button>
                         <button className="admin-action-danger" type="button" disabled={isWorking} onClick={() => { if (window.confirm(`Delete ${user.email}? This cannot be undone.`)) runAction(user.id, { action: 'delete', user_id: user.id }, 'User deleted.'); }} title="Delete user"><Icon name="close" size={15} /></button>
@@ -162,6 +195,17 @@ export default function AdminUsers({ mode = 'dashboard' }) {
         </main>
 
       </div>
+
+      {showEdit && <div className="admin-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowEdit(false); }}>
+        <form className="admin-modal" onSubmit={updateUser}>
+          <button className="admin-modal-close" type="button" onClick={() => setShowEdit(false)} aria-label="Close"><Icon name="close" size={17} /></button>
+          <span className="section-kicker">Account controls</span><h2>Edit user<span className="title-dot">.</span></h2><p>Update access details for <strong>{editForm.email}</strong>. Password changes are applied securely by the protected Worker.</p>
+          <label>Username<input type="text" value={editForm.username} onChange={(event) => setEditForm((current) => ({ ...current, username: event.target.value }))} placeholder="username" autoComplete="off" /></label>
+          <label>New password<input type="password" minLength="8" value={editForm.password} onChange={(event) => setEditForm((current) => ({ ...current, password: event.target.value }))} placeholder="Leave blank to keep current password" autoComplete="new-password" /></label>
+          <label>Role<select value={editForm.role} onChange={(event) => setEditForm((current) => ({ ...current, role: event.target.value }))}><option value="profile">Profile</option><option value="member">Member</option><option value="admin">Admin</option></select></label>
+          <button className="admin-primary-button admin-primary-button--full" type="submit" disabled={working === editForm.user_id}>{working === editForm.user_id ? 'Saving…' : 'Save user changes'} <Icon name="arrowRight" size={15} /></button>
+        </form>
+      </div>}
 
       {showCreate && <div className="admin-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowCreate(false); }}>
         <form className="admin-modal" onSubmit={createUser}>
