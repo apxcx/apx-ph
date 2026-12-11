@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Icon } from './shared.jsx';
+import { Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
-export default function OnboardingPage({ user, onComplete }) {
+export default function OnboardingPage({ user, onComplete, editing = false, onCancel }) {
   const metadata = user?.user_metadata || {};
   const [form, setForm] = useState({
     display_name: metadata.display_name || user?.email?.split('@')[0] || '',
@@ -82,9 +82,9 @@ export default function OnboardingPage({ user, onComplete }) {
   return (
     <main className="onboarding-page">
       <section className="onboarding-card">
-        <div className="onboarding-heading"><span className="section-kicker">Welcome to APX.ph</span><span className="login-index">Profile setup</span></div>
-        <h1>Make your profile<br /><em>easy to trust</em><span className="title-dot">.</span></h1>
-        <p className="onboarding-intro">A few clear details help people understand who you are, what you do, and where a useful conversation can begin.</p>
+        <div className="onboarding-heading"><span className="section-kicker">{editing ? 'APX.ph / Profile' : 'Welcome to APX.ph'}</span><span className="login-index">{editing ? 'Edit profile' : 'Profile setup'}</span></div>
+        <h1>{editing ? <>Keep your profile<br /><em>up to date</em></> : <>Make your profile<br /><em>easy to trust</em></>}<span className="title-dot">.</span></h1>
+        <p className="onboarding-intro">{editing ? 'Update the details people see when they visit your APX.ph profile.' : 'A few clear details help people understand who you are, what you do, and where a useful conversation can begin.'}</p>
         <form className="onboarding-form" onSubmit={submit}>
           <div className="onboarding-image-field"><div className={`onboarding-image-preview ${imagePreview ? 'has-image' : ''}`}>{imagePreview ? <img src={imagePreview} alt="Profile preview" /> : <Icon name="people" size={25} />}</div><div><label className="onboarding-upload-label" htmlFor="profile-image">Profile image<span>JPG, PNG, or WebP · max 5 MB</span></label><input id="profile-image" className="onboarding-file-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageChange} /><label className="onboarding-upload-button" htmlFor="profile-image">{imageFile || imagePreview ? 'Change image' : 'Upload image'} <Icon name="arrowRight" size={14} /></label></div></div>
           <div className="onboarding-form-grid">
@@ -99,7 +99,7 @@ export default function OnboardingPage({ user, onComplete }) {
             <div className="onboarding-wide onboarding-resume-field"><div><span className="onboarding-upload-label">Resume<span>PDF, DOC, or DOCX · max 10 MB</span></span>{resumeFile && <span className="onboarding-file-name">{resumeFile.name}</span>}</div><input id="profile-resume" className="onboarding-file-input" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={handleResumeChange} /><label className="onboarding-upload-button" htmlFor="profile-resume">{resumeFile ? 'Change resume' : metadata.resume_name ? 'Replace resume' : 'Upload resume'} <Icon name="arrowRight" size={14} /></label></div>
           </div>
           {error && <p className="login-error" role="alert">{error}</p>}
-          <div className="onboarding-actions"><span><Icon name="checkCircle" size={15} /> Your email is {user?.email}</span><button className="login-submit" type="submit" disabled={loading}>{loading ? 'Saving profile…' : 'Save and continue'} <Icon name="arrowRight" size={16} /></button></div>
+          <div className="onboarding-actions"><span><Icon name="checkCircle" size={15} /> Your email is {user?.email}</span><div className="onboarding-action-buttons">{editing && <button className="onboarding-cancel-button" type="button" onClick={onCancel || (() => navigate('/profile'))}>Cancel</button>}<button className="login-submit" type="submit" disabled={loading}>{loading ? 'Saving profile…' : editing ? 'Save changes' : 'Save and continue'} <Icon name="arrowRight" size={16} /></button></div></div>
         </form>
       </section>
     </main>

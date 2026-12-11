@@ -1144,3 +1144,17 @@ body { font-size: 19px; }
   .photo-actions .photo-caption { max-width: 50%; font-size: 9px; }
   .member-badge { max-width: 52%; }
 }
+
+.profile-page-toolbar { width: min(1210px, calc(100% - 40px)); display: flex; justify-content: flex-end; margin-top: 27px; margin-left: 132px; }
+.profile-edit-button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--paper); font-size: 11px; font-weight: 600; box-shadow: 0 8px 20px rgba(24,25,27,.04); transition: background 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.profile-edit-button:hover { border-color: #c4cacf; background: var(--tile); transform: translateY(-1px); }
+.onboarding-action-buttons { display: flex; align-items: center; gap: 9px; }
+.onboarding-cancel-button { padding: 11px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: transparent; font-size: 11px; font-weight: 600; }
+.onboarding-cancel-button:hover { color: var(--ink); background: var(--tile); }
+@media (max-width: 940px) {
+  .profile-page-toolbar { width: min(100% - 40px, 720px); margin: 25px auto 0; }
+}
+@media (max-width: 620px) {
+  .profile-page-toolbar { width: calc(100% - 32px); margin-top: 19px; }
+  .profile-edit-button { padding: 9px 12px; }
+}

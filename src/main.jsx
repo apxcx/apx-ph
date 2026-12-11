@@ -110,6 +110,7 @@ function Router() {
   if (path === '/reset-password') return <ResetPasswordPage />;
 
   if (!authenticated) return <LoginPage onSuccess={continueAfterAuth} />;
+  if (path === '/profile/edit') return <OnboardingPage user={user} editing onCancel={() => { window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} onComplete={async () => { const { data: { session } } = await supabase.auth.getSession(); setUser(session?.user || user); window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} />;
   if (path === '/onboarding' || profileIsIncomplete(user)) return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
 
   const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin';

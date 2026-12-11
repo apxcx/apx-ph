@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AppFrame, CompactFooter, Icon } from './shared.jsx';
+import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
 
 const fallbackProfileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
@@ -104,6 +104,7 @@ function App({ user }) {
     <AppFrame current="profile">
       <div className="site-shell" id="top">
       <main>
+        <div className="profile-page-toolbar container"><button className="profile-edit-button" type="button" onClick={() => navigate('/profile/edit')}><Icon name="edit" size={15} /> Edit profile</button></div>
         <section className="container profile-grid" id="profile" aria-label="Member overview">
           <article className="profile-photo-card card-surface">
             <div className="photo-overlay" />
