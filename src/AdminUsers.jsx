@@ -3,6 +3,7 @@ import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 const emptyForm = { email: '', password: '', display_name: '', role: 'profile' };
+const defaultAdminWorkerUrl = 'https://apx-ph.apxph.workers.dev';
 
 function formatDate(value) {
   if (!value) return '—';
@@ -24,7 +25,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
   const [form, setForm] = useState(emptyForm);
 
   const callAdmin = async (body) => {
-    const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL;
+    const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL || defaultAdminWorkerUrl;
     if (!supabase || !workerUrl) throw new Error('The Cloudflare user-management Worker is not configured for this deployment.');
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.access_token) throw new Error('Your session has expired. Please sign in again.');
