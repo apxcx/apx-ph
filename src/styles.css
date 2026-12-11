@@ -1754,3 +1754,19 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .app-frame:not(.is-rail-collapsed) .rail-collapse-toggle svg { transform: none !important; }
 .app-rail.is-collapsed .rail-collapse-toggle svg,
 .app-frame.is-rail-collapsed .rail-collapse-toggle svg { transform: rotate(180deg) !important; }
+
+/* Opportunity feed typography: two-step reduction for the card scale. */
+.feed-toolbar, .feed-toolbar button { font-size: 14px; }
+.share-card button { font-size: 14px; }
+.opportunity-author strong { font-size: 16px; }
+.opportunity-author span { font-size: 14px; }
+.opportunity-title-button h2 { font-size: clamp(19px, 2.2vw, 24px); }
+.opportunity-category, .opportunity-tag, .budget-pill { font-size: 13px; }
+.opportunity-description { font-size: 17px; line-height: 1.58; }
+.engagement-bar { font-size: 14px; }
+.post-actions button { font-size: 15px; }
+@media (max-width: 620px) {
+  .opportunity-title-button h2 { font-size: 20px; }
+  .opportunity-description { font-size: 16px; }
+  .post-actions button { font-size: 14px; }
+}
