@@ -1544,3 +1544,21 @@ body { font-size: 19px; }
   .app-frame:not(.is-rail-collapsed) .rail-utilities { gap: 10px; }
   .app-frame:not(.is-rail-collapsed) .rail-item--utility { min-height: 55px; }
 }
+
+/* Service and review readability: two-step increase. */
+.service-tag, .service-rating, .service-index { font-size: 15px; }
+.service-card h3 { font-size: 22px; }
+.service-card-heading p, .service-details > p { font-size: 16px; }
+.service-price, .service-toggle { font-size: 16px; }
+.service-details ul { font-size: 15px; }
+.deliverables-label { font-size: 13px; }
+.cta-button { font-size: 15px; }
+.review-subtitle { font-size: 16px; }
+.review-count { font-size: 17px; }
+.reviewer strong { font-size: 16px; }
+.reviewer span { font-size: 14px; }
+.stars { font-size: 16px; }
+.score strong { font-size: 15px; }
+.review-card p { font-size: 18px; }
+.review-card-bottom { font-size: 14px; }
+.show-all-button span, .reviews-footnote { font-size: 15px; }
