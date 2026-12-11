@@ -77,6 +77,7 @@ export function Brand({ light = false, href = '#top' }) {
 const railItems = [
   { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'network', label: 'Network', icon: 'network', path: '/network' },
+  { key: 'companies', label: 'Companies', icon: 'briefcase', path: '/network/companies', nested: true },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
   { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' },
@@ -116,7 +117,7 @@ export function AppRail({ current, collapsed, onToggle }) {
         <span className="rail-section-label">Workspace</span>
         <nav className="rail-nav" aria-label="Primary navigation">
           {railItems.filter((item) => !item.adminOnly ? (item.key !== 'admin-dashboard' || isAdmin) : isAdmin).map((item) => (
-            <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
+            <button className={`rail-item ${item.nested ? 'rail-item--nested' : ''} ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
               <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
               <span className="rail-label">{item.label}</span>
             </button>

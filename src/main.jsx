@@ -9,6 +9,7 @@ import LoginPage from './Login.jsx';
 import RegisterPage from './Register.jsx';
 import OnboardingPage from './Onboarding.jsx';
 import NetworkPage from './Network.jsx';
+import CompaniesPage from './Companies.jsx';
 import { ForgotPasswordPage, ResetPasswordPage } from './PasswordRecovery.jsx';
 import AdminUsers from './AdminUsers.jsx';
 import NotificationsPage from './Notifications.jsx';
@@ -147,6 +148,7 @@ function Router() {
   if (path.startsWith('/admin/users')) return isAdmin ? <AdminUsers mode="users" /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="User management is available to approved admin accounts." samples={[{ icon: 'people', title: 'Protected directory', copy: 'User management is available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
+  if (path.startsWith('/network/companies')) return <CompaniesPage />;
   if (path.startsWith('/network')) return <NetworkPage />;
   if (path.startsWith('/brand-guidelines')) return <BrandGuidelines />;
   if (path.startsWith('/notifications')) return <NotificationsPage />;
