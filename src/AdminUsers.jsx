@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AppFrame, CompactFooter, Icon } from './shared.jsx';
+import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 const emptyForm = { email: '', password: '', display_name: '', role: 'profile' };
@@ -13,7 +13,7 @@ function roleFor(user) {
   return user.app_metadata?.role || user.user_metadata?.role || 'member';
 }
 
-export default function AdminUsers() {
+export default function AdminUsers({ mode = 'dashboard' }) {
   const [users, setUsers] = useState([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -83,27 +83,27 @@ export default function AdminUsers() {
     <AppFrame current="admin">
       <div className="site-shell admin-shell" id="top">
         <main className="container admin-main">
-          <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>Admin dashboard</strong></div><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div></header>
+          <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>{mode === 'users' ? 'User management' : 'Admin dashboard'}</strong></div><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div></header>
 
-          <section className="admin-welcome"><div><span className="admin-welcome-kicker"><i /> Admin dashboard · {formatDate(new Date())}</span><h1>Good morning, APX<span className="title-dot">.</span></h1><p>The full picture for APX.ph — members, access, and the business network.</p></div><div className="admin-welcome-actions"><button className="admin-secondary-button" type="button" onClick={() => document.getElementById('admin-directory')?.scrollIntoView({ behavior: 'smooth' })}>View directory</button><button className="admin-primary-button" type="button" onClick={() => setShowCreate(true)}><Icon name="plus" size={16} /> Add user</button></div></section>
+          <section className="admin-welcome"><div><span className="admin-welcome-kicker"><i /> {mode === 'users' ? 'Directory / access control' : `Admin dashboard · ${formatDate(new Date())}`}</span><h1>{mode === 'users' ? 'Manage members' : <>Good morning, APX<span className="title-dot">.</span></>}</h1><p>{mode === 'users' ? 'Create, review, and manage access for the APX.ph business network.' : 'The full picture for APX.ph — members, access, and the business network.'}</p></div><div className="admin-welcome-actions">{mode === 'users' ? <button className="admin-secondary-button" type="button" onClick={() => navigate('/admin')}>Admin dashboard</button> : <button className="admin-secondary-button" type="button" onClick={() => navigate('/admin/users')}>Manage users</button>}<button className="admin-primary-button" type="button" onClick={() => setShowCreate(true)}><Icon name="plus" size={16} /> Add user</button></div></section>
 
-          <section className="admin-dashboard-metrics" aria-label="Workspace summary">
+          {mode === 'dashboard' && <section className="admin-dashboard-metrics" aria-label="Workspace summary">
             <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="people" size={17} /></span><span className="admin-metric-label">Total members</span><strong>{String(users.length).padStart(2, '0')}</strong><small>{users.filter((user) => roleFor(user) === 'admin').length} admin · {users.length} total accounts</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="checkCircle" size={17} /></span><span className="admin-metric-label">Active accounts</span><strong>{String(users.filter((user) => user.email_confirmed_at && !(user.banned_until && new Date(user.banned_until) > new Date())).length).padStart(2, '0')}</strong><small>{users.filter((user) => user.email_confirmed_at).length} confirmed · ready to sign in</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="document" size={17} /></span><span className="admin-metric-label">Profile-ready members</span><strong>{String(users.filter((user) => user.user_metadata?.profile_complete).length).padStart(2, '0')}</strong><small>Completed onboarding profiles</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="clock" size={17} /></span><span className="admin-metric-label">Needs attention</span><strong>{String(users.filter((user) => !user.email_confirmed_at || Boolean(user.banned_until && new Date(user.banned_until) > new Date())).length).padStart(2, '0')}</strong><small>Unconfirmed or suspended</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="network" size={17} /></span><span className="admin-metric-label">Network roles</span><strong>{new Set(users.map((user) => roleFor(user))).size.toString().padStart(2, '0')}</strong><small>Distinct access levels in use</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="settings" size={17} /></span><span className="admin-metric-label">Admin access</span><strong>{String(users.filter((user) => roleFor(user) === 'admin').length).padStart(2, '0')}</strong><small>Privileged workspace accounts</small><span className="admin-metric-arrow">↗</span></div>
-          </section>
+          </section>}
 
-          <section className="admin-dashboard-grid" aria-label="Admin dashboard details">
+          {mode === 'dashboard' && <section className="admin-dashboard-grid" aria-label="Admin dashboard details">
             <article className="admin-dashboard-card admin-dashboard-card--activity"><div className="admin-dashboard-card-heading"><div><span className="section-kicker">Latest members</span><h2>Recent activity</h2></div><span className="admin-dashboard-index">{users.length ? `${Math.min(users.length, 4)} latest` : 'No activity'}</span></div>{users.length === 0 ? <p className="admin-dashboard-empty">Member activity will appear here after the directory loads.</p> : <div className="admin-recent-list">{[...users].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0, 4).map((member) => <div className="admin-recent-row" key={member.id}><span className="admin-avatar">{(member.user_metadata?.display_name || member.email || '?').slice(0, 1).toUpperCase()}</span><div><strong>{member.user_metadata?.display_name || member.email?.split('@')[0]}</strong><small>{member.email}</small></div><time>{formatDate(member.created_at)}</time></div>)}</div>}</article>
             <article className="admin-dashboard-card admin-dashboard-card--quick"><div className="admin-dashboard-card-heading"><div><span className="section-kicker">Shortcuts</span><h2>Quick actions</h2></div><span className="admin-dashboard-index">01 / 03</span></div><div className="admin-quick-actions"><button type="button" onClick={() => setShowCreate(true)}><span><Icon name="plus" size={15} /></span><strong>Add a user</strong><small>Create a confirmed workspace account</small><Icon name="arrowRight" size={14} /></button><button type="button" onClick={loadUsers}><span><Icon name="arrowRight" size={15} /></span><strong>Refresh directory</strong><small>Pull the latest account state</small><Icon name="arrowRight" size={14} /></button></div></article>
-          </section>
+          </section>}
 
-          <section className="admin-panel" id="admin-directory">
+          {mode === 'users' && <section className="admin-panel" id="admin-directory">
             <div className="admin-panel-toolbar">
-              <div><span className="section-kicker">Directory</span><h2>All users</h2></div>
+              <div><span className="section-kicker">Protected directory</span><h2>All users</h2></div>
               <label className="admin-search"><Icon name="search" size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by email, name, or role" /></label>
             </div>
             {error && <div className="admin-alert admin-alert--error" role="alert"><Icon name="close" size={15} />{error}</div>}
@@ -132,7 +132,7 @@ export default function AdminUsers() {
               </table>
             </div>
             <div className="admin-panel-foot"><span><i className="admin-live-dot" /> Changes are applied through a protected Cloudflare Worker.</span><button type="button" onClick={loadUsers}><Icon name="arrowRight" size={14} /> Refresh directory</button></div>
-          </section>
+          </section>}
         </main>
         <CompactFooter />
       </div>
