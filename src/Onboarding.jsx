@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from './shared.jsx';
 import { supabase } from './supabase.js';
 
@@ -14,7 +14,22 @@ export default function OnboardingPage({ user, onComplete }) {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(metadata.avatar_url || '');
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+
+  useEffect(() => () => { if (imagePreview.startsWith('blob:')) URL.revokeObjectURL(imagePreview); }, [imagePreview]);
+
+  const handleImageChange = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { setError('Choose a JPG, PNG, or WebP profile image.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setError('Profile images must be 5 MB or smaller.'); return; }
+    setError('');
+    if (imagePreview.startsWith('blob:')) URL.revokeObjectURL(imagePreview);
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -25,7 +40,16 @@ export default function OnboardingPage({ user, onComplete }) {
     }
     if (!supabase) { setError('Authentication is not configured for this deployment.'); return; }
     setLoading(true);
-    const { error: updateError } = await supabase.auth.updateUser({ data: { ...form, display_name: form.display_name.trim(), profile_complete: true } });
+    let avatarUrl = metadata.avatar_url || '';
+    if (imageFile) {
+      const extension = imageFile.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const path = `${user.id}/profile-${Date.now()}.${extension}`;
+      const { error: uploadError } = await supabase.storage.from('avatars').upload(path, imageFile, { cacheControl: '3600', upsert: true, contentType: imageFile.type });
+      if (uploadError) { setLoading(false); setError(`Profile image upload failed: ${uploadError.message}`); return; }
+      const { data: publicData } = supabase.storage.from('avatars').getPublicUrl(path);
+      avatarUrl = publicData.publicUrl;
+    }
+    const { error: updateError } = await supabase.auth.updateUser({ data: { ...form, display_name: form.display_name.trim(), avatar_url: avatarUrl, profile_complete: true } });
     setLoading(false);
     if (updateError) { setError(updateError.message); return; }
     onComplete();
@@ -38,6 +62,7 @@ export default function OnboardingPage({ user, onComplete }) {
         <h1>Make your profile<br /><em>easy to trust</em><span className="title-dot">.</span></h1>
         <p className="onboarding-intro">A few clear details help people understand who you are, what you do, and where a useful conversation can begin.</p>
         <form className="onboarding-form" onSubmit={submit}>
+          <div className="onboarding-image-field"><div className={`onboarding-image-preview ${imagePreview ? 'has-image' : ''}`}>{imagePreview ? <img src={imagePreview} alt="Profile preview" /> : <Icon name="people" size={25} />}</div><div><label className="onboarding-upload-label" htmlFor="profile-image">Profile image<span>JPG, PNG, or WebP · max 5 MB</span></label><input id="profile-image" className="onboarding-file-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageChange} /><label className="onboarding-upload-button" htmlFor="profile-image">{imageFile || imagePreview ? 'Change image' : 'Upload image'} <Icon name="arrowRight" size={14} /></label></div></div>
           <div className="onboarding-form-grid">
             <label>Identity / full name<input value={form.display_name} onChange={(event) => update('display_name', event.target.value)} required /></label>
             <label>Role or title<input value={form.role} onChange={(event) => update('role', event.target.value)} placeholder="Designer, founder, consultant…" required /></label>

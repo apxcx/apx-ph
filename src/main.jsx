@@ -117,7 +117,7 @@ function Router() {
   if (path.startsWith('/notifications')) return <UtilityPlaceholder current="notifications" icon="bell" eyebrow="Utility / notifications" title="Notifications" copy="Your updates, replies, and community activity will appear here." samples={[{ icon: 'comment', title: 'Maya replied to your opportunity', copy: '“This direction feels like a thoughtful fit.”', meta: '2h ago' }, { icon: 'people', title: 'New community connection', copy: 'Theo Alvarez started following your profile.', meta: 'Yesterday' }]} />;
   if (path.startsWith('/help')) return <UtilityPlaceholder current="help" icon="help" eyebrow="Utility / help" title="Help" copy="Helpful guidance and support resources will be available here soon." samples={[{ icon: 'document', title: 'Getting started with APX.ph', copy: 'A short guide to profiles, opportunities, and proposals.', meta: 'Guide' }, { icon: 'people', title: 'Contact community support', copy: 'Find a clear next step when you need a hand.', meta: 'Support' }]} />;
   if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
-  if (path.startsWith('/profile')) return <App />;
+  if (path.startsWith('/profile')) return <App user={user} />;
   return <Opportunities />;
 }
 

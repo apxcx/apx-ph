@@ -940,6 +940,14 @@ body { font-size: 19px; }
 .onboarding-card h1 em { color: var(--muted-2); font-style: normal; }
 .onboarding-intro { max-width: 540px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .onboarding-form { margin-top: 35px; }
+.onboarding-image-field { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.onboarding-image-preview { width: 70px; height: 70px; display: grid; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px dashed #cfd5d8; border-radius: 50%; color: var(--muted-2); background: var(--tile); }
+.onboarding-image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.onboarding-upload-label { display: grid; gap: 4px; color: var(--ink); font-size: 11px; font-weight: 600; }
+.onboarding-upload-label span { color: var(--muted-2); font-size: 9px; font-weight: 400; }
+.onboarding-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
+.onboarding-upload-button { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--paper); font-size: 10px; cursor: pointer; }
+.onboarding-upload-button:hover { border-color: #bcc3c7; background: var(--tile); }
 .onboarding-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
 .onboarding-form label { display: grid; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 600; }
 .onboarding-form input, .onboarding-form textarea { width: 100%; resize: vertical; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; outline: none; color: var(--ink); background: var(--canvas); font: inherit; font-size: 12px; font-weight: 400; }
@@ -1022,6 +1030,7 @@ body { font-size: 19px; }
   .app-frame.is-rail-collapsed .app-content { margin-left: 68px; }
   .onboarding-page { padding: 20px 14px; }
   .onboarding-form-grid { grid-template-columns: 1fr; }
+  .onboarding-image-field { align-items: flex-start; }
   .onboarding-wide { grid-column: auto; }
   .onboarding-actions { align-items: stretch; flex-direction: column; }
   .onboarding-actions .login-submit { width: 100%; }

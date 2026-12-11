@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { AppFrame, CompactFooter, Icon } from './shared.jsx';
 
-const profileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
+const fallbackProfileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
 const services = [
   {
@@ -71,10 +71,11 @@ function RailControls({ onPrev, onNext, label }) {
   );
 }
 
-function App() {
+function App({ user }) {
   const [openService, setOpenService] = useState(null);
   const [activeReview, setActiveReview] = useState(0);
   const [connected, setConnected] = useState(false);
+  const profileImage = user?.user_metadata?.avatar_url || fallbackProfileImage;
   const servicesRail = useRef(null);
   const reviewsRail = useRef(null);
 
