@@ -83,20 +83,17 @@ export default function AdminUsers() {
     <AppFrame current="admin">
       <div className="site-shell admin-shell" id="top">
         <main className="container admin-main">
-          <header className="admin-header">
-            <div>
-              <span className="section-kicker">APX.ph / Admin dashboard</span>
-              <h1>Admin <em>Dashboard</em><span className="title-dot">.</span></h1>
-              <p>Keep the business network healthy, review member access, and make the next account action clear.</p>
-            </div>
-            <button className="admin-primary-button" type="button" onClick={() => setShowCreate(true)}><Icon name="plus" size={16} /> Add user</button>
-          </header>
+          <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>Admin dashboard</strong></div><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div></header>
 
-          <section className="admin-summary-grid" aria-label="Workspace summary">
-            <div className="admin-summary-card"><span>Total members</span><strong>{users.length}</strong><small>Accounts in Supabase Auth</small></div>
-            <div className="admin-summary-card"><span>Active</span><strong>{users.filter((user) => user.email_confirmed_at && !(user.banned_until && new Date(user.banned_until) > new Date())).length}</strong><small>Ready to sign in</small></div>
-            <div className="admin-summary-card"><span>Needs attention</span><strong>{users.filter((user) => !user.email_confirmed_at || Boolean(user.banned_until && new Date(user.banned_until) > new Date())).length}</strong><small>Unconfirmed or suspended</small></div>
-            <div className="admin-summary-card"><span>Admins</span><strong>{users.filter((user) => roleFor(user) === 'admin').length}</strong><small>Privileged workspace accounts</small></div>
+          <section className="admin-welcome"><div><span className="admin-welcome-kicker"><i /> Admin dashboard · {formatDate(new Date())}</span><h1>Good morning, APX<span className="title-dot">.</span></h1><p>The full picture for APX.ph — members, access, and the business network.</p></div><div className="admin-welcome-actions"><button className="admin-secondary-button" type="button" onClick={() => document.getElementById('admin-directory')?.scrollIntoView({ behavior: 'smooth' })}>View directory</button><button className="admin-primary-button" type="button" onClick={() => setShowCreate(true)}><Icon name="plus" size={16} /> Add user</button></div></section>
+
+          <section className="admin-dashboard-metrics" aria-label="Workspace summary">
+            <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="people" size={17} /></span><span className="admin-metric-label">Total members</span><strong>{String(users.length).padStart(2, '0')}</strong><small>{users.filter((user) => roleFor(user) === 'admin').length} admin · {users.length} total accounts</small><span className="admin-metric-arrow">↗</span></div>
+            <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="checkCircle" size={17} /></span><span className="admin-metric-label">Active accounts</span><strong>{String(users.filter((user) => user.email_confirmed_at && !(user.banned_until && new Date(user.banned_until) > new Date())).length).padStart(2, '0')}</strong><small>{users.filter((user) => user.email_confirmed_at).length} confirmed · ready to sign in</small><span className="admin-metric-arrow">↗</span></div>
+            <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="document" size={17} /></span><span className="admin-metric-label">Profile-ready members</span><strong>{String(users.filter((user) => user.user_metadata?.profile_complete).length).padStart(2, '0')}</strong><small>Completed onboarding profiles</small><span className="admin-metric-arrow">↗</span></div>
+            <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="clock" size={17} /></span><span className="admin-metric-label">Needs attention</span><strong>{String(users.filter((user) => !user.email_confirmed_at || Boolean(user.banned_until && new Date(user.banned_until) > new Date())).length).padStart(2, '0')}</strong><small>Unconfirmed or suspended</small><span className="admin-metric-arrow">↗</span></div>
+            <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="network" size={17} /></span><span className="admin-metric-label">Network roles</span><strong>{new Set(users.map((user) => roleFor(user))).size.toString().padStart(2, '0')}</strong><small>Distinct access levels in use</small><span className="admin-metric-arrow">↗</span></div>
+            <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="settings" size={17} /></span><span className="admin-metric-label">Admin access</span><strong>{String(users.filter((user) => roleFor(user) === 'admin').length).padStart(2, '0')}</strong><small>Privileged workspace accounts</small><span className="admin-metric-arrow">↗</span></div>
           </section>
 
           <section className="admin-dashboard-grid" aria-label="Admin dashboard details">
@@ -104,7 +101,7 @@ export default function AdminUsers() {
             <article className="admin-dashboard-card admin-dashboard-card--quick"><div className="admin-dashboard-card-heading"><div><span className="section-kicker">Shortcuts</span><h2>Quick actions</h2></div><span className="admin-dashboard-index">01 / 03</span></div><div className="admin-quick-actions"><button type="button" onClick={() => setShowCreate(true)}><span><Icon name="plus" size={15} /></span><strong>Add a user</strong><small>Create a confirmed workspace account</small><Icon name="arrowRight" size={14} /></button><button type="button" onClick={loadUsers}><span><Icon name="arrowRight" size={15} /></span><strong>Refresh directory</strong><small>Pull the latest account state</small><Icon name="arrowRight" size={14} /></button></div></article>
           </section>
 
-          <section className="admin-panel">
+          <section className="admin-panel" id="admin-directory">
             <div className="admin-panel-toolbar">
               <div><span className="section-kicker">Directory</span><h2>All users</h2></div>
               <label className="admin-search"><Icon name="search" size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by email, name, or role" /></label>
