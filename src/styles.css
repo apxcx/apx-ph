@@ -1600,6 +1600,19 @@ body { font-size: 19px; }
 @media (max-width: 760px) { .companies-header { align-items: flex-start; flex-direction: column; }.companies-header .network-invite-button { margin-top: 4px; }.companies-grid { grid-template-columns: 1fr; }.company-card { min-height: 280px; }.rail-item--nested { padding-left: 17px; } }
 
 .company-mark--image { overflow: hidden; object-fit: cover; background: var(--tile); }
+.company-card-link { display: block; flex: 1; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
+.company-card-link:hover .company-card-copy h3 { color: #78951b; }
+.company-card-link:focus-visible { outline: 2px solid #cff628; outline-offset: 5px; border-radius: 12px; }
+.company-profile-photo { display: grid; place-items: center; overflow: hidden; background: #e7e1f4; }
+.company-profile-mark { position: relative; z-index: 1; display: grid; width: 42%; aspect-ratio: 1; place-items: center; overflow: hidden; border-radius: 25%; color: #20231f; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(34px, 6vw, 72px); font-weight: 800; letter-spacing: -.08em; box-shadow: 0 20px 45px rgba(24,25,27,.12); }
+.company-profile-mark img { width: 100%; height: 100%; object-fit: cover; }
+.company-capability-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 30px; }
+.company-capability-card { min-height: 180px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); box-shadow: 0 10px 30px rgba(24,25,27,.035); }
+.company-capability-card > span { color: var(--muted-2); font-size: 12px; letter-spacing: .12em; }
+.company-capability-card h3 { margin: 31px 0 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; letter-spacing: -.06em; }
+.company-capability-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.company-profile-missing { min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 12px; padding: 32px; background: var(--canvas); text-align: center; }
+.company-profile-missing svg { color: #78951b; }.company-profile-missing h1 { margin: 0 0 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; letter-spacing: -.08em; }
 .company-logo-preview { border-radius: 16px; }
 .company-create-page { align-items: start; padding-top: 52px; padding-bottom: 70px; }
 .company-create-page .onboarding-card { width: min(920px, 100%); }
@@ -1769,6 +1782,12 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .opportunity-title-button h2 { font-size: 20px; }
   .opportunity-description { font-size: 16px; }
   .post-actions button { font-size: 14px; }
+}
+
+@media (max-width: 620px) {
+  .company-capability-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
+  .company-capability-card { min-height: 0; padding: 17px; }
+  .company-capability-card h3 { margin-top: 22px; font-size: 20px; }
 }
 
 /* Sidebar CTA label size. */

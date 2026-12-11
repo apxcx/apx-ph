@@ -14,8 +14,8 @@ function CompanyMark({ company }) {
 
 function CompanyCard({ company, followed, onToggle }) {
   return <article className="company-card">
-    <div className="company-card-top"><CompanyMark company={company} /><span className="company-card-index">{String(company.id.length).padStart(2, '0')} / COMPANY</span></div>
-    <div className="company-card-copy"><h3>{company.name}</h3><span className="company-type">{company.type}</span><span className="company-location"><Icon name="globe" size={14} /> {company.location}</span><p>{company.note}</p></div>
+    <button className="company-card-link" type="button" onClick={() => navigate(`/network/companies/${company.id}`)}><div className="company-card-top"><CompanyMark company={company} /><span className="company-card-index">{String(company.id.length).padStart(2, '0')} / COMPANY</span></div>
+    <div className="company-card-copy"><h3>{company.name}</h3><span className="company-type">{company.type}</span><span className="company-location"><Icon name="globe" size={14} /> {company.location}</span><p>{company.note}</p></div></button>
     <button className={`company-follow ${followed ? 'is-following' : ''}`} type="button" onClick={() => onToggle(company.id)}>{followed ? <><Icon name="check" size={15} /> Following</> : <><Icon name="plus" size={15} /> Follow</>}</button>
   </article>;
 }
@@ -36,6 +36,28 @@ export default function CompaniesPage() {
     {notice && <div className="network-notice" role="status"><Icon name="checkCircle" size={15} />{notice}</div>}
     <section className="companies-directory"><div className="network-section-heading"><div><span className="section-kicker">APX.ph directory</span><h2>Companies worth knowing</h2></div><span>{companies.length} businesses</span></div><div className="companies-grid">{companies.map((company) => <CompanyCard key={company.id} company={company} followed={Boolean(following[company.id])} onToggle={toggleFollow} />)}</div></section>
   </main></div></AppFrame>;
+}
+
+export function CompanyProfilePage({ companyId }) {
+  const [company, setCompany] = useState(null);
+  const [followed, setFollowed] = useState(false);
+  useEffect(() => {
+    let companies = [];
+    try { companies = JSON.parse(window.localStorage.getItem('apx-companies') || 'null') || starterCompanies; } catch { companies = starterCompanies; }
+    const match = companies.find((item) => item.id === companyId);
+    setCompany(match || null);
+    try { setFollowed(Boolean(JSON.parse(window.localStorage.getItem('apx-following') || '{}')[companyId])); } catch { setFollowed(false); }
+  }, [companyId]);
+  if (!company) return <AppFrame current="companies"><main className="company-profile-missing"><Icon name="briefcase" size={28} /><h1>Company not found</h1><button className="company-submit" type="button" onClick={() => navigate('/network/companies')}><Icon name="arrowLeft" size={16} /> Back to companies</button></main></AppFrame>;
+  const setFollow = () => { const next = !followed; let current = {}; try { current = JSON.parse(window.localStorage.getItem('apx-following') || '{}'); } catch { current = {}; } window.localStorage.setItem('apx-following', JSON.stringify({ ...current, [company.id]: next })); setFollowed(next); };
+  const website = company.website || '';
+  const email = company.email || '';
+  const capabilities = [
+    { number: '01', title: company.type, copy: 'Focused work shaped around practical goals, clear decisions, and useful outcomes.' },
+    { number: '02', title: 'Partnerships', copy: 'Open to thoughtful conversations with teams and professionals doing meaningful work.' },
+    { number: '03', title: 'Ways to work', copy: 'Remote-friendly collaboration with a calm, direct, and dependable process.' }
+  ];
+  return <AppFrame current="companies"><div className="site-shell company-profile-page" id="top"><div className="profile-page-toolbar container"><button className="profile-edit-button" type="button" onClick={() => navigate('/network/companies')}><Icon name="arrowLeft" size={15} /> Back to companies</button></div><section className="container profile-grid" aria-label="Company overview"><article className="profile-photo-card card-surface company-profile-photo"><div className="photo-overlay" /><div className={`company-profile-mark company-mark--${company.tone}`}>{company.logo ? <img src={company.logo} alt={`${company.name} logo`} /> : company.initials}</div><div className="verified-orb" aria-label="Company profile"><Icon name="check" size={15} /></div><div className="member-badge"><span className="eyebrow">Company</span><strong>{company.name}</strong></div><div className="photo-actions"><button className={`profile-connect-button ${followed ? 'is-connected' : ''}`} type="button" onClick={setFollow}><Icon name={followed ? 'check' : 'plus'} size={14} /> {followed ? 'Following' : 'Follow'}</button></div></article><article className="info-card card-surface"><div className="card-heading-row"><div><span className="section-kicker">01 / company</span><h1>{company.name}<br /><em>Information</em></h1></div><span className="micro-label">Directory<br />Profile</span></div><div className="verified-grid">{[{ label: 'Company type', value: company.type, detail: 'Business category' }, { label: 'Location', value: company.location, detail: 'Operating location' }, { label: 'Website', value: website || 'Not provided', detail: website ? 'Open website' : 'No website link', link: website }, { label: 'Contact email', value: email || 'Not provided', detail: email ? 'Email company' : 'No email listed', link: email ? `mailto:${email}` : '' }].map((item) => { const content = <><span className="check-badge"><Icon name="check" size={14} /></span><span className="verified-tile-copy"><span>{item.label}</span><strong title={item.value}>{item.value}</strong><small>{item.detail}</small></span></>; return item.link ? <a className="verified-tile verified-tile--link" href={item.link} target="_blank" rel="noreferrer" key={item.label}>{content}</a> : <div className="verified-tile" key={item.label}>{content}</div>; })}</div><div className="info-footer"><span>Company details from the APX.ph directory.</span><span className="tiny-arrow">↗</span></div></article><article className="about-card card-surface"><div className="about-card-top"><span className="section-kicker">02 / introduction</span><span className="circle-number">02</span></div><h2>About {company.name}</h2><span className="location-pill"><span className="location-pin" /> {company.location}</span><div className="about-copy"><p>{company.note}</p><p>Connect with {company.name} to explore a useful next conversation.</p></div><div className="about-bottom"><span>APX.ph company directory</span><span className="line-arrow">→</span></div></article></section><section className="container services-section company-capabilities" aria-labelledby="company-capabilities-title"><div className="section-topline"><div><span className="section-kicker">03 / how {company.name} works</span><h2 id="company-capabilities-title">Capabilities<span className="title-dot">.</span></h2></div><span className="rail-note">Company profile</span></div><div className="company-capability-grid">{capabilities.map((item) => <article className="company-capability-card" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div></section></div></AppFrame>;
 }
 
 export function CreateCompanyPage() {
