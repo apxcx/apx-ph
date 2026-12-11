@@ -111,7 +111,7 @@ export function AppRail({ current, collapsed, onToggle }) {
           <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         </div>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>
-        <button className="rail-action" type="button" onClick={() => navigate('/opportunities')}><Icon name="plus" size={18} /><span className="rail-label">New opportunity</span><kbd className="rail-shortcut">N</kbd></button>
+        <button className="rail-action" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={18} /><span className="rail-label">New opportunity</span><kbd className="rail-shortcut">N</kbd></button>
         <span className="rail-section-label">Workspace</span>
         <nav className="rail-nav" aria-label="Primary navigation">
           {railItems.filter((item) => item.key !== 'admin' || isAdmin).map((item) => (

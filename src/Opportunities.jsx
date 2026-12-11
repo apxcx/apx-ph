@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AppFrame, CompactFooter, Icon } from './shared.jsx';
+import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
 
 export const opportunitySeed = [
   {
@@ -103,6 +103,15 @@ function UserAvatar({ user, size = 'normal' }) {
 }
 
 const fallbackUserAvatar = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80';
+
+function storedOpportunities() {
+  try {
+    const value = JSON.parse(window.localStorage.getItem('apx-user-opportunities') || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
 
 function FilterSidebar({ activeCategory, setActiveCategory, savedOnly, setSavedOnly, posts }) {
   return (
@@ -238,8 +247,59 @@ export function OpportunityFullPage({ opportunityId }) {
   );
 }
 
+export function CreateOpportunityPage({ user }) {
+  const metadata = user?.user_metadata || {};
+  const displayName = metadata.display_name || user?.email?.split('@')[0] || 'Member';
+  const avatar = metadata.avatar_url || fallbackUserAvatar;
+  const [form, setForm] = useState({ title: '', category: 'Web Design', tags: '', budget: '', timeline: '', description: '' });
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (!form.title.trim() || !form.description.trim()) { setError('Add a title and a clear description before publishing.'); return; }
+    setSaving(true);
+    const tags = [form.category, ...form.tags.split(',').map((tag) => tag.trim()).filter(Boolean)].filter((tag, index, list) => list.indexOf(tag) === index);
+    const newPost = {
+      id: `user-${Date.now()}`,
+      author: { name: displayName, role: metadata.role || 'Community member', image: avatar },
+      title: form.title.trim(), category: form.category, tags,
+      budget: form.budget.trim() || 'Budget open', budgetType: 'Project budget', posted: 'Just now',
+      description: form.description.trim(), image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80',
+      attachmentLabel: 'Opportunity brief', attachmentMeta: `${form.category} brief`, likes: 0, comments: [],
+      timeline: form.timeline.trim() || 'To be discussed', scope: [], requirements: tags.slice(1), client: displayName,
+      clientMeta: 'Just now · 1 opportunity posted'
+    };
+    window.localStorage.setItem('apx-user-opportunities', JSON.stringify([newPost, ...storedOpportunities()]));
+    setSaving(false);
+    navigate('/opportunities');
+  };
+
+  return (
+    <AppFrame current="home">
+      <div className="site-shell create-opportunity-page" id="top">
+        <main className="container create-opportunity-main">
+          <div className="create-opportunity-topbar"><button type="button" onClick={() => navigate('/opportunities')}>← Back to opportunities</button><span>New opportunity</span></div>
+          <section className="create-opportunity-card">
+            <div className="create-opportunity-heading"><div><span className="section-kicker">Opportunity / 01</span><h1>Make room for<br /><em>the right fit</em><span className="title-dot">.</span></h1><p>Share a clear brief with the APX.ph community and start a useful conversation.</p></div><UserAvatar user={{ name: displayName, image: avatar }} size="large" /></div>
+            <form className="create-opportunity-form" onSubmit={submit}>
+              <label className="create-field create-field--wide">Opportunity title<input value={form.title} onChange={(event) => update('title', event.target.value)} placeholder="What kind of help are you looking for?" required /></label>
+              <div className="create-form-grid"><label className="create-field">Category<select value={form.category} onChange={(event) => update('category', event.target.value)}>{categories.slice(1).map((category) => <option key={category}>{category}</option>)}</select></label><label className="create-field">Budget or rate<input value={form.budget} onChange={(event) => update('budget', event.target.value)} placeholder="$1,200–1,800 or open" /></label><label className="create-field">Timeline<input value={form.timeline} onChange={(event) => update('timeline', event.target.value)} placeholder="3–4 weeks" /></label><label className="create-field">Skills / tags<input value={form.tags} onChange={(event) => update('tags', event.target.value)} placeholder="Figma, strategy, research" /></label></div>
+              <label className="create-field create-field--wide">Description<textarea rows="8" value={form.description} onChange={(event) => update('description', event.target.value)} placeholder="Describe the context, the outcome you need, and what a good collaboration would look like." required /></label>
+              {error && <p className="login-error" role="alert">{error}</p>}
+              <div className="create-opportunity-actions"><span><Icon name="checkCircle" size={15} /> Posted as {displayName}</span><div><button className="onboarding-cancel-button" type="button" onClick={() => navigate('/opportunities')}>Cancel</button><button className="login-submit" type="submit" disabled={saving}>{saving ? 'Publishing…' : 'Publish opportunity'} <Icon name="arrowRight" size={16} /></button></div></div>
+            </form>
+          </section>
+        </main>
+        <CompactFooter />
+      </div>
+    </AppFrame>
+  );
+}
+
 export default function Opportunities({ user }) {
-  const [posts, setPosts] = useState(opportunitySeed.map((post) => ({ ...post, liked: false, bookmarked: false })));
+  const [posts, setPosts] = useState(() => [...storedOpportunities(), ...opportunitySeed].map((post) => ({ ...post, liked: false, bookmarked: false })));
   const [activeCategory, setActiveCategory] = useState('All opportunities');
   const [savedOnly, setSavedOnly] = useState(false);
   const [commentsOpen, setCommentsOpen] = useState(null);
@@ -270,7 +330,7 @@ export default function Opportunities({ user }) {
         <div className="container opportunities-layout">
           <section className="opportunity-feed" aria-label="Opportunities feed">
             <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><button type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}>Clear filters ↗</button></div>
-            <div className="share-card"><UserAvatar user={{ name: 'You', image: currentAvatar }} /><button type="button" onClick={() => setSelectedPostId('op-01')}>Share an opportunity with the community…</button><span className="share-icon"><Icon name="paperclip" size={16} /></span></div>
+            <div className="share-card"><UserAvatar user={{ name: 'You', image: currentAvatar }} /><button type="button" onClick={() => navigate('/opportunities/new')}>Share an opportunity with the community…</button><span className="share-icon"><Icon name="paperclip" size={16} /></span></div>
             {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>No saved opportunities yet</h2><p>Use the bookmark control on any post to keep it close.</p><button type="button" onClick={() => setSavedOnly(false)}>Browse all opportunities</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> All posts, users, and interactions are placeholder content for prototype review.</div>
           </section>
