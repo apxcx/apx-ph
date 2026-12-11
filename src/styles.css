@@ -1575,7 +1575,7 @@ body { font-size: 19px; }
 .rail-item:not(.is-active):hover .rail-icon { background: transparent; }
 
 /* Network Companies directory and navigation refinements. */
-.rail-item--nested { padding-left: 30px; color: #686e75; }
+.rail-item--nested { padding-left: 30px; color: inherit; }
 .rail-item--nested .rail-icon { width: 24px; height: 24px; }
 .rail-collapse-toggle svg,
 .app-rail.is-collapsed .rail-collapse-toggle svg,
