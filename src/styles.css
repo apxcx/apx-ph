@@ -1599,6 +1599,16 @@ body { font-size: 19px; }
 .company-modal-backdrop { position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(15, 17, 18, .42); }.company-modal { width: min(100%, 530px); padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 25px 80px rgba(0,0,0,.2); }.company-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 25px; }.company-modal-heading h2 { margin: 10px 0 0; font-size: 30px; letter-spacing: -.06em; }.company-modal-close { display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 50%; color: var(--muted); background: #f4f5f5; }.company-modal label { display: grid; gap: 8px; margin-top: 16px; color: var(--ink); font-size: 13px; font-weight: 700; }.company-modal input, .company-modal textarea { width: 100%; box-sizing: border-box; padding: 12px 13px; border: 1px solid var(--line); border-radius: 8px; outline: 0; color: var(--ink); background: #fafbfb; font: inherit; font-size: 14px; font-weight: 400; }.company-modal input:focus, .company-modal textarea:focus { border-color: #9eb62d; box-shadow: 0 0 0 3px rgba(207,246,40,.18); }.company-submit { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 13px 18px; border: 0; border-radius: 999px; color: var(--ink); background: #cff628; font-size: 14px; font-weight: 800; }
 @media (max-width: 760px) { .companies-header { align-items: flex-start; flex-direction: column; }.companies-header .network-invite-button { margin-top: 4px; }.companies-grid { grid-template-columns: 1fr; }.company-card { min-height: 280px; }.rail-item--nested { padding-left: 17px; } }
 
+.company-mark--image { overflow: hidden; object-fit: cover; background: var(--tile); }
+.company-logo-preview { border-radius: 16px; }
+.company-create-page { align-items: start; padding-top: 52px; padding-bottom: 70px; }
+.company-create-page .onboarding-card { width: min(920px, 100%); }
+@media (max-width: 620px) {
+  .company-create-page { padding-top: 20px; padding-bottom: 40px; }
+  .company-create-page .onboarding-card { padding: 20px; }
+  .company-create-page .onboarding-card h1 { font-size: clamp(36px, 11vw, 50px); }
+}
+
 /* Final responsive pass: keep the desktop scale while making tablet and mobile calm, readable, and touch-safe. */
 html, body, #root { max-width: 100%; overflow-x: hidden; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
