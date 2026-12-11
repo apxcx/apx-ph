@@ -1194,3 +1194,12 @@ body { font-size: 19px; }
   .create-opportunity-actions { align-items: stretch; flex-direction: column; }
   .create-opportunity-actions > div { justify-content: flex-end; }
 }
+
+/* Keep the collapse control directly beneath the brand mark */
+.app-rail > .rail-collapse-toggle { align-self: flex-start; margin: 10px 0 4px 8px; }
+.app-rail.is-collapsed > .rail-collapse-toggle { position: static; align-self: center; width: 27px; height: 27px; margin: 10px 0 4px; }
+.app-rail.is-collapsed > .rail-collapse-toggle svg { transform: none; }
+@media (max-width: 940px) {
+  .app-rail > .rail-collapse-toggle { position: static; align-self: center; width: 27px; height: 27px; margin: 10px 0 4px; }
+  .app-rail > .rail-collapse-toggle svg { transform: none; }
+}
