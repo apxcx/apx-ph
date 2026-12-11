@@ -80,7 +80,8 @@ const railItems = [
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
   { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' },
-  { key: 'admin', label: 'Admin', icon: 'settings', path: '/admin/users' }
+  { key: 'admin-dashboard', label: 'Admin Dashboard', icon: 'settings', path: '/admin' },
+  { key: 'admin-users', label: 'User Management', icon: 'people', path: '/admin/users', adminOnly: true }
 ];
 
 export function AppRail({ current, collapsed, onToggle }) {
@@ -114,7 +115,7 @@ export function AppRail({ current, collapsed, onToggle }) {
         <button className="rail-action" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={18} /><span className="rail-label">New opportunity</span><kbd className="rail-shortcut">N</kbd></button>
         <span className="rail-section-label">Workspace</span>
         <nav className="rail-nav" aria-label="Primary navigation">
-          {railItems.filter((item) => item.key !== 'admin' || isAdmin).map((item) => (
+          {railItems.filter((item) => !item.adminOnly ? (item.key !== 'admin-dashboard' || isAdmin) : isAdmin).map((item) => (
             <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
               <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
               <span className="rail-label">{item.label}</span>

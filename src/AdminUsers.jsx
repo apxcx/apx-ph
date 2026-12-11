@@ -80,7 +80,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
   const updateField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
 
   return (
-    <AppFrame current="admin">
+    <AppFrame current={mode === 'users' ? 'admin-users' : 'admin-dashboard'}>
       <div className="site-shell admin-shell" id="top">
         <main className="container admin-main">
           <header className="admin-reference-topbar"><div><span>Administrator · APX.ph Business Network</span><strong>{mode === 'users' ? 'User management' : 'Admin dashboard'}</strong></div><div className="admin-account-pill"><span>A1</span><div><strong>APX 1</strong><small>Administrator</small></div><span>⌄</span></div></header>
