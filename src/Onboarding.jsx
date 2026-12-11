@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
+import { defaultServices } from './profileData.js';
 
 export default function OnboardingPage({ user, onComplete, editing = false, onCancel }) {
   const metadata = user?.user_metadata || {};
@@ -13,12 +14,16 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
     portfolio: metadata.portfolio || '',
     bio: metadata.bio || ''
   });
+  const [services, setServices] = useState(Array.isArray(metadata.services) && metadata.services.length ? metadata.services : defaultServices);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(metadata.avatar_url || '');
   const [resumeFile, setResumeFile] = useState(null);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+  const updateService = (index, field, value) => setServices((current) => current.map((service, serviceIndex) => serviceIndex === index ? { ...service, [field]: value } : service));
+  const addService = () => setServices((current) => [...current, { ...defaultServices[0], title: 'New service', category: 'Service', summary: '', detail: '', deliverables: [''] }]);
+  const removeService = (index) => setServices((current) => current.filter((_, serviceIndex) => serviceIndex !== index));
   const handleBack = async () => {
     if (editing) {
       (onCancel || (() => navigate('/profile')))();
@@ -91,7 +96,8 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
       resumeUrl = publicData.publicUrl;
       resumeName = resumeFile.name;
     }
-    const { error: updateError } = await supabase.auth.updateUser({ data: { ...form, display_name: form.display_name.trim(), avatar_url: avatarUrl, resume_url: resumeUrl, resume_name: resumeName, profile_complete: true } });
+    const cleanedServices = services.map((service) => ({ ...service, title: service.title.trim(), category: service.category.trim(), price: service.price.trim(), summary: service.summary.trim(), detail: service.detail.trim(), deliverables: service.deliverables.map((item) => item.trim()).filter(Boolean) })).filter((service) => service.title);
+    const { error: updateError } = await supabase.auth.updateUser({ data: { ...form, display_name: form.display_name.trim(), services: cleanedServices, avatar_url: avatarUrl, resume_url: resumeUrl, resume_name: resumeName, profile_complete: true } });
     setLoading(false);
     if (updateError) { setError(updateError.message); return; }
     onComplete();
@@ -114,6 +120,7 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
             <label className="onboarding-wide">Location<input value={form.location} onChange={(event) => update('location', event.target.value)} placeholder="City, country" required /></label>
             <label className="onboarding-wide">Portfolio Link<input type="url" value={form.portfolio} onChange={(event) => update('portfolio', event.target.value)} placeholder="https://example.com" /></label>
             <label className="onboarding-wide">About you<textarea rows="4" value={form.bio} onChange={(event) => update('bio', event.target.value)} placeholder="A short introduction for your network" required /></label>
+            <div className="onboarding-wide service-editor"><div className="service-editor-heading"><div><span className="onboarding-upload-label">Services<span>Add the offers you want people to see on your profile.</span></span></div><button className="onboarding-upload-button" type="button" onClick={addService}><Icon name="plus" size={14} /> Add service</button></div><div className="service-editor-list">{services.map((service, index) => <fieldset className="service-editor-card" key={`${service.title}-${index}`}><div className="service-editor-card-top"><strong>Service {String(index + 1).padStart(2, '0')}</strong>{services.length > 1 && <button type="button" className="service-remove-button" onClick={() => removeService(index)}>Remove</button>}</div><div className="service-editor-grid"><label>Service name<input value={service.title} onChange={(event) => updateService(index, 'title', event.target.value)} placeholder="e.g. Brand strategy" /></label><label>Category<input value={service.category} onChange={(event) => updateService(index, 'category', event.target.value)} placeholder="Strategy, design, consulting…" /></label><label>Price / rate<input value={service.price} onChange={(event) => updateService(index, 'price', event.target.value)} placeholder="From $250" /></label><label>Short summary<input value={service.summary} onChange={(event) => updateService(index, 'summary', event.target.value)} placeholder="What does this service help with?" /></label><label className="service-editor-wide">Details<textarea rows="3" value={service.detail} onChange={(event) => updateService(index, 'detail', event.target.value)} placeholder="Describe the service and what a client can expect." /></label><label className="service-editor-wide">Deliverables<input value={(service.deliverables || []).join(', ')} onChange={(event) => updateService(index, 'deliverables', event.target.value.split(','))} placeholder="Working session, notes, next steps" /></label></div></fieldset>)}</div></div>
             <div className="onboarding-wide onboarding-resume-field"><div><span className="onboarding-upload-label">Resume<span>PDF, DOC, or DOCX · max 10 MB</span></span>{resumeFile && <span className="onboarding-file-name">{resumeFile.name}</span>}</div><input id="profile-resume" className="onboarding-file-input" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={handleResumeChange} /><label className="onboarding-upload-button" htmlFor="profile-resume">{resumeFile ? 'Change resume' : metadata.resume_name ? 'Replace resume' : 'Upload resume'} <Icon name="arrowRight" size={14} /></label></div>
           </div>
           {error && <p className="login-error" role="alert">{error}</p>}

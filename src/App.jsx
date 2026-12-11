@@ -1,54 +1,8 @@
 import { useRef, useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
+import { defaultServices } from './profileData.js';
 
 const fallbackProfileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
-
-const services = [
-  {
-    title: 'Creative direction',
-    category: 'Strategy',
-    price: 'From $240',
-    rating: '4.9',
-    accent: 'lilac',
-    image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80',
-    summary: 'A clear point of view for the next version of your brand.',
-    detail: 'A collaborative working session that turns early ideas into a calm, focused creative direction your team can use immediately.',
-    deliverables: ['90-minute working session', 'Direction board + references', 'One-page next steps']
-  },
-  {
-    title: 'Portfolio review',
-    category: 'Mentorship',
-    price: 'From $95',
-    rating: '5.0',
-    accent: 'sage',
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80',
-    summary: 'A thoughtful second pair of eyes for work you care about.',
-    detail: 'Bring a project, a question, or a new direction. Karen will help you edit the signal, name the opportunity, and choose the next move.',
-    deliverables: ['45-minute portfolio call', 'Written notes within 48h', 'Curated reference list']
-  },
-  {
-    title: 'Launch support',
-    category: 'Production',
-    price: 'From $420',
-    rating: '4.8',
-    accent: 'butter',
-    image: 'https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=900&q=80',
-    summary: 'A steady partner for the final stretch before launch.',
-    detail: 'A focused sprint for the details that make a launch feel intentional: messaging, touchpoints, and a simple plan for what happens next.',
-    deliverables: ['Two planning sessions', 'Launch checklist', 'Async review of key assets']
-  },
-  {
-    title: 'Small team workshop',
-    category: 'Workshop',
-    price: 'From $680',
-    rating: '4.9',
-    accent: 'rose',
-    image: 'https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=900&q=80',
-    summary: 'A practical reset for teams ready to make something clearer.',
-    detail: 'A half-day, lightly facilitated workshop built around your team’s real decisions. The format stays warm, visual, and easy to pick up.',
-    deliverables: ['Half-day facilitation', 'Shared workshop board', 'Decision recap for the team']
-  }
-];
 
 const reviews = [
   { name: 'Markus L.', date: 'Aug 2026', score: '4.9', quote: 'Karen made the fuzzy part feel manageable. We left with a direction we could actually use.', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' },
@@ -88,6 +42,7 @@ function App({ user, profileUser = user }) {
   const profileImage = metadata.avatar_url || fallbackProfileImage;
   const isOwnProfile = !profileUser?.id || profileUser.id === user?.id;
   const personalize = (text) => text.replaceAll('Karen', firstName);
+  const profileServices = Array.isArray(metadata.services) && metadata.services.length ? metadata.services : defaultServices;
   const servicesRail = useRef(null);
   const reviewsRail = useRef(null);
 
@@ -171,7 +126,7 @@ function App({ user, profileUser = user }) {
           </div>
 
           <div className="services-rail" ref={servicesRail}>
-            {services.map((service, index) => {
+            {profileServices.map((service, index) => {
               const isOpen = openService === index;
               return (
                 <article className={`service-card ${isOpen ? 'service-card--open' : ''}`} key={service.title}>
@@ -205,7 +160,7 @@ function App({ user, profileUser = user }) {
             })}
             <div className="rail-spacer" aria-hidden="true" />
           </div>
-          <div className="section-footnote"><span><span className="footnote-dot" /> Placeholder imagery and service details for prototype review</span><span className="footnote-count">04 services</span></div>
+          <div className="section-footnote"><span><span className="footnote-dot" /> Services and details are managed from Edit Profile</span><span className="footnote-count">{profileServices.length} {profileServices.length === 1 ? 'service' : 'services'}</span></div>
         </section>
 
         <section className="reviews-section" id="reviews" aria-labelledby="reviews-title">

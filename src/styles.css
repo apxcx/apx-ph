@@ -1389,3 +1389,20 @@ body { font-size: 24px; }
   .onboarding-actions { align-items: flex-start; flex-direction: column; }
   .onboarding-action-buttons { width: 100%; justify-content: flex-end; }
 }
+
+.service-editor { display: grid; gap: 14px; margin-top: 4px; padding-top: 22px; border-top: 1px solid var(--line); }
+.service-editor-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.service-editor-heading .onboarding-upload-button { margin-top: 0; white-space: nowrap; }
+.service-editor-list { display: grid; gap: 12px; }
+.service-editor-card { min-width: 0; margin: 0; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--canvas); }
+.service-editor-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; color: var(--ink); font-size: 13px; }
+.service-remove-button { padding: 4px 0; border: 0; color: var(--muted-2); background: transparent; font-size: 12px; }
+.service-remove-button:hover { color: #a45d5d; }
+.service-editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.service-editor-grid label { min-width: 0; }
+.service-editor-wide { grid-column: 1 / -1; }
+@media (max-width: 620px) {
+  .service-editor-heading { align-items: flex-start; flex-direction: column; }
+  .service-editor-grid { grid-template-columns: 1fr; }
+  .service-editor-wide { grid-column: auto; }
+}
