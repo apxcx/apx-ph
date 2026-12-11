@@ -19,6 +19,14 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
   const [imagePreview, setImagePreview] = useState(metadata.avatar_url || '');
   const [resumeFile, setResumeFile] = useState(null);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+  const handleBack = async () => {
+    if (editing) {
+      (onCancel || (() => navigate('/profile')))();
+      return;
+    }
+    await supabase?.auth.signOut();
+    navigate('/login');
+  };
 
   useEffect(() => () => { if (imagePreview.startsWith('blob:')) URL.revokeObjectURL(imagePreview); }, [imagePreview]);
 
@@ -82,7 +90,7 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
   return (
     <main className="onboarding-page">
       <section className="onboarding-card">
-        <div className="onboarding-heading"><span className="section-kicker">{editing ? 'APX.ph / Profile' : 'Welcome to APX.ph'}</span><span className="login-index">{editing ? 'Edit profile' : 'Profile setup'}</span></div>
+        <div className="onboarding-heading"><button className="onboarding-back-button" type="button" onClick={handleBack}><Icon name="arrowLeft" size={15} /> {editing ? 'Back to profile' : 'Back to sign in'}</button><span className="login-index">{editing ? 'Edit profile' : 'Profile setup'}</span></div>
         <h1>{editing ? <>Keep your profile<br /><em>up to date</em></> : <>Make your profile<br /><em>easy to trust</em></>}<span className="title-dot">.</span></h1>
         <p className="onboarding-intro">{editing ? 'Update the details people see when they visit your APX.ph profile.' : 'A few clear details help people understand who you are, what you do, and where a useful conversation can begin.'}</p>
         <form className="onboarding-form" onSubmit={submit}>
