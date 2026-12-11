@@ -75,7 +75,19 @@ function App({ user }) {
   const [openService, setOpenService] = useState(null);
   const [activeReview, setActiveReview] = useState(0);
   const [connected, setConnected] = useState(false);
-  const profileImage = user?.user_metadata?.avatar_url || fallbackProfileImage;
+  const metadata = user?.user_metadata || {};
+  const displayName = metadata.display_name || user?.email?.split('@')[0] || 'Member';
+  const firstName = displayName.trim().split(/\s+/)[0] || 'Member';
+  const role = metadata.role || 'Member';
+  const availability = metadata.availability || 'Available for select collaborations';
+  const phone = metadata.phone || 'Not provided';
+  const location = metadata.location || 'Location not provided';
+  const portfolio = metadata.portfolio || '';
+  const bioParagraphs = (metadata.bio || 'A member of the APX.ph business network.').split(/\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
+  const memberSince = user?.created_at ? new Date(user.created_at).getFullYear() : new Date().getFullYear();
+  const updatedDate = user?.updated_at ? new Date(user.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently';
+  const profileImage = metadata.avatar_url || fallbackProfileImage;
+  const personalize = (text) => text.replaceAll('Karen', firstName);
   const servicesRail = useRef(null);
   const reviewsRail = useRef(null);
 
@@ -96,33 +108,40 @@ function App({ user }) {
         <section className="container profile-grid" id="profile" aria-label="Member overview">
           <article className="profile-photo-card card-surface">
             <div className="photo-overlay" />
-            <img src={profileImage} alt="Placeholder portrait for Karen" />
+            <img src={profileImage} alt={`${displayName} profile portrait`} />
             <div className="verified-orb" aria-label="Verified member"><Icon name="check" size={15} /></div>
             <div className="member-badge">
               <span className="eyebrow">Member</span>
-              <strong>Karen</strong>
+              <strong>{displayName}</strong>
             </div>
-            <div className="photo-caption">Available for select collaborations <span className="status-dot" /></div>
-            <button className={`profile-connect-button ${connected ? 'is-connected' : ''}`} type="button" onClick={() => setConnected((value) => !value)}><Icon name={connected ? 'check' : 'plus'} size={14} /> {connected ? 'Connected' : 'Connect'}</button>
+            <div className="photo-actions">
+              <div className="photo-caption" title={availability}>{availability} <span className="status-dot" /></div>
+              <button className={`profile-connect-button ${connected ? 'is-connected' : ''}`} type="button" onClick={() => setConnected((value) => !value)}><Icon name={connected ? 'check' : 'plus'} size={14} /> {connected ? 'Connected' : 'Connect'}</button>
+            </div>
           </article>
 
           <article className="info-card card-surface">
             <div className="card-heading-row">
               <div>
                 <span className="section-kicker">01 / profile</span>
-                <h1>Karen's<br /><em>Information</em></h1>
+                <h1>{firstName}'s<br /><em>Information</em></h1>
               </div>
-              <span className="micro-label">Updated<br />recently</span>
+              <span className="micro-label">Updated<br />{updatedDate}</span>
             </div>
             <div className="verified-grid">
-              {['Identity', 'Email address', 'Phone number', 'Location / portfolio'].map((item) => (
-                <div className="verified-tile" key={item}>
+              {[
+                { label: 'Identity', value: displayName, detail: role },
+                { label: 'Email address', value: user?.email || 'Not provided', detail: 'Verified account' },
+                { label: 'Phone number', value: phone, detail: 'Contact detail' },
+                { label: 'Location / portfolio', value: location, detail: portfolio ? 'Portfolio link ↗' : 'No portfolio link' }
+              ].map((item) => (
+                <div className="verified-tile" key={item.label}>
                   <span className="check-badge"><Icon name="check" size={14} /></span>
-                  <span>{item}</span>
+                  <span className="verified-tile-copy"><span>{item.label}</span><strong title={item.value}>{item.value}</strong><small>{item.detail}</small></span>
                 </div>
               ))}
             </div>
-            <div className="info-footer"><span>All details are placeholder content.</span><span className="tiny-arrow">↗</span></div>
+            <div className="info-footer"><span>Profile details saved to your APX.ph account.</span>{portfolio ? <a className="tiny-arrow" href={portfolio} target="_blank" rel="noreferrer" aria-label="Open portfolio">↗</a> : <span className="tiny-arrow">↗</span>}</div>
           </article>
 
           <article className="about-card card-surface">
@@ -130,20 +149,19 @@ function App({ user }) {
               <span className="section-kicker">02 / introduction</span>
               <span className="circle-number">02</span>
             </div>
-            <h2>About Karen</h2>
-            <span className="location-pill"><span className="location-pin" /> Somewhere, Philippines</span>
+            <h2>About {firstName}</h2>
+            <span className="location-pill"><span className="location-pin" /> {location}</span>
             <div className="about-copy">
-              <p>Karen is a placeholder member with a thoughtful eye for the details that help good ideas find their shape.</p>
-              <p>She likes warm conversations, clear next steps, and making the complicated feel a little more human.</p>
+              {bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
-            <div className="about-bottom"><span>Member since 2024</span><span className="line-arrow">→</span></div>
+            <div className="about-bottom"><span>Member since {memberSince}</span><span className="line-arrow">→</span></div>
           </article>
         </section>
 
         <section className="container services-section" id="services" aria-labelledby="services-title">
           <div className="section-topline">
             <div>
-              <span className="section-kicker">03 / what Karen offers</span>
+                <span className="section-kicker">03 / what {firstName} offers</span>
               <h2 id="services-title">Services<span className="title-dot">.</span></h2>
             </div>
             <div className="section-actions">
@@ -167,7 +185,7 @@ function App({ user }) {
                     <div className="service-card-heading">
                       <div>
                         <h3>{service.title}</h3>
-                        <p>{service.summary}</p>
+                        <p>{personalize(service.summary)}</p>
                       </div>
                       <span className="service-price">{service.price}</span>
                     </div>
@@ -176,7 +194,7 @@ function App({ user }) {
                       <span className={`toggle-icon ${isOpen ? 'toggle-icon--open' : ''}`}><Icon name={isOpen ? 'close' : 'plus'} size={16} /></span>
                     </button>
                     <div className={`service-details ${isOpen ? 'service-details--open' : ''}`}>
-                      <p>{service.detail}</p>
+                      <p>{personalize(service.detail)}</p>
                       <span className="deliverables-label">Includes</span>
                       <ul>{service.deliverables.map((item) => <li key={item}><Icon name="check" size={13} />{item}</li>)}</ul>
                       <button className="cta-button" type="button">Ask about this service <Icon name="arrowRight" size={15} /></button>
@@ -195,7 +213,7 @@ function App({ user }) {
             <div className="section-topline reviews-heading">
               <div>
                 <span className="section-kicker">04 / community notes</span>
-                <h2 id="reviews-title">Karen's Reviews<span className="title-dot">.</span></h2>
+                <h2 id="reviews-title">{firstName}'s Reviews<span className="title-dot">.</span></h2>
                 <p className="review-subtitle">In total 256 placeholder reviews</p>
               </div>
               <div className="section-actions review-actions">
@@ -214,7 +232,7 @@ function App({ user }) {
                       </div>
                       <div className="score"><span className="stars">★★★★★</span><strong>{review.score}</strong></div>
                     </div>
-                    <p>“{review.quote}”</p>
+                    <p>“{personalize(review.quote)}”</p>
                     <div className="review-card-bottom"><span>Community review</span><span>↗</span></div>
                   </article>
                 ))}

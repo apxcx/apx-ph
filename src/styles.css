@@ -1126,3 +1126,21 @@ body { font-size: 19px; }
   .rail-brand-mark { width: 50px; height: 50px; }
   .app-rail .rail-item.is-active { width: 52px; }
 }
+
+/* Dynamic member profile content */
+.photo-actions { position: absolute; z-index: 3; right: 22px; bottom: 22px; left: 22px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 0; }
+.photo-actions .photo-caption { position: static; min-width: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.photo-actions .profile-connect-button { position: static; flex: 0 0 auto; }
+.member-badge { max-width: 47%; }
+.member-badge strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verified-tile-copy { min-width: 0; display: grid; gap: 3px; }
+.verified-tile-copy > span { overflow: hidden; color: #404348; text-overflow: ellipsis; white-space: nowrap; }
+.verified-tile-copy strong { overflow: hidden; color: var(--ink); font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.verified-tile-copy small { overflow: hidden; color: var(--muted-2); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.info-footer a { color: var(--ink); }
+.info-footer a:hover { color: var(--coral); }
+@media (max-width: 620px) {
+  .photo-actions { right: 18px; bottom: 18px; left: 18px; gap: 7px; }
+  .photo-actions .photo-caption { max-width: 50%; font-size: 9px; }
+  .member-badge { max-width: 52%; }
+}

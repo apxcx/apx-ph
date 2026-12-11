@@ -7,6 +7,7 @@ export default function OnboardingPage({ user, onComplete }) {
   const [form, setForm] = useState({
     display_name: metadata.display_name || user?.email?.split('@')[0] || '',
     role: metadata.role || 'Member',
+    availability: metadata.availability || 'Available for select collaborations',
     phone: metadata.phone || '',
     location: metadata.location || '',
     portfolio: metadata.portfolio || '',
@@ -91,6 +92,7 @@ export default function OnboardingPage({ user, onComplete }) {
             <label>Role or title<input value={form.role} onChange={(event) => update('role', event.target.value)} placeholder="Designer, founder, consultant…" required /></label>
             <label>Email address<input type="email" value={user?.email || ''} readOnly aria-readonly="true" /></label>
             <label>Phone number<input type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} placeholder="Optional" /></label>
+            <label>Availability status<input value={form.availability} onChange={(event) => update('availability', event.target.value)} placeholder="Available for select collaborations" /></label>
             <label className="onboarding-wide">Location<input value={form.location} onChange={(event) => update('location', event.target.value)} placeholder="City, country" required /></label>
             <label className="onboarding-wide">Portfolio Link<input type="url" value={form.portfolio} onChange={(event) => update('portfolio', event.target.value)} placeholder="https://example.com" /></label>
             <label className="onboarding-wide">About you<textarea rows="4" value={form.bio} onChange={(event) => update('bio', event.target.value)} placeholder="A short introduction for your network" required /></label>
