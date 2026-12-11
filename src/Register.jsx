@@ -30,7 +30,7 @@ export default function RegisterPage({ onRegistered }) {
   return (
     <main className="login-page register-page">
       <section className="login-visual" aria-label="APX.ph introduction">
-        <a className="login-wordmark" href="/login" onClick={(event) => { event.preventDefault(); navigate('/login'); }} aria-label="APX.ph home"><span>APX</span><small>.ph</small></a>
+        <a className="login-wordmark" href="/login" onClick={(event) => { event.preventDefault(); navigate('/login'); }} aria-label="APX.ph home"><img src="/apx-logo.jpg" alt="APX logo" /><span>APX</span><small>.ph</small></a>
         <div className="login-visual-copy"><span className="section-kicker">Business Network / 01</span><h1>Make room<br /><em>for growth</em><span className="title-dot">.</span></h1><p>A portal for partnerships and growth.</p></div>
         <div className="login-visual-footer"><span><i /> Business Network</span><span>APX.ph</span></div>
       </section>

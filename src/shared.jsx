@@ -68,7 +68,7 @@ export function Brand({ light = false, href = '#top' }) {
 
   return (
     <a className={`brand ${light ? 'brand--light' : ''}`} href={href} onClick={handleClick} aria-label="APX.ph home">
-      <span className="brand-mark"><span /></span>
+      <span className="brand-mark"><img src="/apx-logo.jpg" alt="APX logo" /></span>
       <span className="brand-name">APX<span>.ph</span></span>
     </a>
   );
@@ -108,7 +108,7 @@ export function AppRail({ current, collapsed, onToggle }) {
     <>
       <aside className={`app-rail ${collapsed ? 'is-collapsed' : ''}`} aria-label="Application navigation">
         <div className="rail-header">
-          <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark">⌃</span><span className="rail-brand-copy"><strong>APX<span>.ph</span></strong><small>BUSINESS NETWORK</small></span></button>
+          <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark"><img src="/apx-logo.jpg" alt="APX logo" /></span><span className="rail-brand-copy"><strong>APX<span>.ph</span></strong><small>BUSINESS NETWORK</small></span></button>
         </div>
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>

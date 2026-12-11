@@ -26,7 +26,7 @@ export default function BrandGuidelines() {
               <div className="brand-hero-meta"><span><i /> Version 1.0</span><span>APX.ph</span></div>
             </div>
             <div className="brand-hero-mark">
-              <div className="brand-mark-large"><span>APX<span>.ph</span></span></div>
+              <div className="brand-mark-large"><img src="/apx-logo.jpg" alt="APX logo" /></div>
               <div><strong>APX.ph</strong><span>People, work, and the space between.</span></div>
             </div>
           </section>

@@ -55,7 +55,7 @@ export default function LoginPage({ onSuccess }) {
     <main className="login-page">
       <section className="login-visual" aria-label="APX.ph introduction">
         <a className="login-wordmark" href="/login" aria-label="APX.ph home">
-          <span>APX</span><small>.ph</small>
+          <img src="/apx-logo.jpg" alt="APX logo" /><span>APX</span><small>.ph</small>
         </a>
         <div className="login-visual-copy">
           <span className="section-kicker">Business Network / 01</span>
