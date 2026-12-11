@@ -1058,9 +1058,9 @@ body { font-size: 19px; }
 }
 
 /* Reference-inspired dark workspace navigation */
-.app-frame { background: #f3f3f1; }
+.app-frame { background: var(--canvas); }
 .app-content { margin-left: 292px; border-radius: 0; background: var(--paper); }
-.app-rail { width: 292px; align-items: stretch; padding: 27px 25px 22px; color: rgba(255,255,255,.66); background: #0b0b0b; transition: width 240ms ease, padding 240ms ease; }
+.app-rail { width: 292px; align-items: stretch; padding: 27px 25px 22px; color: rgba(255,255,255,.66); background: var(--ink); transition: width 240ms ease, padding 240ms ease; }
 .rail-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; }
 .rail-brand { width: auto; min-width: 0; height: 58px; display: flex; align-items: center; justify-content: flex-start; gap: 14px; padding: 0; border-radius: 0; color: white; background: transparent; text-align: left; }
 .rail-brand:hover { background: transparent; transform: none; }
@@ -1075,8 +1075,8 @@ body { font-size: 19px; }
 .rail-avatar-button { width: 34px; height: 34px; display: grid; place-items: center; align-self: flex-start; margin: 15px 0 9px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
 .rail-avatar-button:hover, .rail-avatar-button.is-active { background: rgba(255,255,255,.12); }
 .rail-avatar { width: 28px; height: 28px; border: 2px solid rgba(255,255,255,.22); filter: saturate(.72); }
-.rail-action { width: 100%; min-height: 39px; display: flex; align-items: center; gap: 11px; margin: 5px 0 38px; padding: 0 16px; border: 0; border-radius: 999px; color: #fff; background: #ff3f13; font-size: 12px; font-weight: 700; text-align: left; transition: transform 180ms ease, background 180ms ease; }
-.rail-action:hover { background: #ff522c; transform: translateY(-1px); }
+.rail-action { width: 100%; min-height: 39px; display: flex; align-items: center; gap: 11px; margin: 5px 0 38px; padding: 0 16px; border: 0; border-radius: 999px; color: var(--ink); background: var(--coral); font-size: 12px; font-weight: 700; text-align: left; transition: transform 180ms ease, background 180ms ease; }
+.rail-action:hover { background: #b8dc19; transform: translateY(-1px); }
 .rail-action svg { flex: 0 0 auto; }
 .rail-shortcut { margin-left: auto; padding: 3px 6px; border: 0; border-radius: 4px; color: rgba(255,255,255,.7); background: rgba(120,25,9,.35); font: inherit; font-size: 9px; }
 .rail-section-label { display: block; margin: 0 14px 13px; color: rgba(255,255,255,.35); font-size: 9px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
@@ -1085,12 +1085,12 @@ body { font-size: 19px; }
 .rail-item:hover { color: #fff; background: rgba(255,255,255,.08); transform: none; }
 .rail-icon { width: 23px; height: 23px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 0; color: rgba(255,255,255,.58); background: transparent; }
 .rail-item.is-active { color: #161616; background: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.2); }
-.rail-item.is-active .rail-icon { color: #ff3f13; background: transparent; }
+.rail-item.is-active .rail-icon { color: var(--coral); background: transparent; }
 .rail-item:not(.is-active):hover .rail-icon { color: #fff; background: transparent; }
 .rail-label { max-width: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rail-utilities { width: 100%; display: grid; gap: 7px; margin-top: auto; }
 .rail-item--utility { min-height: 44px; }
-.rail-icon--badge i { top: 0; right: -1px; width: 7px; height: 7px; border: 2px solid #0b0b0b; background: #ff3f13; }
+.rail-icon--badge i { top: 0; right: -1px; width: 7px; height: 7px; border: 2px solid var(--ink); background: var(--coral); }
 .app-frame.is-rail-collapsed .app-rail { width: 86px; align-items: center; padding: 27px 13px 22px; }
 .app-frame.is-rail-collapsed .app-content { margin-left: 86px; }
 .app-rail.is-collapsed .rail-header { width: 100%; justify-content: center; }
