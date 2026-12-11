@@ -1562,3 +1562,7 @@ body { font-size: 19px; }
 .review-card p { font-size: 18px; }
 .review-card-bottom { font-size: 14px; }
 .show-all-button span, .reviews-footnote { font-size: 15px; }
+
+/* Brand hover state: use the lime from the APX logo. */
+.rail-item:hover { color: #cff628; }
+.rail-item:not(.is-active):hover .rail-icon { color: #cff628; background: rgba(207, 246, 40, 0.12); }
