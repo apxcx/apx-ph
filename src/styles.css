@@ -1799,3 +1799,19 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 941px) {
   .app-frame:not(.is-rail-collapsed) .rail-action { font-size: 16px; }
 }
+
+/* Tablet landscape: keep the rail compact and prevent the feed cards from being squeezed. */
+@media (min-width: 941px) and (max-width: 1100px) {
+  .app-rail { width: 86px; align-items: center; padding: 27px 13px 22px; }
+  .app-content { margin-left: 86px; }
+  .app-rail .rail-brand-copy, .app-rail .rail-label, .app-rail .rail-shortcut, .app-rail .rail-section-label { display: none; }
+  .app-rail .rail-header { width: 100%; justify-content: center; }
+  .app-rail .rail-collapse-toggle { position: static; align-self: center; width: 27px; height: 27px; margin: 10px 0 4px; }
+  .app-rail .rail-avatar-button { align-self: center; }
+  .app-rail .rail-action { width: 48px; min-height: 40px; justify-content: center; margin: 22px 0 27px; padding: 0; }
+  .app-rail .rail-nav, .app-rail .rail-utilities { width: 100%; }
+  .app-rail .rail-item { justify-content: center; gap: 0; padding: 0; }
+  .app-rail .rail-item.is-active { width: 62px; }
+  .app-rail .rail-icon { width: 29px; height: 29px; }
+  .opportunities-layout { width: calc(100% - 48px); grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; margin-left: auto; margin-right: auto; }
+}
