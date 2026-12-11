@@ -42,7 +42,7 @@ export default function LoginPage({ onSuccess }) {
         </a>
         <div className="login-visual-copy">
           <span className="section-kicker">Business Network / 01</span>
-          <h1>Good work<br /><em>starts here</em><span className="title-dot">.</span></h1>
+          <h1>B2B<br /><em>Opportunities</em><span className="title-dot">.</span></h1>
           <p>A portal for partnerships and growth</p>
         </div>
         <div className="login-visual-footer"><span><i /> Business Network</span><span>APX.ph</span></div>

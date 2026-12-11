@@ -56,7 +56,7 @@ function Router() {
   };
 
   useEffect(() => {
-    document.title = path === '/login' || path === '/register' ? 'B2B Opportunity' : 'APX.ph · Business Network';
+    document.title = path === '/login' || path === '/register' ? 'B2B Opportunities' : 'APX.ph · Business Network';
     const handlePopState = () => setPath(window.location.pathname);
     let mounted = true;
     if (!supabase) {
