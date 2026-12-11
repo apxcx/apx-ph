@@ -1288,3 +1288,9 @@ body { font-size: 19px; }
   .admin-dashboard-metrics { grid-template-columns: 1fr; }
   .admin-metric-card { min-height: 150px; }
 }
+
+/* Expanded rail: place collapse control beside the brand lockup */
+.app-rail:not(.is-collapsed) > .rail-collapse-toggle { position: absolute; top: 39px; right: 25px; align-self: auto; margin: 0; }
+@media (max-width: 940px) {
+  .app-rail:not(.is-collapsed) > .rail-collapse-toggle { position: static; align-self: center; margin: 10px 0 4px; }
+}
