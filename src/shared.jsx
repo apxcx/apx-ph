@@ -84,10 +84,13 @@ const railItems = [
 
 export function AppRail({ current, collapsed, onToggle }) {
   const [isAdmin, setIsAdmin] = useState(false);
+  const [avatarUrl, setAvatarUrl] = useState('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80');
   useEffect(() => {
     let mounted = true;
     supabase?.auth.getUser().then(({ data }) => {
-      if (mounted) setIsAdmin(data.user?.email?.toLowerCase() === 'admin@apx.ph' || data.user?.app_metadata?.role === 'admin');
+      if (!mounted) return;
+      setIsAdmin(data.user?.email?.toLowerCase() === 'admin@apx.ph' || data.user?.app_metadata?.role === 'admin');
+      if (data.user?.user_metadata?.avatar_url) setAvatarUrl(data.user.user_metadata.avatar_url);
     });
     return () => { mounted = false; };
   }, []);
@@ -106,7 +109,7 @@ export function AppRail({ current, collapsed, onToggle }) {
           <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark">⌃</span><span className="rail-brand-copy"><strong>APX<span>.ph</span></strong><small>BUSINESS NETWORK</small></span></button>
           <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         </div>
-        <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open Karen's profile"><img className="rail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Placeholder user avatar" /></button>
+        <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>
         <button className="rail-action" type="button" onClick={() => navigate('/opportunities')}><Icon name="plus" size={18} /><span className="rail-label">New opportunity</span><kbd className="rail-shortcut">N</kbd></button>
         <span className="rail-section-label">Workspace</span>
         <nav className="rail-nav" aria-label="Primary navigation">
