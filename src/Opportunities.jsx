@@ -180,7 +180,7 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
       <div className="opportunity-budget"><strong>{post.budget}</strong><span>Negotiable</span></div>
       <p className="opportunity-description">{post.description}</p>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
-      <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button><button type="button" onClick={() => onOpenDetails(post)}><Icon name="arrowRight" size={17} /> Details</button></div>
+      <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
     </article>
   );
 }
