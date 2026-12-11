@@ -46,17 +46,29 @@ export default function NetworkPage() {
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
+  const [currentUserId, setCurrentUserId] = useState('');
 
   useEffect(() => {
     let mounted = true;
     async function loadMembers() {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
+      setCurrentUserId(session.user.id);
       const response = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ action: 'directory' }) });
       const payload = await response.json().catch(() => ({}));
       if (!mounted) return;
       if (!response.ok) { setLoadError(payload.error || 'Unable to load registered members.'); setLoading(false); return; }
-      setPeople((payload.users || []).map(mapMember).filter((person) => person.id !== session.user.id));
+      const { data: connectionRows, error: connectionError } = await supabase.from('network_connections').select('id, requester_id, recipient_id, status, created_at, updated_at').or(`requester_id.eq.${session.user.id},recipient_id.eq.${session.user.id}`);
+      if (connectionError) { setLoadError(connectionError.message || 'Unable to load connection requests.'); setLoading(false); return; }
+      const statusByMember = new Map();
+      (connectionRows || []).forEach((connection) => {
+        const otherId = connection.requester_id === session.user.id ? connection.recipient_id : connection.requester_id;
+        let status = 'suggested';
+        if (connection.status === 'connected') status = 'connected';
+        else if (connection.status === 'pending') status = connection.requester_id === session.user.id ? 'outgoing' : 'incoming';
+        statusByMember.set(otherId, { ...connection, status });
+      });
+      setPeople((payload.users || []).map(mapMember).filter((person) => person.id !== session.user.id).map((person) => ({ ...person, connection: statusByMember.get(person.id) || null, status: statusByMember.get(person.id)?.status || 'suggested' })));
       setLoading(false);
     }
     loadMembers().catch(() => { if (mounted) { setLoadError('Unable to load registered members.'); setLoading(false); } });
@@ -64,7 +76,39 @@ export default function NetworkPage() {
   }, []);
 
   const visible = useMemo(() => filter === 'Discover' ? people.filter((person) => person.status === 'suggested') : people.filter((person) => person.status === filter.toLowerCase()), [people, filter]);
-  const updateStatus = (id, status, message) => { setPeople((current) => current.map((person) => person.id === id ? { ...person, status } : person)); setNotice(message); };
+  const updateStatus = async (id, action) => {
+    if (!currentUserId) return;
+    setNotice('');
+    setLoadError('');
+    const person = people.find((item) => item.id === id);
+    if (!person) return;
+    let result;
+    if (action === 'Connect') {
+      result = person.connection?.requester_id === currentUserId
+        ? await supabase.from('network_connections').update({ status: 'pending' }).eq('id', person.connection.id).eq('requester_id', currentUserId)
+        : await supabase.from('network_connections').insert({ requester_id: currentUserId, recipient_id: id, status: 'pending' });
+    } else if (action === 'Accept') {
+      result = await supabase.from('network_connections').update({ status: 'connected' }).eq('id', person.connection?.id).eq('recipient_id', currentUserId);
+    } else if (action === 'Ignore') {
+      result = await supabase.from('network_connections').update({ status: 'ignored' }).eq('id', person.connection?.id).eq('recipient_id', currentUserId);
+    } else if (action === 'Cancel') {
+      result = await supabase.from('network_connections').update({ status: 'cancelled' }).eq('id', person.connection?.id).eq('requester_id', currentUserId);
+    }
+    if (result?.error) { setLoadError(result.error.message || 'Unable to update this connection.'); return; }
+    const messages = { Connect: `Connection request sent to ${person.name}.`, Accept: `You are now connected with ${person.name}.`, Ignore: `${person.name}'s request was ignored.`, Cancel: `Request to ${person.name} cancelled.` };
+    setNotice(messages[action]);
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      const { data: connectionRows } = await supabase.from('network_connections').select('id, requester_id, recipient_id, status, created_at, updated_at').or(`requester_id.eq.${session.user.id},recipient_id.eq.${session.user.id}`);
+      const statusByMember = new Map();
+      (connectionRows || []).forEach((connection) => {
+        const otherId = connection.requester_id === session.user.id ? connection.recipient_id : connection.requester_id;
+        const status = connection.status === 'connected' ? 'connected' : connection.status === 'pending' ? (connection.requester_id === session.user.id ? 'outgoing' : 'incoming') : 'suggested';
+        statusByMember.set(otherId, { ...connection, status });
+      });
+      setPeople((current) => current.map((item) => ({ ...item, connection: statusByMember.get(item.id) || null, status: statusByMember.get(item.id)?.status || 'suggested' })));
+    }
+  };
   const openPerson = (person) => navigate(`/profile/${person.id}`);
 
   return <AppFrame current="network"><div className="site-shell network-page" id="top"><main className="container network-main">
@@ -76,7 +120,7 @@ export default function NetworkPage() {
       {filter === 'Incoming' && <div className="network-section-heading"><div><span className="section-kicker">Connection requests</span><h2>People reaching out</h2></div><span>Review each request</span></div>}
       {filter === 'Outgoing' && <div className="network-section-heading"><div><span className="section-kicker">Pending requests</span><h2>Connections in progress</h2></div><span>Awaiting a reply</span></div>}
       {filter === 'Connected' && <div className="network-section-heading"><div><span className="section-kicker">Your network</span><h2>People you know</h2></div><span>Click a card to view</span></div>}
-      <div className="network-grid">{loading ? <div className="network-empty"><Icon name="network" size={28} /><h2>Loading registered members…</h2><p>Reading the current APX.ph directory.</p></div> : visible.length ? visible.map((person) => <PersonCard key={person.id} person={person} onOpen={() => openPerson(person)} actions={person.status === 'suggested' ? ['Connect'] : person.status === 'incoming' ? ['Ignore', 'Accept'] : person.status === 'outgoing' ? ['Cancel'] : []} onAction={(action) => updateStatus(person.id, action === 'Accept' ? 'connected' : action === 'Connect' ? 'outgoing' : 'suggested', action === 'Connect' ? `Connection request sent to ${person.name}.` : action === 'Accept' ? `You are now connected with ${person.name}.` : action === 'Ignore' ? `${person.name}'s request was ignored.` : `Request to ${person.name} cancelled.`)} />) : <div className="network-empty"><Icon name="network" size={28} /><h2>No members in this view yet.</h2><p>Registered APX.ph members will appear here as their profiles are completed.</p></div>}</div>
+      <div className="network-grid">{loading ? <div className="network-empty"><Icon name="network" size={28} /><h2>Loading registered members…</h2><p>Reading the current APX.ph directory.</p></div> : visible.length ? visible.map((person) => <PersonCard key={person.id} person={person} onOpen={() => openPerson(person)} actions={person.status === 'suggested' ? ['Connect'] : person.status === 'incoming' ? ['Ignore', 'Accept'] : person.status === 'outgoing' ? ['Cancel'] : []} onAction={updateStatus} />) : <div className="network-empty"><Icon name="network" size={28} /><h2>No members in this view yet.</h2><p>Registered APX.ph members will appear here as their profiles are completed.</p></div>}</div>
     </section><aside className="network-aside"><div className="network-aside-card network-aside-card--dark"><span className="section-kicker">Your network</span><strong>{people.filter((person) => person.status === 'connected').length + 1}</strong><p>People in your APX.ph circle, with room to make the next useful connection.</p><button type="button" onClick={() => setFilter('Connected')}>View connections <Icon name="arrowRight" size={15} /></button></div><div className="network-aside-card"><span className="section-kicker">Network note</span><h3>Good introductions are specific.</h3><p>Say what you do, what you are looking for, and how a conversation could be useful for both sides.</p></div></aside></div>
     </main></div></AppFrame>;
 }
