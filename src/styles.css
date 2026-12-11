@@ -1306,3 +1306,7 @@ body { font-size: 24px; }
 /* Brand token cards: larger labels and values for the supplied reference treatment. */
 .color-card-meta strong { font-size: 20px; }
 .color-card-meta span, .color-card-meta code { font-size: 17px; }
+
+/* Brand token cards: two-step reduction for closer reference sizing. */
+.color-card-meta strong { font-size: 18px; }
+.color-card-meta span, .color-card-meta code { font-size: 15px; }
