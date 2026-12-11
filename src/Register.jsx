@@ -18,7 +18,7 @@ export default function RegisterPage({ onRegistered }) {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: form.email.trim().toLowerCase(),
       password: form.password,
-      options: { data: { display_name: form.name.trim(), profile_complete: false } }
+      options: { emailRedirectTo: `${window.location.origin}/login`, data: { display_name: form.name.trim(), profile_complete: false } }
     });
     setLoading(false);
     if (signUpError) { setError(signUpError.message); return; }
