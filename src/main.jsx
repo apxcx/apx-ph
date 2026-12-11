@@ -4,7 +4,7 @@ import App from './App.jsx';
 import Opportunities, { CreateOpportunityPage, OpportunityFullPage } from './Opportunities.jsx';
 import BrandGuidelines from './BrandGuidelines.jsx';
 import { ContractsPage, MessagesPage } from './Workspace.jsx';
-import { AppFrame, CompactFooter, Icon } from './shared.jsx';
+import { AppFrame, Icon } from './shared.jsx';
 import LoginPage from './Login.jsx';
 import RegisterPage from './Register.jsx';
 import OnboardingPage from './Onboarding.jsx';
@@ -30,10 +30,32 @@ function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
             <span className="utility-placeholder-note">Placeholder view · No live data connected</span>
           </section>
         </main>
-        <CompactFooter />
       </div>
     </AppFrame>
   );
+}
+
+function MemberProfilePage({ user, memberId }) {
+  const [member, setMember] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let mounted = true;
+    async function loadMember() {
+      const { data: { session } } = await supabase.auth.getSession();
+      const response = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` }, body: JSON.stringify({ action: 'directory' }) });
+      const payload = await response.json().catch(() => ({}));
+      if (!mounted) return;
+      if (!response.ok) { setError(payload.error || 'Unable to load this member profile.'); return; }
+      setMember((payload.users || []).find((candidate) => candidate.id === memberId) || null);
+    }
+    loadMember().catch(() => { if (mounted) setError('Unable to load this member profile.'); });
+    return () => { mounted = false; };
+  }, [memberId]);
+
+  if (error) return <UtilityPlaceholder current="network" icon="people" eyebrow="Network / profile" title="Profile unavailable" copy={error} samples={[{ icon: 'network', title: 'Return to your network', copy: 'Browse registered APX.ph members again.', meta: 'Network' }]} />;
+  if (!member) return <div className="auth-loading">Loading member profile…</div>;
+  return <App user={user} profileUser={member} />;
 }
 
 function Router() {
@@ -128,6 +150,7 @@ function Router() {
   if (path.startsWith('/help')) return <UtilityPlaceholder current="help" icon="help" eyebrow="Utility / help" title="Help" copy="Helpful guidance and support resources will be available here soon." samples={[{ icon: 'document', title: 'Getting started with APX.ph', copy: 'A short guide to profiles, opportunities, and proposals.', meta: 'Guide' }, { icon: 'people', title: 'Contact community support', copy: 'Find a clear next step when you need a hand.', meta: 'Support' }]} />;
   if (path === '/opportunities/new') return <CreateOpportunityPage user={user} />;
   if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
+  if (path.startsWith('/profile/')) return <MemberProfilePage user={user} memberId={path.split('/')[2]} />;
   if (path.startsWith('/profile')) return <App user={user} />;
   return <Opportunities user={user} />;
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
+import { AppFrame, Icon, navigate } from './shared.jsx';
 
 export const opportunitySeed = [
   {
@@ -96,7 +96,7 @@ export const opportunitySeed = [
   }
 ];
 
-const categories = ['All opportunities', 'Web Design', 'Marketing', 'Consulting', 'Illustration'];
+const categories = ['All opportunities', 'Web Design', 'Marketing', 'Consulting', 'Illustration', 'Others'];
 
 function UserAvatar({ user, size = 'normal' }) {
   return <img className={`opp-avatar opp-avatar--${size}`} src={user.image} alt={`${user.name} placeholder avatar`} />;
@@ -168,7 +168,7 @@ function CommentThread({ post, draft, setDraft, onSubmit, currentAvatar }) {
   );
 }
 
-function OpportunityCard({ post, onLike, onBookmark, commentsOpen, onToggleComments, draft, setDraft, onSubmitComment, onOpenDetails }) {
+function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
   return (
     <article className="opportunity-card">
       <div className="opportunity-card-header">
@@ -176,15 +176,11 @@ function OpportunityCard({ post, onLike, onBookmark, commentsOpen, onToggleComme
         <button className={`post-menu-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}><Icon name="bookmark" size={17} /></button>
       </div>
       <button className="opportunity-title-button" type="button" onClick={() => onOpenDetails(post)}><h2>{post.title}</h2></button>
-      <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}<span className="budget-pill">{post.budget} <i>·</i> {post.budgetType}</span></div>
+      <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
+      <div className="opportunity-budget"><strong>{post.budget}</strong><span>Negotiable</span></div>
       <p className="opportunity-description">{post.description}</p>
-      <button className="attachment-preview" type="button" onClick={() => onOpenDetails(post)}>
-        <span className="attachment-art" style={{ backgroundImage: `url(${post.image})` }}><span className="attachment-art-overlay" /><span className="attachment-art-label">{post.attachmentLabel}</span></span>
-        <span className="attachment-copy"><span className="attachment-kicker">Opportunity brief</span><strong>{post.attachmentMeta}</strong><span>View full opportunity ↗</span></span>
-      </button>
-      <div className="engagement-bar"><span><span className="engagement-heart">♥</span> {post.likes} likes</span><span>{post.comments.length} comments</span></div>
-      <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="heart" size={17} /> {post.liked ? 'Liked' : 'Like'}</button><button className={commentsOpen ? 'is-commenting' : ''} type="button" onClick={() => onToggleComments(post.id)}><Icon name="comment" size={17} /> Comment</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
-      {commentsOpen && <CommentThread post={post} draft={draft} setDraft={setDraft} onSubmit={onSubmitComment} />}
+      <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
+      <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button><button type="button" onClick={() => onOpenDetails(post)}><Icon name="arrowRight" size={17} /> Details</button></div>
     </article>
   );
 }
@@ -241,7 +237,6 @@ export function OpportunityFullPage({ opportunityId }) {
             <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save opportunity'}</button>{!proposalOpen ? <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Apply / Submit proposal <Icon name="arrowRight" size={16} /></button> : <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); setProposalOpen(false); }}><div className="proposal-heading"><span>Mock proposal</span><span>Local only</span></div><textarea rows="5" placeholder="Write a short introduction and outline how you could help…" /><button className="apply-button" type="submit">Send proposal <Icon name="send" size={15} /></button></form>}</div>
           </article>
         </main>
-        <CompactFooter />
       </div>
     </AppFrame>
   );
@@ -251,7 +246,7 @@ export function CreateOpportunityPage({ user }) {
   const metadata = user?.user_metadata || {};
   const displayName = metadata.display_name || user?.email?.split('@')[0] || 'Member';
   const avatar = metadata.avatar_url || fallbackUserAvatar;
-  const [form, setForm] = useState({ title: '', category: 'Web Design', tags: '', budget: '', timeline: '', description: '' });
+  const [form, setForm] = useState({ title: '', category: 'Web Design', budget: '', timeline: '', description: '' });
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
@@ -260,7 +255,7 @@ export function CreateOpportunityPage({ user }) {
     event.preventDefault();
     if (!form.title.trim() || !form.description.trim()) { setError('Add a title and a clear description before publishing.'); return; }
     setSaving(true);
-    const tags = [form.category, ...form.tags.split(',').map((tag) => tag.trim()).filter(Boolean)].filter((tag, index, list) => list.indexOf(tag) === index);
+    const tags = [form.category];
     const newPost = {
       id: `user-${Date.now()}`,
       author: { name: displayName, role: metadata.role || 'Community member', image: avatar },
@@ -268,7 +263,7 @@ export function CreateOpportunityPage({ user }) {
       budget: form.budget.trim() || 'Budget open', budgetType: 'Project budget', posted: 'Just now',
       description: form.description.trim(), image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80',
       attachmentLabel: 'Opportunity brief', attachmentMeta: `${form.category} brief`, likes: 0, comments: [],
-      timeline: form.timeline.trim() || 'To be discussed', scope: [], requirements: tags.slice(1), client: displayName,
+      timeline: form.timeline.trim() || 'To be discussed', scope: [], requirements: [], client: displayName,
       clientMeta: 'Just now · 1 opportunity posted'
     };
     window.localStorage.setItem('apx-user-opportunities', JSON.stringify([newPost, ...storedOpportunities()]));
@@ -285,14 +280,13 @@ export function CreateOpportunityPage({ user }) {
             <div className="create-opportunity-heading"><div><span className="section-kicker">Opportunity / 01</span><h1>Make room for<br /><em>the right fit</em><span className="title-dot">.</span></h1><p>Share a clear brief with the APX.ph community and start a useful conversation.</p></div><UserAvatar user={{ name: displayName, image: avatar }} size="large" /></div>
             <form className="create-opportunity-form" onSubmit={submit}>
               <label className="create-field create-field--wide">Opportunity title<input value={form.title} onChange={(event) => update('title', event.target.value)} placeholder="What kind of help are you looking for?" required /></label>
-              <div className="create-form-grid"><label className="create-field">Category<select value={form.category} onChange={(event) => update('category', event.target.value)}>{categories.slice(1).map((category) => <option key={category}>{category}</option>)}</select></label><label className="create-field">Budget or rate<input value={form.budget} onChange={(event) => update('budget', event.target.value)} placeholder="$1,200–1,800 or open" /></label><label className="create-field">Timeline<input value={form.timeline} onChange={(event) => update('timeline', event.target.value)} placeholder="3–4 weeks" /></label><label className="create-field">Skills / tags<input value={form.tags} onChange={(event) => update('tags', event.target.value)} placeholder="Figma, strategy, research" /></label></div>
+              <div className="create-form-grid"><label className="create-field">Category<select value={form.category} onChange={(event) => update('category', event.target.value)}>{categories.slice(1).map((category) => <option key={category}>{category}</option>)}</select></label><label className="create-field">Budget<input value={form.budget} onChange={(event) => update('budget', event.target.value)} placeholder="$1,200–1,800 or open" /></label><label className="create-field">Timeline<input value={form.timeline} onChange={(event) => update('timeline', event.target.value)} placeholder="3–4 weeks" /></label></div>
               <label className="create-field create-field--wide">Description<textarea rows="8" value={form.description} onChange={(event) => update('description', event.target.value)} placeholder="Describe the context, the outcome you need, and what a good collaboration would look like." required /></label>
               {error && <p className="login-error" role="alert">{error}</p>}
               <div className="create-opportunity-actions"><span><Icon name="checkCircle" size={15} /> Posted as {displayName}</span><div><button className="onboarding-cancel-button" type="button" onClick={() => navigate('/opportunities')}>Cancel</button><button className="login-submit" type="submit" disabled={saving}>{saving ? 'Publishing…' : 'Publish opportunity'} <Icon name="arrowRight" size={16} /></button></div></div>
             </form>
           </section>
         </main>
-        <CompactFooter />
       </div>
     </AppFrame>
   );
@@ -330,7 +324,6 @@ export default function Opportunities({ user }) {
         <div className="container opportunities-layout">
           <section className="opportunity-feed" aria-label="Opportunities feed">
             <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><button type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}>Clear filters ↗</button></div>
-            <div className="share-card"><UserAvatar user={{ name: 'You', image: currentAvatar }} /><button type="button" onClick={() => navigate('/opportunities/new')}>Share an opportunity with the community…</button><span className="share-icon"><Icon name="paperclip" size={16} /></span></div>
             {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>No saved opportunities yet</h2><p>Use the bookmark control on any post to keep it close.</p><button type="button" onClick={() => setSavedOnly(false)}>Browse all opportunities</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> All posts, users, and interactions are placeholder content for prototype review.</div>
           </section>
@@ -340,7 +333,6 @@ export default function Opportunities({ user }) {
           </div>
         </div>
       </main>
-      <CompactFooter />
       <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} currentAvatar={currentAvatar} />
       </div>
     </AppFrame>

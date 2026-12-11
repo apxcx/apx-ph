@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
+import { AppFrame, Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 const emptyForm = { email: '', password: '', display_name: '', role: 'profile' };
@@ -151,7 +151,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
             <div className="admin-panel-foot"><span><i className="admin-live-dot" /> Changes are applied through a protected Cloudflare Worker.</span><button type="button" onClick={loadUsers}><Icon name="arrowRight" size={14} /> Refresh directory</button></div>
           </section>}
         </main>
-        <CompactFooter />
+
       </div>
 
       {showCreate && <div className="admin-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowCreate(false); }}>

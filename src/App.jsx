@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AppFrame, CompactFooter, Icon, navigate } from './shared.jsx';
+import { AppFrame, Icon, navigate } from './shared.jsx';
 
 const fallbackProfileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
@@ -71,21 +71,22 @@ function RailControls({ onPrev, onNext, label }) {
   );
 }
 
-function App({ user }) {
+function App({ user, profileUser = user }) {
   const [openService, setOpenService] = useState(null);
   const [activeReview, setActiveReview] = useState(0);
   const [connected, setConnected] = useState(false);
-  const metadata = user?.user_metadata || {};
-  const displayName = metadata.display_name || user?.email?.split('@')[0] || 'Member';
+  const metadata = profileUser?.user_metadata || {};
+  const displayName = metadata.display_name || profileUser?.email?.split('@')[0] || 'Member';
   const firstName = displayName.trim().split(/\s+/)[0] || 'Member';
   const role = metadata.role || 'Member';
   const phone = metadata.phone || 'Not provided';
   const location = metadata.location || 'Location not provided';
   const portfolio = metadata.portfolio || '';
   const bioParagraphs = (metadata.bio || 'A member of the APX.ph business network.').split(/\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
-  const memberSince = user?.created_at ? new Date(user.created_at).getFullYear() : new Date().getFullYear();
-  const updatedDate = user?.updated_at ? new Date(user.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently';
+  const memberSince = profileUser?.created_at ? new Date(profileUser.created_at).getFullYear() : new Date().getFullYear();
+  const updatedDate = profileUser?.updated_at ? new Date(profileUser.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently';
   const profileImage = metadata.avatar_url || fallbackProfileImage;
+  const isOwnProfile = !profileUser?.id || profileUser.id === user?.id;
   const personalize = (text) => text.replaceAll('Karen', firstName);
   const servicesRail = useRef(null);
   const reviewsRail = useRef(null);
@@ -104,7 +105,7 @@ function App({ user }) {
     <AppFrame current="profile">
       <div className="site-shell" id="top">
       <main>
-        <div className="profile-page-toolbar container"><button className="profile-edit-button" type="button" onClick={() => navigate('/profile/edit')}><Icon name="edit" size={15} /> Edit profile</button></div>
+        <div className="profile-page-toolbar container">{isOwnProfile && <button className="profile-edit-button" type="button" onClick={() => navigate('/profile/edit')}><Icon name="edit" size={15} /> Edit Profile</button>}</div>
         <section className="container profile-grid" id="profile" aria-label="Member overview">
           <article className="profile-photo-card card-surface">
             <div className="photo-overlay" />
@@ -130,7 +131,7 @@ function App({ user }) {
             <div className="verified-grid">
               {[
                 { label: 'Identity', value: displayName, detail: role },
-                { label: 'Email address', value: user?.email || 'Not provided', detail: 'Verified account', link: user?.email ? `mailto:${user.email}` : '' },
+                { label: 'Email address', value: profileUser?.email || 'Not provided', detail: 'Verified account', link: profileUser?.email ? `mailto:${profileUser.email}` : '' },
                 { label: 'Phone number', value: phone, detail: 'Contact detail' },
                 { label: 'Location / portfolio', value: location, detail: portfolio ? 'Portfolio link ↗' : 'No portfolio link', link: portfolio }
               ].map((item) => {
@@ -243,7 +244,6 @@ function App({ user }) {
         </section>
       </main>
 
-      <CompactFooter />
       </div>
     </AppFrame>
   );

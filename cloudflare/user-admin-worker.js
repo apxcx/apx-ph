@@ -28,6 +28,25 @@ function publicUser(user) {
   };
 }
 
+function directoryUser(user) {
+  const metadata = user.user_metadata || {};
+  return {
+    id: user.id,
+    email: user.email,
+    created_at: user.created_at,
+    updated_at: user.updated_at,
+    user_metadata: {
+      display_name: metadata.display_name || '',
+      role: metadata.role || '',
+      location: metadata.location || '',
+      bio: metadata.bio || '',
+      avatar_url: metadata.avatar_url || '',
+      availability: metadata.availability || '',
+      portfolio: metadata.portfolio || ''
+    }
+  };
+}
+
 async function supabaseRequest(env, path, options = {}) {
   const headers = new Headers(options.headers || {});
   headers.set('apikey', env.SUPABASE_SERVICE_ROLE_KEY);
@@ -59,12 +78,20 @@ export default {
       if (!env[key]) return response({ error: `Worker secret ${key} is not configured.` }, 500, origin, env);
     }
 
-    const caller = await callerFromToken(request, env);
-    if (!caller) return response({ error: 'Your session is invalid or expired.' }, 401, origin, env);
-    if (!callerIsAdmin(caller, env)) return response({ error: 'Admin access is required.' }, 403, origin, env);
-
     let body;
     try { body = await request.json(); } catch { return response({ error: 'Invalid JSON request.' }, 400, origin, env); }
+
+    const caller = await callerFromToken(request, env);
+    if (!caller) return response({ error: 'Your session is invalid or expired.' }, 401, origin, env);
+
+    if (body.action === 'directory') {
+      const result = await supabaseRequest(env, '/auth/v1/admin/users?page=1&per_page=1000');
+      const payload = await result.json();
+      if (!result.ok) return response({ error: payload.msg || payload.message || 'Unable to load members.' }, result.status, origin, env);
+      return response({ users: (payload.users || []).map(directoryUser) }, 200, origin, env);
+    }
+
+    if (!callerIsAdmin(caller, env)) return response({ error: 'Admin access is required.' }, 403, origin, env);
 
     try {
       if (body.action === 'list') {

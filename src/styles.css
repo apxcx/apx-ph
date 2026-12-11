@@ -1315,3 +1315,26 @@ body { font-size: 24px; }
 /* Brand token cards: two-step reduction for closer reference sizing. */
 .color-card-meta strong { font-size: 18px; }
 .color-card-meta span, .color-card-meta code { font-size: 15px; }
+
+/* APX.ph UI updates */
+.site-footer { display: none !important; }
+.rail-item:hover { color: #5f9c66; }
+.rail-item:not(.is-active):hover .rail-icon { color: #5f9c66; background: rgba(95, 156, 102, 0.12); }
+.rail-item.is-active { color: #3e7048; }
+.rail-item.is-active .rail-icon { color: #3e7048; background: rgba(62, 112, 72, 0.16); }
+.opportunities-layout { width: 70%; max-width: none; margin-left: auto; margin-right: auto; }
+.opportunity-budget { display: grid; gap: 2px; margin-top: 18px; }
+.opportunity-budget strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(25px, 3vw, 36px); line-height: 1; letter-spacing: -0.07em; }
+.opportunity-budget span { color: var(--muted-2); font-size: 13px; }
+.post-actions button { min-height: 48px; padding: 13px 8px; }
+.network-avatar--image { object-fit: cover; filter: saturate(0.83); }
+.network-avatar--large.network-avatar--image { width: 58px; height: 58px; }
+.network-notice--error { color: #9a5c55; background: #fbefed; }
+
+@media (max-width: 1000px) {
+  .opportunities-layout { width: calc(100% - 40px); }
+}
+
+@media (max-width: 760px) {
+  .opportunities-layout { width: calc(100% - 32px); }
+}

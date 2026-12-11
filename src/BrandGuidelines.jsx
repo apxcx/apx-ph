@@ -1,4 +1,4 @@
-import { AppFrame, CompactFooter, Icon } from './shared.jsx';
+import { AppFrame, Icon } from './shared.jsx';
 
 const colors = [
   { name: 'Canvas', value: '#F8F9FA', role: 'Quiet space', className: 'swatch--canvas' },
@@ -58,7 +58,7 @@ export default function BrandGuidelines() {
             </div>
           </section>
         </main>
-        <CompactFooter />
+
       </div>
     </AppFrame>
   );
