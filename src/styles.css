@@ -1770,3 +1770,9 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .opportunity-description { font-size: 16px; }
   .post-actions button { font-size: 14px; }
 }
+
+/* Sidebar CTA label size. */
+.rail-action { font-size: 16px; }
+@media (min-width: 941px) {
+  .app-frame:not(.is-rail-collapsed) .rail-action { font-size: 16px; }
+}
