@@ -2,8 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 
 // APX.ph uses the active project below. The guard keeps stale static-build environment
 // values from sending authentication or Storage requests to an older project.
-const activeSupabaseUrl = 'https://squlpnndxqbkjgrdgrws.supabase.co';
-const activeSupabaseKey = 'sb_publishable_k4Nalh3KQopXq562dwk-4g_eps_qsXC';
+const activeSupabaseUrl = 'https://rafucymrxdigwphfdxnw.supabase.co';
+const activeSupabaseKey = 'sb_publishable_bVg9A4K41mIj3DVgrFljyA_EXPb-B0a0';
 const configuredUrl = import.meta.env.VITE_SUPABASE_URL;
 const configuredKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
 const configuredForActiveProject = !configuredUrl || configuredUrl === activeSupabaseUrl;
