@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Icon, navigate } from './shared.jsx';
+import { AppFrame, Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 import { defaultServices } from './profileData.js';
 
@@ -104,6 +104,7 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
   };
 
   return (
+    <AppFrame current="profile">
     <main className="onboarding-page">
       <section className="onboarding-card">
         <div className="onboarding-heading"><button className="onboarding-back-button" type="button" onClick={handleBack}><Icon name="arrowLeft" size={15} /> {editing ? 'Back to profile' : 'Back to sign in'}</button><span className="login-index">{editing ? 'Edit profile' : 'Profile setup'}</span></div>
@@ -128,5 +129,6 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
         </form>
       </section>
     </main>
+    </AppFrame>
   );
 }
