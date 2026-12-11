@@ -1748,3 +1748,9 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .help-item-toggle { min-height: 54px; padding: 15px; }
   .help-contact { gap: 11px; margin-top: 26px; padding: 15px; }
 }
+
+/* Collapse control direction: point toward the state the rail can move to. */
+.app-rail:not(.is-collapsed) .rail-collapse-toggle svg,
+.app-frame:not(.is-rail-collapsed) .rail-collapse-toggle svg { transform: none !important; }
+.app-rail.is-collapsed .rail-collapse-toggle svg,
+.app-frame.is-rail-collapsed .rail-collapse-toggle svg { transform: rotate(180deg) !important; }
