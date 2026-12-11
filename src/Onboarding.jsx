@@ -41,6 +41,7 @@ export default function OnboardingPage({ user, onComplete }) {
           <div className="onboarding-form-grid">
             <label>Identity / full name<input value={form.display_name} onChange={(event) => update('display_name', event.target.value)} required /></label>
             <label>Role or title<input value={form.role} onChange={(event) => update('role', event.target.value)} placeholder="Designer, founder, consultant…" required /></label>
+            <label>Email address<input type="email" value={user?.email || ''} readOnly aria-readonly="true" /></label>
             <label>Phone number<input type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} placeholder="Optional" /></label>
             <label>Location<input value={form.location} onChange={(event) => update('location', event.target.value)} placeholder="City, country" required /></label>
             <label className="onboarding-wide">Location / portfolio link<input type="url" value={form.portfolio} onChange={(event) => update('portfolio', event.target.value)} placeholder="https://example.com" /></label>
