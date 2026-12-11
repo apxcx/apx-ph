@@ -12,6 +12,7 @@ import NetworkPage from './Network.jsx';
 import { ForgotPasswordPage, ResetPasswordPage } from './PasswordRecovery.jsx';
 import AdminUsers from './AdminUsers.jsx';
 import NotificationsPage from './Notifications.jsx';
+import HelpPage from './Help.jsx';
 import { supabase } from './supabase.js';
 import './styles.css';
 
@@ -149,7 +150,7 @@ function Router() {
   if (path.startsWith('/network')) return <NetworkPage />;
   if (path.startsWith('/brand-guidelines')) return <BrandGuidelines />;
   if (path.startsWith('/notifications')) return <NotificationsPage />;
-  if (path.startsWith('/help')) return <UtilityPlaceholder current="help" icon="help" eyebrow="Utility / help" title="Help" copy="Helpful guidance and support resources will be available here soon." samples={[{ icon: 'document', title: 'Getting started with APX.ph', copy: 'A short guide to profiles, opportunities, and proposals.', meta: 'Guide' }, { icon: 'people', title: 'Contact community support', copy: 'Find a clear next step when you need a hand.', meta: 'Support' }]} />;
+  if (path.startsWith('/help')) return <HelpPage />;
   if (path === '/opportunities/new') return <CreateOpportunityPage user={user} />;
   if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
   if (path.startsWith('/profile/')) return <MemberProfilePage user={user} memberId={path.split('/')[2]} />;

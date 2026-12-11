@@ -1444,3 +1444,46 @@ body { font-size: 24px; }
   .notification-item { align-items: flex-start; padding: 14px; }
   .notification-copy p { white-space: normal; }
 }
+
+.help-page { min-height: 100vh; background: var(--canvas); }
+.help-main { max-width: 920px; padding-top: 76px; padding-bottom: 80px; }
+.help-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.help-header h1 { margin: 17px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(46px, 6vw, 76px); line-height: .88; letter-spacing: -.09em; }
+.help-header h1 em { color: var(--muted-2); font-style: normal; }
+.help-header p { max-width: 500px; margin: 22px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+.help-header-icon { width: 66px; height: 66px; display: grid; place-items: center; border-radius: 19px; color: #5f8f69; background: #e7f0e8; }
+.help-search { display: flex; align-items: center; gap: 10px; margin-top: 46px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 13px; color: var(--muted-2); background: var(--paper); box-shadow: 0 8px 23px rgba(24,25,27,0.035); }
+.help-search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 15px; }
+.help-search input::placeholder { color: var(--muted-2); }
+.help-categories { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.help-categories button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: transparent; font-size: 13px; }
+.help-categories button:hover, .help-categories button.is-active { color: var(--ink); border-color: #cdd3d6; background: var(--paper); }
+.help-list { display: grid; gap: 9px; margin-top: 31px; }
+.help-item { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); transition: border-color 180ms ease, box-shadow 180ms ease; }
+.help-item.is-open { border-color: #cdded0; box-shadow: 0 8px 22px rgba(24,25,27,0.04); }
+.help-item-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 18px; border: 0; color: var(--ink); background: transparent; text-align: left; }
+.help-item-toggle:hover { background: #fcfdfd; }
+.help-item-toggle > span { display: grid; gap: 5px; }
+.help-item-toggle small { color: #6e9b7b; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.help-item-toggle strong { font-size: 15px; font-weight: 600; }
+.help-item-toggle > svg { color: var(--muted-2); transition: transform 180ms ease; }
+.help-item.is-open .help-item-toggle > svg { transform: rotate(180deg); }
+.help-answer { padding: 0 18px 18px; border-top: 1px solid #edf0ee; }
+.help-answer p { max-width: 720px; margin: 15px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.help-empty { display: grid; justify-items: center; gap: 8px; padding: 58px 20px; border: 1px dashed #d4dadd; border-radius: 14px; color: var(--muted-2); text-align: center; }
+.help-empty strong { color: var(--ink); font-size: 16px; }
+.help-empty span { font-size: 14px; }
+.help-contact { display: flex; align-items: center; gap: 14px; margin-top: 35px; padding: 19px; border: 1px solid #dbe8dd; border-radius: 14px; background: #f4faf4; }
+.help-contact-icon { width: 39px; height: 39px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #5f8f69; background: #e0eee2; }
+.help-contact > div:nth-child(2) { flex: 1; }
+.help-contact strong { color: var(--ink); font-size: 15px; }
+.help-contact p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.help-contact a { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; color: #4f825a; font-size: 13px; font-weight: 600; }
+.help-contact a:hover { color: #315f3b; }
+@media (max-width: 620px) {
+  .help-main { padding-top: 45px; }
+  .help-header { align-items: flex-start; flex-direction: column; }
+  .help-header-icon { width: 52px; height: 52px; border-radius: 15px; }
+  .help-contact { align-items: flex-start; flex-wrap: wrap; }
+  .help-contact a { margin-left: 53px; }
+}
