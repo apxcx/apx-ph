@@ -471,6 +471,8 @@ img { display: block; max-width: 100%; }
 .login-form input { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; outline: none; color: var(--ink); background: var(--canvas); font: inherit; font-size: 12px; font-weight: 400; transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease; }
 .login-form input:focus { border-color: #b9c8a1; background: var(--paper); box-shadow: 0 0 0 4px rgba(207,246,40,0.16); }
 .login-form input::placeholder { color: var(--muted-2); }
+.login-forgot-link { justify-self: end; margin-top: -7px; padding: 0; border: 0; color: var(--muted); background: transparent; font-size: 10px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 180ms ease, text-decoration-color 180ms ease; }
+.login-forgot-link:hover { color: var(--ink); text-decoration-color: var(--coral); }
 .login-error { margin: -3px 0 0; color: #a85f57; font-size: 10px; }
 .login-submit { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 3px; padding: 14px 16px; border: 0; border-radius: 999px; color: white; background: var(--ink); font-size: 11px; font-weight: 600; transition: transform 180ms ease, background 180ms ease; }
 .login-submit:hover { background: #34363a; transform: translateY(-2px); }
@@ -479,6 +481,15 @@ img { display: block; max-width: 100%; }
 .login-note svg { flex: 0 0 auto; color: #6e9b7b; }
 .login-panel-footer { width: min(100%, 430px); margin: 20px 0 0; color: var(--muted-2); font-size: 9px; line-height: 1.5; text-align: center; }
 .auth-loading { min-height: 100vh; display: grid; place-items: center; color: var(--muted); background: var(--canvas); font-size: 12px; }
+.password-page { min-height: 100vh; display: grid; place-items: center; padding: 28px; background: var(--canvas); }
+.password-card { width: min(100%, 480px); padding: clamp(28px, 5vw, 52px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--shadow-soft); }
+.password-card h1 { margin: 34px 0 15px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(42px, 6vw, 62px); line-height: .91; letter-spacing: -.09em; }
+.password-card h1 em { color: var(--muted-2); font-style: normal; }
+.password-intro { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.password-form { display: grid; gap: 16px; margin-top: 31px; }
+.password-form label { display: grid; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 600; }
+.password-form input { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; outline: none; color: var(--ink); background: var(--canvas); font: inherit; font-size: 12px; font-weight: 400; }
+.password-form input:focus { border-color: #b9c8a1; background: var(--paper); box-shadow: 0 0 0 4px rgba(207,246,40,0.16); }
 
 /* Persistent application navigation rail */
 .app-frame { min-height: 100vh; background: #f4f5f7; }

@@ -56,6 +56,7 @@ export default function LoginPage({ onSuccess }) {
           <form className="login-form" onSubmit={handleSubmit}>
             <label>Username or email<input type="text" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="admin or you@example.com" autoComplete="username" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" autoComplete="current-password" required /></label>
+            <button className="login-forgot-link" type="button" onClick={() => navigate('/forgot-password')}>Forgot password?</button>
             {error && <p className="login-error" role="alert">{error}</p>}
             <button className="login-submit" type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Continue to APX.ph'} {!loading && <Icon name="arrowRight" size={16} />}</button>
           </form>

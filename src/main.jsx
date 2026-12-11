@@ -9,6 +9,7 @@ import LoginPage from './Login.jsx';
 import RegisterPage from './Register.jsx';
 import OnboardingPage from './Onboarding.jsx';
 import NetworkPage from './Network.jsx';
+import { ForgotPasswordPage, ResetPasswordPage } from './PasswordRecovery.jsx';
 import AdminUsers from './AdminUsers.jsx';
 import { supabase } from './supabase.js';
 import './styles.css';
@@ -56,7 +57,7 @@ function Router() {
   };
 
   useEffect(() => {
-    document.title = path === '/login' || path === '/register' ? 'B2B Opportunities' : 'APX.ph · Business Network';
+    document.title = ['/login', '/register', '/forgot-password', '/reset-password'].includes(path) ? 'B2B Opportunities' : 'APX.ph · Business Network';
     const handlePopState = () => setPath(window.location.pathname);
     let mounted = true;
     if (!supabase) {
@@ -104,6 +105,9 @@ function Router() {
     }
     return <RegisterPage onRegistered={continueAfterAuth} />;
   }
+
+  if (path === '/forgot-password') return <ForgotPasswordPage />;
+  if (path === '/reset-password') return <ResetPasswordPage />;
 
   if (!authenticated) return <LoginPage onSuccess={continueAfterAuth} />;
   if (path === '/onboarding' || profileIsIncomplete(user)) return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
