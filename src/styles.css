@@ -1294,3 +1294,7 @@ body { font-size: 19px; }
 @media (max-width: 940px) {
   .app-rail:not(.is-collapsed) > .rail-collapse-toggle { position: static; align-self: center; margin: 10px 0 4px; }
 }
+
+/* Global readability scale: base copy is three steps larger across every route. */
+html { font-size: 19px; }
+body { font-size: 19px; }
