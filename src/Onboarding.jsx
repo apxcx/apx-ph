@@ -52,6 +52,16 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
     setResumeFile(file);
   };
 
+  const skipOnboarding = async () => {
+    if (editing || !supabase) return;
+    setError('');
+    setLoading(true);
+    const { error: skipError } = await supabase.auth.updateUser({ data: { profile_complete: true, onboarding_skipped: true } });
+    setLoading(false);
+    if (skipError) { setError(skipError.message); return; }
+    onComplete();
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     setError('');
@@ -107,7 +117,7 @@ export default function OnboardingPage({ user, onComplete, editing = false, onCa
             <div className="onboarding-wide onboarding-resume-field"><div><span className="onboarding-upload-label">Resume<span>PDF, DOC, or DOCX · max 10 MB</span></span>{resumeFile && <span className="onboarding-file-name">{resumeFile.name}</span>}</div><input id="profile-resume" className="onboarding-file-input" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={handleResumeChange} /><label className="onboarding-upload-button" htmlFor="profile-resume">{resumeFile ? 'Change resume' : metadata.resume_name ? 'Replace resume' : 'Upload resume'} <Icon name="arrowRight" size={14} /></label></div>
           </div>
           {error && <p className="login-error" role="alert">{error}</p>}
-          <div className="onboarding-actions"><span><Icon name="checkCircle" size={15} /> Your email is {user?.email}</span><div className="onboarding-action-buttons">{editing && <button className="onboarding-cancel-button" type="button" onClick={onCancel || (() => navigate('/profile'))}>Cancel</button>}<button className="login-submit" type="submit" disabled={loading}>{loading ? 'Saving profile…' : editing ? 'Save changes' : 'Save and continue'} <Icon name="arrowRight" size={16} /></button></div></div>
+              <div className="onboarding-actions"><span><Icon name="checkCircle" size={15} /> Your email is {user?.email}</span><div className="onboarding-action-buttons">{!editing && <button className="onboarding-skip-button" type="button" onClick={skipOnboarding} disabled={loading}>Skip for now</button>}{editing && <button className="onboarding-cancel-button" type="button" onClick={onCancel || (() => navigate('/profile'))}>Cancel</button>}<button className="login-submit" type="submit" disabled={loading}>{loading ? 'Saving profile…' : editing ? 'Save changes' : 'Save and continue'} <Icon name="arrowRight" size={16} /></button></div></div>
         </form>
       </section>
     </main>

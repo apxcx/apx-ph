@@ -69,6 +69,7 @@ function Router() {
   const profileIsIncomplete = (account) => {
     if (isAdminAccount(account)) return false;
     const metadata = account?.user_metadata || {};
+    if (metadata.profile_complete === undefined) return false;
     return !metadata.profile_complete || !metadata.display_name || !metadata.role || !metadata.location || !metadata.bio;
   };
 
@@ -125,7 +126,7 @@ function Router() {
 
   if (path === '/register') {
     if (authenticated) {
-      const nextPath = isAdminAccount(user) ? '/opportunities' : '/onboarding';
+      const nextPath = profileIsIncomplete(user) ? '/onboarding' : '/opportunities';
       window.history.replaceState({}, '', nextPath);
       return nextPath === '/onboarding' ? <OnboardingPage user={user} onComplete={() => continueAfterAuth()} /> : <Opportunities user={user} />;
     }
