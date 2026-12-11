@@ -93,7 +93,7 @@ function Router() {
     if (authenticated) {
       const nextPath = profileIsIncomplete(user) ? '/onboarding' : '/opportunities';
       window.history.replaceState({}, '', nextPath);
-      return nextPath === '/onboarding' ? <OnboardingPage user={user} onComplete={() => continueAfterAuth()} /> : <Opportunities />;
+      return nextPath === '/onboarding' ? <OnboardingPage user={user} onComplete={() => continueAfterAuth()} /> : <Opportunities user={user} />;
     }
     return <LoginPage onSuccess={continueAfterAuth} />;
   }
@@ -122,7 +122,7 @@ function Router() {
   if (path.startsWith('/help')) return <UtilityPlaceholder current="help" icon="help" eyebrow="Utility / help" title="Help" copy="Helpful guidance and support resources will be available here soon." samples={[{ icon: 'document', title: 'Getting started with APX.ph', copy: 'A short guide to profiles, opportunities, and proposals.', meta: 'Guide' }, { icon: 'people', title: 'Contact community support', copy: 'Find a clear next step when you need a hand.', meta: 'Support' }]} />;
   if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
   if (path.startsWith('/profile')) return <App user={user} />;
-  return <Opportunities />;
+  return <Opportunities user={user} />;
 }
 
 createRoot(document.getElementById('root')).render(

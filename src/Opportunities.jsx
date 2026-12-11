@@ -102,6 +102,8 @@ function UserAvatar({ user, size = 'normal' }) {
   return <img className={`opp-avatar opp-avatar--${size}`} src={user.image} alt={`${user.name} placeholder avatar`} />;
 }
 
+const fallbackUserAvatar = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80';
+
 function FilterSidebar({ activeCategory, setActiveCategory, savedOnly, setSavedOnly, posts }) {
   return (
     <aside className="opp-sidebar opp-sidebar--filters" aria-label="Opportunity filters">
@@ -138,7 +140,7 @@ function SavedSidebar({ posts, onSelect }) {
   );
 }
 
-function CommentThread({ post, draft, setDraft, onSubmit }) {
+function CommentThread({ post, draft, setDraft, onSubmit, currentAvatar }) {
   return (
     <div className="comment-thread">
       <div className="comment-list">
@@ -150,7 +152,7 @@ function CommentThread({ post, draft, setDraft, onSubmit }) {
         ))}
       </div>
       <form className="comment-form" onSubmit={(event) => { event.preventDefault(); onSubmit(); }}>
-        <div className="comment-form-input"><UserAvatar user={{ name: 'You', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80' }} size="small" /><input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Add a thoughtful comment…" aria-label="Comment text" /></div>
+        <div className="comment-form-input"><UserAvatar user={{ name: 'You', image: currentAvatar }} size="small" /><input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Add a thoughtful comment…" aria-label="Comment text" /></div>
         <button className="comment-submit" type="submit" aria-label="Post comment"><Icon name="send" size={15} /></button>
       </form>
     </div>
@@ -178,7 +180,7 @@ function OpportunityCard({ post, onLike, onBookmark, commentsOpen, onToggleComme
   );
 }
 
-function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments, commentsOpen, draft, setDraft, onSubmitComment }) {
+function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments, commentsOpen, draft, setDraft, onSubmitComment, currentAvatar }) {
   const [proposalOpen, setProposalOpen] = useState(false);
   if (!post) return null;
   return (
@@ -194,7 +196,7 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments
           <div className="detail-section"><span className="detail-section-label">Scope of work</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></div>
           <div className="detail-section"><span className="detail-section-label">Skills and experience</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></div>
           <div className="detail-actions"><button className={`detail-action ${post.liked ? 'is-liked' : ''}`} type="button" onClick={() => onLike(post.id)}><Icon name="heart" size={17} /> {post.liked ? 'Liked' : 'Like'} <span>{post.likes}</span></button><button className={`detail-action ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button><button className={`detail-action ${commentsOpen ? 'is-commenting' : ''}`} type="button" onClick={() => onToggleComments(post.id)}><Icon name="comment" size={17} /> Comment</button></div>
-          {commentsOpen && <CommentThread post={post} draft={draft} setDraft={setDraft} onSubmit={onSubmitComment} />}
+          {commentsOpen && <CommentThread post={post} draft={draft} setDraft={setDraft} onSubmit={onSubmitComment} currentAvatar={currentAvatar} />}
           {!proposalOpen ? <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Apply / Submit proposal <Icon name="arrowRight" size={16} /></button> : <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); setProposalOpen(false); }}><div className="proposal-heading"><span>Mock proposal</span><span>Local only</span></div><textarea rows="5" placeholder="Write a short introduction and outline how you could help…" /><button className="apply-button" type="submit">Send proposal <Icon name="send" size={15} /></button></form>}
           <p className="detail-disclaimer">This interaction is a frontend prototype. No proposal is sent and no account data is stored.</p>
         </div>
@@ -236,13 +238,14 @@ export function OpportunityFullPage({ opportunityId }) {
   );
 }
 
-export default function Opportunities() {
+export default function Opportunities({ user }) {
   const [posts, setPosts] = useState(opportunitySeed.map((post) => ({ ...post, liked: false, bookmarked: false })));
   const [activeCategory, setActiveCategory] = useState('All opportunities');
   const [savedOnly, setSavedOnly] = useState(false);
   const [commentsOpen, setCommentsOpen] = useState(null);
   const [draft, setDraft] = useState('');
   const [selectedPostId, setSelectedPostId] = useState(null);
+  const currentAvatar = user?.user_metadata?.avatar_url || fallbackUserAvatar;
 
   const visiblePosts = useMemo(() => posts.filter((post) => {
     if (savedOnly) return post.bookmarked;
@@ -256,7 +259,7 @@ export default function Opportunities() {
   const toggleComments = (id) => setCommentsOpen((current) => current === id ? null : id);
   const submitComment = () => {
     if (!draft.trim()) return;
-    updatePost(commentsOpen || selectedPostId, (post) => ({ ...post, comments: [...post.comments, { author: 'You', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80', text: draft.trim(), time: 'Just now' }] }));
+    updatePost(commentsOpen || selectedPostId, (post) => ({ ...post, comments: [...post.comments, { author: 'You', image: currentAvatar, text: draft.trim(), time: 'Just now' }] }));
     setDraft('');
   };
 
@@ -267,7 +270,7 @@ export default function Opportunities() {
         <div className="container opportunities-layout">
           <section className="opportunity-feed" aria-label="Opportunities feed">
             <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><button type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}>Clear filters ↗</button></div>
-            <div className="share-card"><UserAvatar user={{ name: 'You', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80' }} /><button type="button" onClick={() => setSelectedPostId('op-01')}>Share an opportunity with the community…</button><span className="share-icon"><Icon name="paperclip" size={16} /></span></div>
+            <div className="share-card"><UserAvatar user={{ name: 'You', image: currentAvatar }} /><button type="button" onClick={() => setSelectedPostId('op-01')}>Share an opportunity with the community…</button><span className="share-icon"><Icon name="paperclip" size={16} /></span></div>
             {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>No saved opportunities yet</h2><p>Use the bookmark control on any post to keep it close.</p><button type="button" onClick={() => setSavedOnly(false)}>Browse all opportunities</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> All posts, users, and interactions are placeholder content for prototype review.</div>
           </section>
@@ -278,7 +281,7 @@ export default function Opportunities() {
         </div>
       </main>
       <CompactFooter />
-      <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} />
+      <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} currentAvatar={currentAvatar} />
       </div>
     </AppFrame>
   );
