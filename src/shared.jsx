@@ -91,7 +91,7 @@ export function AppRail({ current, collapsed, onToggle }) {
     let mounted = true;
     supabase?.auth.getUser().then(({ data }) => {
       if (!mounted) return;
-      setIsAdmin(data.user?.email?.toLowerCase() === 'admin@apx.ph' || data.user?.app_metadata?.role === 'admin');
+      setIsAdmin(data.user?.email?.toLowerCase() === 'admin@apx.ph' || data.user?.app_metadata?.role === 'admin' || data.user?.user_metadata?.role === 'admin');
       if (data.user?.user_metadata?.avatar_url) setAvatarUrl(data.user.user_metadata.avatar_url);
     });
     return () => { mounted = false; };

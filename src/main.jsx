@@ -113,7 +113,7 @@ function Router() {
   if (path === '/profile/edit') return <OnboardingPage user={user} editing onCancel={() => { window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} onComplete={async () => { const { data: { session } } = await supabase.auth.getSession(); setUser(session?.user || user); window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} />;
   if (path === '/onboarding' || profileIsIncomplete(user)) return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
 
-  const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin';
+  const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin' || user?.user_metadata?.role === 'admin';
   if (path === '/admin' || path === '/admin/dashboard') return isAdmin ? <AdminUsers mode="dashboard" /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="This workspace area is reserved for APX.ph administrators." samples={[{ icon: 'people', title: 'Protected dashboard', copy: 'The admin dashboard is available to approved administrator accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/admin/users')) return isAdmin ? <AdminUsers mode="users" /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="User management is available to approved admin accounts." samples={[{ icon: 'people', title: 'Protected directory', copy: 'User management is available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/messages')) return <MessagesPage />;
