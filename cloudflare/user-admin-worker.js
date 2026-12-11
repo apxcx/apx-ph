@@ -47,6 +47,10 @@ function directoryUser(user) {
   };
 }
 
+function normalizeUsername(value) {
+  return String(value || '').trim().toLowerCase().replace(/^@/, '');
+}
+
 async function supabaseRequest(env, path, options = {}) {
   const headers = new Headers(options.headers || {});
   headers.set('apikey', env.SUPABASE_SERVICE_ROLE_KEY);
@@ -80,6 +84,21 @@ export default {
 
     let body;
     try { body = await request.json(); } catch { return response({ error: 'Invalid JSON request.' }, 400, origin, env); }
+
+    if (body.action === 'resolve-username') {
+      const username = normalizeUsername(body.username);
+      if (!username || username.includes('@') || username.length > 80) return response({ error: 'Enter a valid username or email address.' }, 400, origin, env);
+      const result = await supabaseRequest(env, '/auth/v1/admin/users?page=1&per_page=1000');
+      const payload = await result.json();
+      if (!result.ok) return response({ error: 'Unable to resolve the username right now.' }, 503, origin, env);
+      const match = (payload.users || []).find((user) => {
+        const metadata = user.user_metadata || {};
+        const emailName = String(user.email || '').split('@')[0].toLowerCase();
+        return [metadata.username, metadata.display_name, emailName].some((value) => normalizeUsername(value) === username);
+      });
+      if (!match?.email) return response({ error: 'The username or email address is incorrect.' }, 401, origin, env);
+      return response({ email: match.email }, 200, origin, env);
+    }
 
     const caller = await callerFromToken(request, env);
     if (!caller) return response({ error: 'Your session is invalid or expired.' }, 401, origin, env);

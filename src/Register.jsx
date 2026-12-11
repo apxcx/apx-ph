@@ -3,7 +3,7 @@ import { Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 export default function RegisterPage({ onRegistered }) {
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [form, setForm] = useState({ name: '', username: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
@@ -19,7 +19,7 @@ export default function RegisterPage({ onRegistered }) {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: form.email.trim().toLowerCase(),
       password: form.password,
-      options: { emailRedirectTo: `${authRedirectOrigin}/login`, data: { display_name: form.name.trim(), profile_complete: false } }
+      options: { emailRedirectTo: `${authRedirectOrigin}/login`, data: { display_name: form.name.trim(), username: form.username.trim().toLowerCase().replace(/^@/, ''), profile_complete: false } }
     });
     setLoading(false);
     if (signUpError) { setError(signUpError.message); return; }
@@ -41,6 +41,7 @@ export default function RegisterPage({ onRegistered }) {
           <p className="login-intro">Join the APX.ph business network and complete your profile after signing in.</p>
           <form className="login-form" onSubmit={submit}>
             <label>Full name<input type="text" value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="Your name" autoComplete="name" required /></label>
+            <label>Username<input type="text" value={form.username} onChange={(event) => update('username', event.target.value.replace(/\s/g, ''))} placeholder="yourusername" autoComplete="username" pattern="[A-Za-z0-9._-]+" required /></label>
             <label>Email address<input type="email" value={form.email} onChange={(event) => update('email', event.target.value)} placeholder="you@example.com" autoComplete="email" required /></label>
             <label>Password<input type="password" minLength="8" value={form.password} onChange={(event) => update('password', event.target.value)} placeholder="At least 8 characters" autoComplete="new-password" required /></label>
             {error && <p className="login-error" role="alert">{error}</p>}

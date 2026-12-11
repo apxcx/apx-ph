@@ -3,14 +3,14 @@ import { Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
 export default function LoginPage({ onSuccess }) {
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!email.trim() || !password.trim()) {
+    if (!identifier.trim() || !password.trim()) {
       setError('Enter a username or email address and password to continue.');
       return;
     }
@@ -20,8 +20,25 @@ export default function LoginPage({ onSuccess }) {
       return;
     }
     setLoading(true);
-    const identifier = email.trim().toLowerCase();
-    const loginEmail = identifier.includes('@') ? identifier : `${identifier}@apx.ph`;
+    const normalizedIdentifier = identifier.trim().toLowerCase();
+    let loginEmail = normalizedIdentifier;
+    if (!normalizedIdentifier.includes('@')) {
+      let payload = {};
+      let responseOk = false;
+      try {
+        const response = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'resolve-username', username: normalizedIdentifier }) });
+        payload = await response.json().catch(() => ({}));
+        responseOk = response.ok;
+      } catch {
+        payload = { error: 'Username sign-in is temporarily unavailable. Please use your email address or try again.' };
+      }
+      if (!responseOk || !payload.email) {
+        setLoading(false);
+        setError(payload.error || 'The username or email address is incorrect.');
+        return;
+      }
+      loginEmail = payload.email;
+    }
     const { error: authError } = await supabase.auth.signInWithPassword({
       email: loginEmail,
       password
@@ -54,7 +71,7 @@ export default function LoginPage({ onSuccess }) {
           <h2>Sign in to<br /><em>APX.ph</em></h2>
           <p className="login-intro">Enter your details to continue to your community workspace.</p>
           <form className="login-form" onSubmit={handleSubmit}>
-            <label>Username or email<input type="text" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="admin or you@example.com" autoComplete="username" required /></label>
+            <label>Username or email<input type="text" value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="admin or you@example.com" autoComplete="username" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" autoComplete="current-password" required /></label>
             <button className="login-forgot-link" type="button" onClick={() => navigate('/forgot-password')}>Forgot password?</button>
             {error && <p className="login-error" role="alert">{error}</p>}
