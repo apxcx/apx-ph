@@ -8,6 +8,7 @@ export default function RegisterPage({ onRegistered }) {
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+  const authRedirectOrigin = import.meta.env.VITE_PUBLIC_SITE_URL || (['localhost', '127.0.0.1'].includes(window.location.hostname) ? 'https://apx.ph' : window.location.origin);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -18,7 +19,7 @@ export default function RegisterPage({ onRegistered }) {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: form.email.trim().toLowerCase(),
       password: form.password,
-      options: { emailRedirectTo: `${window.location.origin}/login`, data: { display_name: form.name.trim(), profile_complete: false } }
+      options: { emailRedirectTo: `${authRedirectOrigin}/login`, data: { display_name: form.name.trim(), profile_complete: false } }
     });
     setLoading(false);
     if (signUpError) { setError(signUpError.message); return; }

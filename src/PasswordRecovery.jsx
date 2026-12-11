@@ -18,7 +18,8 @@ export function ForgotPasswordPage() {
     setError('');
     if (!supabase) { setError('Authentication is not configured for this deployment.'); return; }
     setLoading(true);
-    const redirectTo = `${window.location.origin}/reset-password`;
+    const redirectOrigin = import.meta.env.VITE_PUBLIC_SITE_URL || (['localhost', '127.0.0.1'].includes(window.location.hostname) ? 'https://apx.ph' : window.location.origin);
+    const redirectTo = `${redirectOrigin}/reset-password`;
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo });
     setLoading(false);
     if (resetError) { setError(resetError.message); return; }
