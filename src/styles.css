@@ -1298,3 +1298,7 @@ body { font-size: 19px; }
 /* Global readability scale: base copy is three steps larger across every route. */
 html { font-size: 19px; }
 body { font-size: 19px; }
+
+/* Further readability adjustment across the full application. */
+html { font-size: 21px; }
+body { font-size: 21px; }
