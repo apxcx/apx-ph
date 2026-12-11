@@ -85,17 +85,23 @@ export default function AdminUsers() {
         <main className="container admin-main">
           <header className="admin-header">
             <div>
-              <span className="section-kicker">Admin / access control</span>
-              <h1>User <em>Management</em><span className="title-dot">.</span></h1>
-              <p>Review APX.ph accounts and keep workspace access clear, current, and intentional.</p>
+              <span className="section-kicker">APX.ph / Admin dashboard</span>
+              <h1>Admin <em>Dashboard</em><span className="title-dot">.</span></h1>
+              <p>Keep the business network healthy, review member access, and make the next account action clear.</p>
             </div>
             <button className="admin-primary-button" type="button" onClick={() => setShowCreate(true)}><Icon name="plus" size={16} /> Add user</button>
           </header>
 
-          <section className="admin-summary-grid" aria-label="User summary">
+          <section className="admin-summary-grid" aria-label="Workspace summary">
             <div className="admin-summary-card"><span>Total members</span><strong>{users.length}</strong><small>Accounts in Supabase Auth</small></div>
-            <div className="admin-summary-card"><span>Confirmed</span><strong>{users.filter((user) => user.email_confirmed_at).length}</strong><small>Ready to sign in</small></div>
+            <div className="admin-summary-card"><span>Active</span><strong>{users.filter((user) => user.email_confirmed_at && !(user.banned_until && new Date(user.banned_until) > new Date())).length}</strong><small>Ready to sign in</small></div>
+            <div className="admin-summary-card"><span>Needs attention</span><strong>{users.filter((user) => !user.email_confirmed_at || Boolean(user.banned_until && new Date(user.banned_until) > new Date())).length}</strong><small>Unconfirmed or suspended</small></div>
             <div className="admin-summary-card"><span>Admins</span><strong>{users.filter((user) => roleFor(user) === 'admin').length}</strong><small>Privileged workspace accounts</small></div>
+          </section>
+
+          <section className="admin-dashboard-grid" aria-label="Admin dashboard details">
+            <article className="admin-dashboard-card admin-dashboard-card--activity"><div className="admin-dashboard-card-heading"><div><span className="section-kicker">Latest members</span><h2>Recent activity</h2></div><span className="admin-dashboard-index">{users.length ? `${Math.min(users.length, 4)} latest` : 'No activity'}</span></div>{users.length === 0 ? <p className="admin-dashboard-empty">Member activity will appear here after the directory loads.</p> : <div className="admin-recent-list">{[...users].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0, 4).map((member) => <div className="admin-recent-row" key={member.id}><span className="admin-avatar">{(member.user_metadata?.display_name || member.email || '?').slice(0, 1).toUpperCase()}</span><div><strong>{member.user_metadata?.display_name || member.email?.split('@')[0]}</strong><small>{member.email}</small></div><time>{formatDate(member.created_at)}</time></div>)}</div>}</article>
+            <article className="admin-dashboard-card admin-dashboard-card--quick"><div className="admin-dashboard-card-heading"><div><span className="section-kicker">Shortcuts</span><h2>Quick actions</h2></div><span className="admin-dashboard-index">01 / 03</span></div><div className="admin-quick-actions"><button type="button" onClick={() => setShowCreate(true)}><span><Icon name="plus" size={15} /></span><strong>Add a user</strong><small>Create a confirmed workspace account</small><Icon name="arrowRight" size={14} /></button><button type="button" onClick={loadUsers}><span><Icon name="arrowRight" size={15} /></span><strong>Refresh directory</strong><small>Pull the latest account state</small><Icon name="arrowRight" size={14} /></button></div></article>
           </section>
 
           <section className="admin-panel">
