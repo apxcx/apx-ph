@@ -1302,3 +1302,7 @@ body { font-size: 22px; }
 /* Further readability adjustment across the full application. */
 html { font-size: 24px; }
 body { font-size: 24px; }
+
+/* Brand token cards: larger labels and values for the supplied reference treatment. */
+.color-card-meta strong { font-size: 20px; }
+.color-card-meta span, .color-card-meta code { font-size: 17px; }
