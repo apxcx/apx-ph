@@ -9,7 +9,7 @@ import LoginPage from './Login.jsx';
 import RegisterPage from './Register.jsx';
 import OnboardingPage from './Onboarding.jsx';
 import NetworkPage from './Network.jsx';
-import CompaniesPage, { CompanyProfilePage, CreateCompanyPage } from './Companies.jsx';
+import CompaniesPage, { CompanyProfilePage, CreateCompanyPage, EditCompanyPage } from './Companies.jsx';
 import { ForgotPasswordPage, ResetPasswordPage } from './PasswordRecovery.jsx';
 import AdminUsers from './AdminUsers.jsx';
 import NotificationsPage from './Notifications.jsx';
@@ -149,6 +149,7 @@ function Router() {
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
   if (path.startsWith('/network/companies/new')) return <CreateCompanyPage />;
+  if (path.startsWith('/network/companies/') && path.endsWith('/edit')) return <EditCompanyPage companyId={path.split('/')[3]} />;
   if (path.startsWith('/network/companies/')) return <CompanyProfilePage companyId={path.split('/')[3]} />;
   if (path.startsWith('/network/companies')) return <CompaniesPage />;
   if (path.startsWith('/network')) return <NetworkPage />;
