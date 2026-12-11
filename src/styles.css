@@ -1566,3 +1566,7 @@ body { font-size: 19px; }
 /* Brand hover state: use the lime from the APX logo. */
 .rail-item:hover { color: #cff628; }
 .rail-item:not(.is-active):hover .rail-icon { color: #cff628; background: rgba(207, 246, 40, 0.12); }
+
+/* Selected navigation state: darker green, without an icon tile. */
+.rail-item.is-active, .rail-item.is-active:hover { color: #78951b; }
+.rail-item.is-active .rail-icon, .rail-item.is-active:hover .rail-icon { color: #78951b; background: transparent; }
