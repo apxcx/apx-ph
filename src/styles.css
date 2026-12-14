@@ -1965,3 +1965,18 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .app-frame:not(.is-rail-collapsed) .rail-item--nested:hover { color: #fff; }
   .app-frame:not(.is-rail-collapsed) .rail-item--nested.is-active { color: #161616; }
 }
+
+/* Opportunities: match the network/companies gutters, column gap, and top spacing. */
+.opportunities-page { padding-top: 64px; }
+.opportunities-layout { width: min(1180px, calc(100% - 72px)); gap: 30px; }
+@media (max-width: 940px) {
+  .opportunities-page { padding-top: 54px; }
+  .opportunities-layout { width: min(calc(100% - 40px), 720px); gap: 24px; }
+}
+@media (min-width: 621px) and (max-width: 940px) {
+  .opportunities-layout { width: min(calc(100% - 48px), 760px); }
+}
+@media (max-width: 620px) {
+  .opportunities-page { padding-top: 38px; }
+  .opportunities-layout { width: calc(100% - 32px); gap: 20px; }
+}
