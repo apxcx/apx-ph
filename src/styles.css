@@ -1894,3 +1894,29 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 }
 
 .admin-alert { margin-bottom: 16px; }
+
+/* Compact desktop navigation: match the reference rail proportions. */
+.rail-brand-mark { border-radius: 50%; }
+.rail-brand { border-radius: 50%; }
+@media (min-width: 1181px) {
+  .app-frame:not(.is-rail-collapsed) .app-rail { width: 262px; padding: 20px 17px 16px; }
+  .app-frame:not(.is-rail-collapsed) .app-content { margin-left: 262px; }
+  .app-frame:not(.is-rail-collapsed) .rail-header { min-height: 50px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand { height: 50px; gap: 11px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-mark { width: 44px; height: 44px; border-radius: 50%; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy strong { font-size: 20px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy strong span { font-size: 13px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy small { font-size: 9px; letter-spacing: .2em; }
+  .app-frame:not(.is-rail-collapsed) .rail-collapse-toggle { width: 28px; height: 28px; }
+  .app-frame:not(.is-rail-collapsed) .rail-avatar-button { width: 36px; height: 36px; margin: 10px 0 10px; }
+  .app-frame:not(.is-rail-collapsed) .rail-avatar { width: 30px; height: 30px; }
+  .app-frame:not(.is-rail-collapsed) .rail-action { min-height: 40px; margin: 4px 0 26px; padding: 0 14px; font-size: 15px; gap: 9px; }
+  .app-frame:not(.is-rail-collapsed) .rail-section-label { margin: 0 12px 10px; font-size: 10px; letter-spacing: .2em; }
+  .app-frame:not(.is-rail-collapsed) .rail-nav { gap: 3px; }
+  .app-frame:not(.is-rail-collapsed) .rail-item { min-height: 43px; gap: 12px; padding: 0 13px; font-size: 15px; }
+  .app-frame:not(.is-rail-collapsed) .rail-icon { width: 20px; height: 20px; }
+  .app-frame:not(.is-rail-collapsed) .rail-icon svg { width: 19px; height: 19px; }
+  .app-frame:not(.is-rail-collapsed) .rail-utilities { gap: 3px; }
+  .app-frame:not(.is-rail-collapsed) .rail-item--utility { min-height: 41px; }
+  .app-frame:not(.is-rail-collapsed) .rail-shortcut { font-size: 10px; }
+}
