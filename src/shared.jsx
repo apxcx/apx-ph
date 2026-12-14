@@ -43,6 +43,7 @@ export function Icon({ name, size = 18, strokeWidth = 1.8 }) {
     messages: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-14.5Z" /><path d="M8 8h8M8 11.5h5" /></>,
     trend: <><path d="M4 17 10 11l4 3 6-7" /><path d="M15 7h5v5" /></>,
     briefcase: <><rect x="3.5" y="7" width="17" height="12" rx="2" /><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3.5 11h17M10 11v2h4v-2" /></>,
+    building: <><rect x="4.5" y="3.5" width="15" height="17" rx="2" /><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20.5v-3.5h4v3.5" /></>,
     dollar: <><path d="M12 3v18M16 7.2c-.8-1-2.1-1.7-3.8-1.7-2.3 0-3.7 1.3-3.7 3 0 4.8 7.5 2.2 7.5 6.8 0 1.8-1.5 3.2-3.9 3.2-1.8 0-3.3-.7-4.2-1.9" /></>,
     brand: <><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="9" cy="9" r="2" /><path d="M4.5 16.5 10 11l3.5 3.5 2-2 4 4" /></>,
     login: <><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14" /><path d="M10 16l4-4-4-4M14 12H3" /></>,
