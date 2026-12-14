@@ -1920,3 +1920,8 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .app-frame:not(.is-rail-collapsed) .rail-item--utility { min-height: 41px; }
   .app-frame:not(.is-rail-collapsed) .rail-shortcut { font-size: 10px; }
 }
+
+/* Home entry in the primary rail slot. */
+.rail-action.is-active { background: #fff; color: var(--ink); box-shadow: 0 10px 26px rgba(0,0,0,.2); }
+.rail-action.is-active svg { color: var(--coral); }
+.rail-action.is-active:hover { background: #f4f5f7; }

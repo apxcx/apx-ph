@@ -75,7 +75,6 @@ export function Brand({ light = false, href = '#top' }) {
 }
 
 const railItems = [
-  { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'network', label: 'Network', icon: 'network', path: '/network' },
   { key: 'companies', label: 'Companies', icon: 'briefcase', path: '/network/companies', nested: true },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
@@ -112,7 +111,7 @@ export function AppRail({ current, collapsed, onToggle }) {
         </div>
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>
-        <button className="rail-action" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={18} /><span className="rail-label">New opportunity</span><kbd className="rail-shortcut">N</kbd></button>
+        <button className={`rail-action ${current === 'home' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities')} aria-current={current === 'home' ? 'page' : undefined} title="Home"><Icon name="home" size={18} /><span className="rail-label">Home</span></button>
         <span className="rail-section-label">Workspace</span>
         <nav className="rail-nav" aria-label="Primary navigation">
           {railItems.filter((item) => !item.adminOnly ? (item.key !== 'admin-dashboard' || isAdmin) : isAdmin).map((item) => (
