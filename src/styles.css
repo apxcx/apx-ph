@@ -2072,3 +2072,5 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .workspace-search { border-radius: var(--radius-tile); }
 
 .managed-pages-empty { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-box); color: var(--muted); background: var(--paper); font-size: 14px; }
+
+.service-editor-empty { margin: 0; padding: 16px 18px; border: 1px dashed #d3d7db; border-radius: var(--radius-box); color: var(--muted); font-size: 14px; }
