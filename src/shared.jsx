@@ -53,6 +53,7 @@ export function Icon({ name, size = 18, strokeWidth = 1.8 }) {
     linkedin: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 10v6M8 7.5v.01M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10v6" /></>,
     network: <><circle cx="8" cy="8" r="3" /><circle cx="17" cy="7" r="2.5" /><circle cx="16" cy="17" r="3" /><path d="m10.6 9.2 3.8-1.1M9.6 10.7l4.1 4.1M17 9.5v4.2" /></>,
     collapse: <><path d="M14 5 7 12l7 7" /><path d="M7 12h13" /></>,
+    sidebar: <><rect x="3.5" y="5" width="17" height="14" rx="2.5" /><path d="M14.5 5v14" /></>,
   };
 
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;

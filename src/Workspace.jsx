@@ -185,6 +185,7 @@ function MessagesPage() {
     }
   });
   const [selectedId, setSelectedId] = useState('m1');
+  const [detailsOpen, setDetailsOpen] = useState(true);
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -219,7 +220,7 @@ function MessagesPage() {
   return (
     <AppFrame current="messages">
       <div className="workspace-page" id="top">
-        <div className="workspace-shell">
+        <div className={`workspace-shell ${detailsOpen ? '' : 'is-details-hidden'}`}>
           <section className="workspace-left" aria-label="Messages list">
             <WorkspaceHeader title="Messages" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} onMore={() => setSearchOpen(true)} />
             <WorkspaceFilterRow filters={['Unread', 'Favorites']} active={activeFilter} onChange={(filter) => setActiveFilter(activeFilter === filter ? 'All' : filter)} />
@@ -235,21 +236,21 @@ function MessagesPage() {
           </section>
 
           <section className="workspace-center" aria-label={`Conversation with ${selected.name}`}>
-            <header className="thread-header"><div className="thread-heading"><h2>{selected.name}</h2><button className="workspace-icon-button" type="button" aria-label="Conversation options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> {selected.time}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.projectLong}</span></span><div className="thread-tool-buttons"><button type="button" aria-label="Video call"><Icon name="video" size={19} /></button><button type="button" aria-label="Share screen"><Icon name="screen" size={19} /><i /></button><button type="button" aria-label="Documents"><Icon name="document" size={19} /></button></div></div></header>
+            <header className="thread-header"><div className="thread-heading"><h2>{selected.name}</h2><button className="workspace-icon-button" type="button" aria-label="Conversation options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> {selected.time}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.projectLong}</span></span><div className="thread-tool-buttons"><button type="button" aria-label="Video call"><Icon name="video" size={19} /></button><button type="button" aria-label="Share screen"><Icon name="screen" size={19} /><i /></button><button type="button" aria-label="Documents"><Icon name="document" size={19} /></button><button className={`thread-details-toggle ${detailsOpen ? 'is-on' : ''}`} type="button" onClick={() => setDetailsOpen((value) => !value)} aria-pressed={detailsOpen} aria-label={detailsOpen ? 'Hide details panel' : 'Show details panel'} title={detailsOpen ? 'Hide details panel' : 'Show details panel'}><Icon name="sidebar" size={19} /></button></div></div></header>
             <div className="message-scroll">
               {selected.thread.map((group) => <div className="message-group" key={group.date}><div className="message-date"><span>{group.date}</span></div>{group.messages.map((message, index) => <div className="message-row" key={`${message.author}-${message.time}-${index}`}><InitialsAvatar initials={message.initials} tone={message.tone} size="small" /><div className="message-content"><div className="message-author"><strong>{message.author}</strong><time>{message.time}</time></div>{message.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}{message.author === 'Aldrey John Arellano' && index === 0 && <button className="message-link" type="button">View proposal <Icon name="external" size={14} /></button>}</div></div>)}</div>)}
             </div>
             <div className="message-composer"><textarea rows="2" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Send a message..." aria-label="Message text" /><div className="composer-bottom"><div className="composer-tools"><button type="button" aria-label="Add attachment"><Icon name="paperclip" size={18} /></button><button type="button" aria-label="Add emoji"><Icon name="smile" size={18} /></button><button type="button" aria-label="Add a file"><Icon name="file" size={18} /></button></div><div className="composer-send"><button className="composer-settings" type="button" aria-label="Message settings"><Icon name="settings" size={17} /></button><button className="composer-send-button" type="button" onClick={sendMessage} aria-label="Send message"><Icon name="send" size={18} /></button></div></div></div>
           </section>
 
-          <aside className="workspace-right" aria-label="Conversation details">
-            <div className="workspace-right-top"><button className="workspace-icon-button" type="button" onClick={() => setSelectedId('m1')} aria-label="Reset conversation"><Icon name="close" size={19} /></button></div>
+          {detailsOpen && <aside className="workspace-right" aria-label="Conversation details">
+            <div className="workspace-right-top"><button className="workspace-icon-button" type="button" onClick={() => setDetailsOpen(false)} aria-label="Hide details panel" title="Hide details panel"><Icon name="close" size={19} /></button></div>
             <div className="details-profile"><InitialsAvatar initials={selected.initials} tone={selected.tone} size="large" /><h3>{selected.name.split(',')[0]}</h3><p><Icon name="briefcase" size={14} /> {selected.role}</p><p><Icon name="clock" size={14} /> {selected.time}</p>{selected.id === 'm1' && <button className="view-proposal-button" type="button"><Icon name="external" size={15} /> View proposal</button>}</div>
             <WorkspaceRightCard title="Activity timeline" icon="clock" open={openPanels.activity} onToggle={() => togglePanel('activity')}><ActivityTimeline items={[{ label: 'Proposal submitted', detail: 'Oct 21', state: 'complete' }, { label: 'Contract offer', detail: 'Awaiting offer from client', state: 'pending' }, { label: 'Offer acceptance', detail: 'Not started', state: 'pending' }, { label: 'Contract starts', detail: 'Not started', state: 'pending' }]} /></WorkspaceRightCard>
             <WorkspaceRightCard title="Search messages" icon="search" open={openPanels.search} onToggle={() => togglePanel('search')}><p className="workspace-detail-note">Search the current conversation for a project detail, file, or next step.</p></WorkspaceRightCard>
             <WorkspaceRightCard title="People" icon="people" open={openPanels.people} onToggle={() => togglePanel('people')}><div className="people-list"><div><InitialsAvatar initials={selected.initials} tone={selected.tone} size="small" /><span><strong>{selected.name.split(',')[0]}</strong><small>Client</small></span></div><div><InitialsAvatar initials="PS" tone="photo" size="small" /><span><strong>Philippe Soriano</strong><small>You</small></span></div></div></WorkspaceRightCard>
             <WorkspaceRightCard title="Files and links" icon="paperclip" open={openPanels.files} onToggle={() => togglePanel('files')}><div className="files-list"><button type="button"><Icon name="document" size={15} /> Project brief.pdf</button><button type="button"><Icon name="external" size={15} /> Proposal link</button></div></WorkspaceRightCard>
-          </aside>
+          </aside>}
         </div>
       </div>
     </AppFrame>
@@ -259,6 +260,7 @@ function MessagesPage() {
 function ContractsPage() {
   const [contracts] = useState(contractSeed);
   const [selectedId, setSelectedId] = useState('c1');
+  const [detailsOpen, setDetailsOpen] = useState(true);
   const [activeFilter, setActiveFilter] = useState('Active');
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -274,7 +276,7 @@ function ContractsPage() {
   return (
     <AppFrame current="contracts">
       <div className="workspace-page" id="top">
-        <div className="workspace-shell">
+        <div className={`workspace-shell ${detailsOpen ? '' : 'is-details-hidden'}`}>
           <section className="workspace-left" aria-label="Contracts list">
             <WorkspaceHeader title="Contracts" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} onMore={() => setSearchOpen(true)} />
             <WorkspaceFilterRow filters={['Active', 'Completed']} active={activeFilter} onChange={(filter) => setActiveFilter(activeFilter === filter ? 'All' : filter)} />
@@ -284,7 +286,7 @@ function ContractsPage() {
           </section>
 
           <section className="workspace-center contract-center" aria-label={`Contract ${selected.title}`}>
-            <header className="thread-header"><div className="thread-heading"><div><h2>{selected.title}</h2><p className="contract-header-sub"><span className={`contract-status contract-status--${selected.status.toLowerCase()}`}>{selected.status}</span> {selected.client} <i>·</i> {selected.contractId}</p></div><button className="workspace-icon-button" type="button" aria-label="Contract options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> Started {selected.start}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.category}</span></span><div className="thread-tool-buttons"><button type="button" aria-label="Video call"><Icon name="video" size={19} /></button><button type="button" aria-label="Documents"><Icon name="document" size={19} /></button></div></div></header>
+            <header className="thread-header"><div className="thread-heading"><div><h2>{selected.title}</h2><p className="contract-header-sub"><span className={`contract-status contract-status--${selected.status.toLowerCase()}`}>{selected.status}</span> {selected.client} <i>·</i> {selected.contractId}</p></div><button className="workspace-icon-button" type="button" aria-label="Contract options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> Started {selected.start}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.category}</span></span><div className="thread-tool-buttons"><button type="button" aria-label="Video call"><Icon name="video" size={19} /></button><button type="button" aria-label="Documents"><Icon name="document" size={19} /></button><button className={`thread-details-toggle ${detailsOpen ? 'is-on' : ''}`} type="button" onClick={() => setDetailsOpen((value) => !value)} aria-pressed={detailsOpen} aria-label={detailsOpen ? 'Hide details panel' : 'Show details panel'} title={detailsOpen ? 'Hide details panel' : 'Show details panel'}><Icon name="sidebar" size={19} /></button></div></div></header>
             <div className="contract-scroll">
               <div className="contract-summary-grid"><div><span>Contract value</span><strong>{selected.rate}</strong><small>Hourly rate</small></div><div><span>Hours logged</span><strong>{selected.hours}</strong><small>This contract</small></div><div><span>Progress</span><strong>{selected.progress}%</strong><small>Estimated</small></div></div>
               <div className="contract-section"><span className="contract-section-label">Overview</span><p>{selected.description}</p><div className="contract-progress"><span style={{ width: `${selected.progress}%` }} /></div></div>
@@ -294,14 +296,14 @@ function ContractsPage() {
             </div>
           </section>
 
-          <aside className="workspace-right" aria-label="Contract details">
-            <div className="workspace-right-top"><button className="workspace-icon-button" type="button" onClick={() => setSelectedId('c1')} aria-label="Reset contract"><Icon name="close" size={19} /></button></div>
+          {detailsOpen && <aside className="workspace-right" aria-label="Contract details">
+            <div className="workspace-right-top"><button className="workspace-icon-button" type="button" onClick={() => setDetailsOpen(false)} aria-label="Hide details panel" title="Hide details panel"><Icon name="close" size={19} /></button></div>
             <div className="details-profile"><InitialsAvatar initials={selected.initials} tone={selected.tone} size="large" /><h3>{selected.name}</h3><p><Icon name="briefcase" size={14} /> {selected.client}</p><p><Icon name="clock" size={14} /> Started {selected.start}</p><button className="view-proposal-button" type="button"><Icon name="external" size={15} /> View contract</button></div>
             <WorkspaceRightCard title="Activity timeline" icon="clock" open={openPanels.activity} onToggle={() => togglePanel('activity')}><ActivityTimeline items={selected.activity} /></WorkspaceRightCard>
             <WorkspaceRightCard title="Contract terms" icon="briefcase" open={openPanels.terms} onToggle={() => togglePanel('terms')}><div className="terms-list"><div><span>Contract ID</span><strong>{selected.contractId}</strong></div><div><span>Rate</span><strong>{selected.rate}</strong></div><div><span>Ends</span><strong>{selected.end}</strong></div></div></WorkspaceRightCard>
             <WorkspaceRightCard title="Payments" icon="dollar" open={openPanels.payments} onToggle={() => togglePanel('payments')}><div className="terms-list"><div><span>Next milestone</span><strong>$450.00</strong></div><div><span>Status</span><strong>{selected.status === 'Completed' ? 'Paid' : 'Scheduled'}</strong></div></div></WorkspaceRightCard>
             <WorkspaceRightCard title="Files and links" icon="paperclip" open={openPanels.files} onToggle={() => togglePanel('files')}><div className="files-list"><button type="button"><Icon name="document" size={15} /> Contract summary.pdf</button><button type="button"><Icon name="external" size={15} /> Project workspace</button></div></WorkspaceRightCard>
-          </aside>
+          </aside>}
         </div>
       </div>
     </AppFrame>
