@@ -1925,3 +1925,9 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .rail-action.is-active { background: #fff; color: var(--ink); box-shadow: 0 10px 26px rgba(0,0,0,.2); }
 .rail-action.is-active svg { color: var(--coral); }
 .rail-action.is-active:hover { background: #f4f5f7; }
+
+/* Companies directory: match the network page's content + aside layout. */
+.companies-layout { margin-top: 48px; }
+.companies-layout .companies-grid { margin-top: 0; gap: 16px; }
+@media (max-width: 1180px) { .companies-layout { margin-top: 32px; } }
+@media (max-width: 1180px) { .companies-layout .companies-grid { grid-template-columns: 1fr; } }
