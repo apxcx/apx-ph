@@ -1931,3 +1931,23 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .companies-layout .companies-grid { margin-top: 0; gap: 16px; }
 @media (max-width: 1180px) { .companies-layout { margin-top: 32px; } }
 @media (max-width: 1180px) { .companies-layout .companies-grid { grid-template-columns: 1fr; } }
+
+/* Companies: pages the current user manages. */
+.managed-pages { margin-bottom: 8px; }
+.managed-pages .network-section-heading { margin-top: 0; }
+.managed-pages-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.managed-page-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); }
+.managed-page-card .company-mark { width: 44px; height: 44px; border-radius: 12px; font-size: 15px; }
+.managed-page-copy { display: grid; gap: 3px; min-width: 0; }
+.managed-page-copy strong { overflow: hidden; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.04em; text-overflow: ellipsis; white-space: nowrap; }
+.managed-page-copy span { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.managed-page-actions { display: flex; grid-column: 1 / -1; gap: 8px; }
+.managed-page-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: #fff; font-size: 12px; font-weight: 600; transition: border-color 160ms ease, background 160ms ease; }
+.managed-page-actions button:hover { border-color: var(--ink); background: var(--paper); }
+.managed-page-create { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px dashed #d3d7db; border-radius: var(--radius-md); color: var(--ink); background: transparent; text-align: left; transition: border-color 160ms ease, background 160ms ease; }
+.managed-page-create:hover { border-color: var(--ink); background: var(--paper); }
+.managed-page-create-icon { width: 44px; height: 44px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 12px; background: var(--coral); color: var(--ink); }
+.managed-page-create > span:last-child { display: grid; gap: 3px; min-width: 0; }
+.managed-page-create strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.04em; }
+.managed-page-create small { color: var(--muted); font-size: 12px; }
+@media (max-width: 1180px) { .managed-pages-grid { grid-template-columns: 1fr; } }

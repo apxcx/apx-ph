@@ -45,6 +45,7 @@ export default function CompaniesPage() {
   const [following, setFollowing] = useState(() => { try { return JSON.parse(window.localStorage.getItem('apx-following') || '{}'); } catch { return {}; } });
   const [notice, setNotice] = useState(() => window.localStorage.getItem('apx-company-notice') || '');
   const [filter, setFilter] = useState('All');
+  const [managedIds] = useState(() => { try { return JSON.parse(window.localStorage.getItem('apx-managed-companies') || '[]'); } catch { return []; } });
 
   useEffect(() => window.localStorage.setItem('apx-following', JSON.stringify(following)), [following]);
   useEffect(() => window.localStorage.setItem('apx-companies', JSON.stringify(companies)), [companies]);
@@ -53,14 +54,19 @@ export default function CompaniesPage() {
   const toggleFollow = (id) => setFollowing((current) => ({ ...current, [id]: !current[id] }));
   const followedCount = companies.filter((company) => following[company.id]).length;
   const visibleCompanies = filter === 'Following' ? companies.filter((company) => following[company.id]) : companies;
+  const managedCompanies = companies.filter((company) => managedIds.includes(company.id));
 
   return <AppFrame current="companies"><div className="site-shell companies-page" id="top"><main className="container companies-main">
     <header className="companies-header"><div><span className="section-kicker">06 / business directory</span><h1>Find <em>businesses</em><span className="title-dot">.</span></h1><p>Discover companies, studios, and partners shaping useful work across the APX.ph network.</p></div><button className="network-invite-button" type="button" onClick={() => navigate('/network/companies/new')}><Icon name="plus" size={16} /> Create a Company</button></header>
     {notice && <div className="network-notice" role="status"><Icon name="checkCircle" size={15} />{notice}</div>}
     <div className="network-layout companies-layout">
       <section className="network-content">
+        {filter === 'All' && <section className="managed-pages" aria-labelledby="managed-pages-title">
+          <div className="network-section-heading"><div><span className="section-kicker">Your pages</span><h2 id="managed-pages-title">Pages you manage</h2></div><span>{managedCompanies.length ? `${managedCompanies.length} page${managedCompanies.length === 1 ? '' : 's'}` : 'No pages yet'}</span></div>
+          <div className="managed-pages-grid">{managedCompanies.map((company) => <article className="managed-page-card" key={company.id}><CompanyMark company={company} /><div className="managed-page-copy"><strong>{company.name}</strong><span>{company.type}</span></div><div className="managed-page-actions"><button type="button" onClick={() => navigate(`/network/companies/${company.id}`)}>View page</button><button type="button" onClick={() => navigate(`/network/companies/${company.id}/edit`)}><Icon name="edit" size={14} /> Edit page</button></div></article>)}<button className="managed-page-create" type="button" onClick={() => navigate('/network/companies/new')}><span className="managed-page-create-icon"><Icon name="plus" size={17} /></span><span><strong>Create a company page</strong><small>Set up a page for your business</small></span></button></div>
+        </section>}
         <div className="network-tabs" role="tablist">{['All', 'Following'].map((item) => <button key={item} className={filter === item ? 'is-active' : ''} type="button" onClick={() => setFilter(item)}>{item === 'All' ? 'All companies' : 'Following'}<span>{item === 'All' ? companies.length : followedCount}</span></button>)}</div>
-        <div className="network-section-heading"><div><span className="section-kicker">APX.ph directory</span><h2>{filter === 'Following' ? 'Companies you follow' : 'Companies worth knowing'}</h2></div><span>Click a card to view the profile</span></div>
+        <div className="network-section-heading"><div><span className="section-kicker">APX.ph directory</span><h2>{filter === 'Following' ? 'Companies you follow' : 'Discover Companies'}</h2></div><span>Click a card to view the profile</span></div>
         <div className="companies-grid">{visibleCompanies.length ? visibleCompanies.map((company) => <CompanyCard key={company.id} company={company} followed={Boolean(following[company.id])} onToggle={toggleFollow} />) : <div className="network-empty"><Icon name="briefcase" size={28} /><h2>No companies followed yet.</h2><p>Follow a business from the directory to keep it close.</p></div>}</div>
       </section>
       <aside className="network-aside"><div className="network-aside-card network-aside-card--dark"><span className="section-kicker">Your directory</span><strong>{followedCount}</strong><p>Businesses you follow, kept close for the next useful conversation.</p><button type="button" onClick={() => setFilter('Following')}>View following <Icon name="arrowRight" size={15} /></button></div><div className="network-aside-card"><span className="section-kicker">Directory note</span><h3>Good collaborations start with clarity.</h3><p>Say what your business does, who it serves, and the kind of partner it is looking for.</p></div></aside>
@@ -139,6 +145,9 @@ export function CreateCompanyPage() {
     let companies = [];
     try { companies = JSON.parse(window.localStorage.getItem('apx-companies') || 'null') || starterCompanies; } catch { companies = starterCompanies; }
     window.localStorage.setItem('apx-companies', JSON.stringify([company, ...companies]));
+    let managed = [];
+    try { managed = JSON.parse(window.localStorage.getItem('apx-managed-companies') || '[]'); } catch { managed = []; }
+    window.localStorage.setItem('apx-managed-companies', JSON.stringify([company.id, ...managed.filter((item) => item !== company.id)]));
     window.localStorage.setItem('apx-company-notice', 'Company created and added to the directory.');
     setSaving(false);
     navigate('/network/companies');
