@@ -2070,3 +2070,5 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .company-modal textarea,
 .rail-login-card input,
 .workspace-search { border-radius: var(--radius-tile); }
+
+.managed-pages-empty { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-box); color: var(--muted); background: var(--paper); font-size: 14px; }
