@@ -1958,3 +1958,10 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 1280px) { .workspace-shell.is-details-hidden { grid-template-columns: 280px minmax(0, 1fr); } }
 @media (max-width: 1050px) { .workspace-shell.is-details-hidden { grid-template-columns: 260px minmax(0, 1fr); } }
 @media (max-width: 900px) { .thread-details-toggle { display: none; } }
+
+/* Nested rail items read as children of the item above. */
+@media (min-width: 1181px) {
+  .app-frame:not(.is-rail-collapsed) .rail-item--nested { padding-left: 40px; font-size: 14px; color: rgba(255,255,255,.48); }
+  .app-frame:not(.is-rail-collapsed) .rail-item--nested:hover { color: #fff; }
+  .app-frame:not(.is-rail-collapsed) .rail-item--nested.is-active { color: #161616; }
+}

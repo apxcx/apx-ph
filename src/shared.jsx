@@ -80,8 +80,9 @@ const railItems = [
   { key: 'companies', label: 'Companies', icon: 'briefcase', path: '/network/companies', nested: true },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
-  { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines' },
-  { key: 'admin-dashboard', label: 'Admin Dashboard', icon: 'settings', path: '/admin', adminOnly: true }
+  { key: 'admin-dashboard', label: 'Admin Dashboard', icon: 'settings', path: '/admin', adminOnly: true },
+  { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines', nested: true, adminOnly: true },
+  { key: 'admin-users', label: 'User management', icon: 'people', path: '/admin/users', nested: true, adminOnly: true }
 ];
 
 export function AppRail({ current, collapsed, onToggle }) {

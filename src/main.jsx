@@ -153,7 +153,7 @@ function Router() {
   if (path.startsWith('/network/companies/')) return <CompanyProfilePage companyId={path.split('/')[3]} />;
   if (path.startsWith('/network/companies')) return <CompaniesPage />;
   if (path.startsWith('/network')) return <NetworkPage />;
-  if (path.startsWith('/brand-guidelines')) return <BrandGuidelines />;
+  if (path.startsWith('/brand-guidelines')) return isAdmin ? <BrandGuidelines /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="Brand guidelines are available to approved admin accounts." samples={[{ icon: 'brand', title: 'Protected brand board', copy: 'Brand guidelines are available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/notifications')) return <NotificationsPage />;
   if (path.startsWith('/help')) return <HelpPage />;
   if (path === '/opportunities/new') return <CreateOpportunityPage user={user} />;
