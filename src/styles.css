@@ -2481,3 +2481,13 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .opportunities-layout { width: calc(100% - 32px); }
   .opp-right-rail { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
 }
+
+/* Profile utility actions: keep secondary account tools out of the primary phone dock. */
+.profile-toolbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.profile-utility-button { display: inline-flex; align-items: center; gap: 6px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--paper); font-size: 13px; font-weight: 500; box-shadow: 0 8px 20px rgba(24,25,27,.04); transition: color 180ms ease, background 180ms ease, border-color 180ms ease; }
+.profile-utility-button:hover { color: var(--ink); border-color: #c4cacf; background: var(--tile); }
+.profile-utility-button--logout { color: var(--ink); }
+@media (max-width: 620px) {
+  .profile-toolbar-actions { width: 100%; justify-content: flex-start; gap: 6px; }
+  .profile-utility-button, .profile-edit-button { padding: 9px 10px; font-size: 12px; }
+}

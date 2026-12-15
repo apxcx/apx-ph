@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
 import { defaultServices } from './profileData.js';
+import { supabase } from './supabase.js';
 
 const fallbackProfileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
@@ -45,6 +46,10 @@ function App({ user, profileUser = user }) {
   const profileServices = Array.isArray(metadata.services) && metadata.services.length ? metadata.services : defaultServices;
   const servicesRail = useRef(null);
   const reviewsRail = useRef(null);
+  const handleLogout = async () => {
+    if (supabase) await supabase.auth.signOut();
+    navigate('/login');
+  };
 
   const slideServices = (direction) => {
     servicesRail.current?.scrollBy({ left: direction * 340, behavior: 'smooth' });
@@ -60,7 +65,7 @@ function App({ user, profileUser = user }) {
     <AppFrame current="profile">
       <div className="site-shell" id="top">
       <main>
-        <div className="profile-page-toolbar container">{isOwnProfile && <button className="profile-edit-button" type="button" onClick={() => navigate('/profile/edit')}><Icon name="edit" size={15} /> Edit Profile</button>}</div>
+        <div className="profile-page-toolbar container">{isOwnProfile && <div className="profile-toolbar-actions"><button className="profile-edit-button" type="button" onClick={() => navigate('/profile/edit')}><Icon name="edit" size={15} /> Edit Profile</button><button className="profile-utility-button" type="button" onClick={() => navigate('/notifications')}><Icon name="bell" size={15} /> Notifications</button><button className="profile-utility-button" type="button" onClick={() => navigate('/help')}><Icon name="help" size={15} /> Help</button><button className="profile-utility-button profile-utility-button--logout" type="button" onClick={handleLogout}><Icon name="login" size={15} /> Logout</button></div>}</div>
         <section className="container profile-grid" id="profile" aria-label="Member overview">
           <article className="profile-photo-card card-surface">
             <div className="photo-overlay" />
