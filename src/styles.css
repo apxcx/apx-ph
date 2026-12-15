@@ -2318,3 +2318,19 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-frame:not(.is-rail-collapsed) .app-rail { width: 248px; }
   .app-frame:not(.is-rail-collapsed) .app-content { margin-left: 248px; }
 }
+
+/* Live brand preview: keep the logo, name, and tagline in distinct rows. */
+.setup-preview-brand { min-width: 0; align-items: start; }
+.setup-preview-brand > div { min-width: 0; display: grid; gap: 3px; }
+.setup-preview-brand strong,
+.setup-preview-brand small { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.setup-preview-brand strong { line-height: 1.15; }
+.setup-preview-brand small { line-height: 1.2; letter-spacing: .11em; }
+.setup-preview-rail { width: 124px; }
+.setup-preview-mark { flex: 0 0 auto; }
+.setup-preview-body { overflow: hidden; }
+.setup-preview-body h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 480px) {
+  .setup-preview-frame { gap: 9px; padding: 9px; }
+  .setup-preview-rail { width: 116px; padding-inline: 8px; }
+}
