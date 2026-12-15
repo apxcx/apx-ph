@@ -2334,3 +2334,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .setup-preview-frame { gap: 9px; padding: 9px; }
   .setup-preview-rail { width: 116px; padding-inline: 8px; }
 }
+
+/* Sidebar navigation labels use a regular weight for a lighter, calmer rail. */
+.rail-action,
+.rail-item { font-weight: 400; }
