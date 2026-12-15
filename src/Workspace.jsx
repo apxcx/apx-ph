@@ -149,10 +149,10 @@ function InitialsAvatar({ initials, tone = 'gray', size = 'normal' }) {
   return <span className={`workspace-avatar workspace-avatar--${tone} workspace-avatar--${size}`}>{initials}</span>;
 }
 
-function WorkspaceHeader({ title, searchOpen, setSearchOpen, search, setSearch, onMore }) {
+function WorkspaceHeader({ title, searchOpen, setSearchOpen, search, setSearch }) {
   return (
     <div className="workspace-header">
-      <div className="workspace-title-row"><h1>{title}</h1><div className="workspace-heading-actions"><button className="workspace-icon-button" type="button" onClick={() => setSearchOpen((value) => !value)} aria-label={`Search ${title.toLowerCase()}`}><Icon name="search" size={19} /></button><button className="workspace-icon-button" type="button" onClick={onMore} aria-label="More options"><Icon name="more" size={20} /></button></div></div>
+      <div className="workspace-title-row"><h1>{title}</h1><div className="workspace-heading-actions"><button className="workspace-icon-button" type="button" onClick={() => setSearchOpen((value) => !value)} aria-label={`Search ${title.toLowerCase()}`}><Icon name="search" size={19} /></button></div></div>
       {searchOpen && <label className="workspace-search"><Icon name="search" size={15} /><input autoFocus value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Search ${title.toLowerCase()}…`} aria-label={`Search ${title.toLowerCase()}`} /></label>}
     </div>
   );
@@ -222,7 +222,7 @@ function MessagesPage() {
       <div className="workspace-page" id="top">
         <div className={`workspace-shell ${detailsOpen ? '' : 'is-details-hidden'}`}>
           <section className="workspace-left" aria-label="Messages list">
-            <WorkspaceHeader title="Messages" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} onMore={() => setSearchOpen(true)} />
+            <WorkspaceHeader title="Messages" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} />
             <WorkspaceFilterRow filters={['Unread', 'Favorites']} active={activeFilter} onChange={(filter) => setActiveFilter(activeFilter === filter ? 'All' : filter)} />
             <div className="workspace-list">
               {visibleConversations.length === 0 ? <div className="workspace-empty">No conversations match this filter.</div> : visibleConversations.map((conversation, index) => (
@@ -236,7 +236,7 @@ function MessagesPage() {
           </section>
 
           <section className="workspace-center" aria-label={`Conversation with ${selected.name}`}>
-            <header className="thread-header"><div className="thread-heading"><h2>{selected.name}</h2><button className="workspace-icon-button" type="button" aria-label="Conversation options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> {selected.time}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.projectLong}</span></span><div className="thread-tool-buttons"><button className={`thread-details-toggle ${detailsOpen ? 'is-on' : ''}`} type="button" onClick={() => setDetailsOpen((value) => !value)} aria-pressed={detailsOpen} aria-label={detailsOpen ? 'Hide details panel' : 'Show details panel'} title={detailsOpen ? 'Hide details panel' : 'Show details panel'}><Icon name="sidebar" size={19} /></button></div></div></header>
+            <header className="thread-header"><div className="thread-heading"><h2>{selected.name}</h2></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> {selected.time}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.projectLong}</span></span><div className="thread-tool-buttons"><button className={`thread-details-toggle ${detailsOpen ? 'is-on' : ''}`} type="button" onClick={() => setDetailsOpen((value) => !value)} aria-pressed={detailsOpen} aria-label={detailsOpen ? 'Hide details panel' : 'Show details panel'} title={detailsOpen ? 'Hide details panel' : 'Show details panel'}><Icon name="sidebar" size={19} /></button></div></div></header>
             <div className="message-scroll">
               {selected.thread.map((group) => <div className="message-group" key={group.date}><div className="message-date"><span>{group.date}</span></div>{group.messages.map((message, index) => <div className="message-row" key={`${message.author}-${message.time}-${index}`}><InitialsAvatar initials={message.initials} tone={message.tone} size="small" /><div className="message-content"><div className="message-author"><strong>{message.author}</strong><time>{message.time}</time></div>{message.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}{message.author === 'Aldrey John Arellano' && index === 0 && <button className="message-link" type="button">View proposal <Icon name="external" size={14} /></button>}</div></div>)}</div>)}
             </div>
@@ -278,7 +278,7 @@ function ContractsPage() {
       <div className="workspace-page" id="top">
         <div className={`workspace-shell ${detailsOpen ? '' : 'is-details-hidden'}`}>
           <section className="workspace-left" aria-label="Contracts list">
-            <WorkspaceHeader title="Contracts" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} onMore={() => setSearchOpen(true)} />
+            <WorkspaceHeader title="Contracts" searchOpen={searchOpen} setSearchOpen={setSearchOpen} search={search} setSearch={setSearch} />
             <WorkspaceFilterRow filters={['Active', 'Completed']} active={activeFilter} onChange={(filter) => setActiveFilter(activeFilter === filter ? 'All' : filter)} />
             <div className="workspace-list">
               {visibleContracts.length === 0 ? <div className="workspace-empty">No contracts match this filter.</div> : visibleContracts.map((contract, index) => <button className={`conversation-item contract-list-item ${selected.id === contract.id ? 'is-active' : ''}`} type="button" key={contract.id} onClick={() => setSelectedId(contract.id)}><span className="conversation-avatar-wrap"><InitialsAvatar initials={contract.initials} tone={contract.tone} /></span><span className="conversation-content"><span className="conversation-top"><strong>{contract.name}</strong><time>{contract.date}</time></span><span className="conversation-project">{contract.title}</span><span className="conversation-preview"><span className={`contract-status contract-status--${contract.status.toLowerCase()}`}>{contract.status}</span> {contract.rate}</span></span>{index === 0 && <span className="conversation-chevron">›</span>}</button>)}
@@ -286,7 +286,7 @@ function ContractsPage() {
           </section>
 
           <section className="workspace-center contract-center" aria-label={`Contract ${selected.title}`}>
-            <header className="thread-header"><div className="thread-heading"><div><h2>{selected.title}</h2><p className="contract-header-sub"><span className={`contract-status contract-status--${selected.status.toLowerCase()}`}>{selected.status}</span> {selected.client} <i>·</i> {selected.contractId}</p></div><button className="workspace-icon-button" type="button" aria-label="Contract options"><Icon name="more" size={20} /></button></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> Started {selected.start}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.category}</span></span><div className="thread-tool-buttons"><button className={`thread-details-toggle ${detailsOpen ? 'is-on' : ''}`} type="button" onClick={() => setDetailsOpen((value) => !value)} aria-pressed={detailsOpen} aria-label={detailsOpen ? 'Hide details panel' : 'Show details panel'} title={detailsOpen ? 'Hide details panel' : 'Show details panel'}><Icon name="sidebar" size={19} /></button></div></div></header>
+            <header className="thread-header"><div className="thread-heading"><div><h2>{selected.title}</h2><p className="contract-header-sub"><span className={`contract-status contract-status--${selected.status.toLowerCase()}`}>{selected.status}</span> {selected.client} <i>·</i> {selected.contractId}</p></div></div><div className="thread-tools"><span className="thread-meta"><Icon name="clock" size={14} /> Started {selected.start}</span><span className="thread-project"><Icon name="briefcase" size={14} /> <span className="thread-project-text">{selected.category}</span></span><div className="thread-tool-buttons"><button className={`thread-details-toggle ${detailsOpen ? 'is-on' : ''}`} type="button" onClick={() => setDetailsOpen((value) => !value)} aria-pressed={detailsOpen} aria-label={detailsOpen ? 'Hide details panel' : 'Show details panel'} title={detailsOpen ? 'Hide details panel' : 'Show details panel'}><Icon name="sidebar" size={19} /></button></div></div></header>
             <div className="contract-scroll">
               <div className="contract-summary-grid"><div><span>Contract value</span><strong>{selected.rate}</strong><small>Hourly rate</small></div><div><span>Hours logged</span><strong>{selected.hours}</strong><small>This contract</small></div><div><span>Progress</span><strong>{selected.progress}%</strong><small>Estimated</small></div></div>
               <div className="contract-section"><span className="contract-section-label">Overview</span><p>{selected.description}</p><div className="contract-progress"><span style={{ width: `${selected.progress}%` }} /></div></div>
