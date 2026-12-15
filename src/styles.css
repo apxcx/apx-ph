@@ -2491,3 +2491,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .profile-toolbar-actions { width: 100%; justify-content: flex-start; gap: 6px; }
   .profile-utility-button, .profile-edit-button { padding: 9px 10px; font-size: 12px; }
 }
+
+/* Profile utility actions are mobile-only; desktop and tablet keep their sidebar utilities. */
+.profile-utility-button { display: none; }
+@media (max-width: 620px) {
+  .profile-utility-button { display: inline-flex; }
+}
