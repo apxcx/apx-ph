@@ -2338,3 +2338,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 /* Sidebar navigation labels use a regular weight for a lighter, calmer rail. */
 .rail-action,
 .rail-item { font-weight: 400; }
+
+/* Keep the expanded Admin Dashboard accordion indicator pointing down. */
+.app-rail:not(.is-collapsed) .rail-group-chevron svg,
+.app-frame:not(.is-rail-collapsed) .rail-group-chevron svg { transform: rotate(0deg); }
