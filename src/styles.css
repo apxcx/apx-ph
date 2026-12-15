@@ -2352,3 +2352,102 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .app-frame:not(.is-rail-collapsed) .rail-group-chevron svg { transform: rotate(0deg); }
 .app-rail:not(.is-collapsed) .rail-group.is-open .rail-group-chevron svg,
 .app-frame:not(.is-rail-collapsed) .rail-group.is-open .rail-group-chevron svg { transform: rotate(180deg); }
+
+/* Tablet landscape rail: allow the persisted toggle state to control the layout at 941–1180px. */
+@media (min-width: 941px) and (max-width: 1180px) {
+  .app-frame:not(.is-rail-collapsed) .app-rail {
+    width: 228px;
+    align-items: stretch;
+    padding: 22px 14px 18px;
+  }
+  .app-frame:not(.is-rail-collapsed) .app-content { margin-left: 228px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy,
+  .app-frame:not(.is-rail-collapsed) .rail-label,
+  .app-frame:not(.is-rail-collapsed) .rail-section-label { display: block; }
+  .app-frame:not(.is-rail-collapsed) .rail-header {
+    width: 100%;
+    min-height: 0;
+    justify-content: space-between;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-brand {
+    width: auto;
+    height: 46px;
+    gap: 10px;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy strong { display: block; font-size: 18px; }
+  .app-frame:not(.is-rail-collapsed) .rail-brand-copy small {
+    display: block;
+    max-width: 126px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 9px;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-collapse-toggle {
+    position: absolute;
+    top: 24px;
+    right: 14px;
+    width: 27px;
+    height: 27px;
+    margin: 0;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-avatar-button { align-self: flex-start; margin: 12px 0 8px; }
+  .app-frame:not(.is-rail-collapsed) .rail-action {
+    width: 100%;
+    min-height: 42px;
+    justify-content: flex-start;
+    gap: 9px;
+    margin: 6px 0 22px;
+    padding: 0 14px;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-nav,
+  .app-frame:not(.is-rail-collapsed) .rail-utilities { width: 100%; }
+  .app-frame:not(.is-rail-collapsed) .rail-item {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 12px;
+  }
+  .app-frame:not(.is-rail-collapsed) .rail-item.is-active { width: 100%; }
+  .app-frame:not(.is-rail-collapsed) .rail-item--nested { padding-left: 24px; font-size: 14px; }
+  .app-frame:not(.is-rail-collapsed) .rail-icon { width: 22px; height: 22px; }
+
+  .app-frame.is-rail-collapsed .app-rail {
+    width: 86px;
+    align-items: center;
+    padding: 27px 13px 22px;
+  }
+  .app-frame.is-rail-collapsed .app-content { margin-left: 86px; }
+  .app-frame.is-rail-collapsed .rail-brand-copy,
+  .app-frame.is-rail-collapsed .rail-label,
+  .app-frame.is-rail-collapsed .rail-shortcut,
+  .app-frame.is-rail-collapsed .rail-section-label { display: none; }
+  .app-frame.is-rail-collapsed .rail-header { width: 100%; justify-content: center; }
+  .app-frame.is-rail-collapsed .rail-collapse-toggle {
+    position: static;
+    align-self: center;
+    width: 27px;
+    height: 27px;
+    margin: 10px 0 4px;
+  }
+  .app-frame.is-rail-collapsed .rail-avatar-button { align-self: center; }
+  .app-frame.is-rail-collapsed .rail-action {
+    width: 48px;
+    min-height: 40px;
+    justify-content: center;
+    margin: 22px 0 27px;
+    padding: 0;
+  }
+  .app-frame.is-rail-collapsed .rail-nav,
+  .app-frame.is-rail-collapsed .rail-utilities { width: 100%; }
+  .app-frame.is-rail-collapsed .rail-item { justify-content: center; gap: 0; padding: 0; }
+  .app-frame.is-rail-collapsed .rail-item.is-active { width: 62px; }
+  .app-frame.is-rail-collapsed .rail-icon { width: 29px; height: 29px; }
+}
