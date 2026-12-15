@@ -78,6 +78,7 @@ export function Brand({ light = false, href = '#top' }) {
   );
 }
 
+const adminKeys = ['admin-dashboard', 'brand', 'admin-users', 'admin-setup'];
 const railItems = [
   { key: 'network', label: 'Network', icon: 'network', path: '/network' },
   { key: 'companies', label: 'Companies', icon: 'building', path: '/network/companies' },
@@ -107,6 +108,21 @@ export function AppRail({ current, collapsed, onToggle }) {
     });
     return () => { mounted = false; };
   }, []);
+  const adminActive = adminKeys.includes(current);
+  const [adminOpen, setAdminOpen] = useState(() => {
+    const stored = window.localStorage.getItem('apx-admin-group-open');
+    if (stored !== null) return stored === 'true';
+    return adminKeys.includes(current);
+  });
+  useEffect(() => {
+    if (adminActive) setAdminOpen(true);
+  }, [adminActive]);
+  const toggleAdminGroup = () => setAdminOpen((value) => {
+    const next = !value;
+    window.localStorage.setItem('apx-admin-group-open', String(next));
+    if (next) navigate('/admin');
+    return next;
+  });
   const handleClick = (item) => {
     if (item.path) navigate(item.path);
   };
@@ -126,12 +142,31 @@ export function AppRail({ current, collapsed, onToggle }) {
         <button className={`rail-action ${current === 'home' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities')} aria-current={current === 'home' ? 'page' : undefined} title="Home"><Icon name="home" size={18} /><span className="rail-label">Home</span></button>
         <span className="rail-section-label">Workspace</span>
         <nav className="rail-nav" aria-label="Primary navigation">
-          {railItems.filter((item) => !item.adminOnly ? (item.key !== 'admin-dashboard' || isAdmin) : isAdmin).map((item) => (
-            <button className={`rail-item ${item.nested ? 'rail-item--nested' : ''} ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
+          {railItems.filter((item) => !item.adminOnly).map((item) => (
+            <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label}>
               <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
               <span className="rail-label">{item.label}</span>
             </button>
           ))}
+          {isAdmin && <>
+            <div className={`rail-group ${adminOpen || collapsed ? 'is-open' : ''}`}>
+              <button className={`rail-item rail-group-toggle ${adminActive ? 'is-active' : ''}`} type="button" onClick={toggleAdminGroup} aria-expanded={adminOpen || collapsed} aria-controls="rail-admin-menu" aria-current={current === 'admin-dashboard' ? 'page' : undefined} title="Admin Dashboard">
+                <span className="rail-icon"><Icon name="settings" size={22} /></span>
+                <span className="rail-label">Admin Dashboard</span>
+                <span className="rail-group-chevron" aria-hidden="true"><Icon name="chevron" size={16} /></span>
+              </button>
+              <div className="rail-submenu" id="rail-admin-menu">
+                <div className="rail-submenu-inner">
+                  {railItems.filter((item) => item.adminOnly && item.nested).map((item) => (
+                    <button className={`rail-item rail-item--nested ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
+                      <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
+                      <span className="rail-label">{item.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>}
         </nav>
         <div className="rail-utilities">
           <button className={`rail-item rail-item--utility ${current === 'notifications' ? 'is-active' : ''}`} type="button" aria-label="Notifications" onClick={() => navigate('/notifications')}><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>

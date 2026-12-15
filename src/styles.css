@@ -2260,3 +2260,61 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .setup-save-state { display: none; }
   .setup-welcome h1 { font-size: clamp(38px, 12vw, 52px); }
 }
+
+/* Admin Dashboard nav group: collapsible child pages. */
+.rail-group { position: relative; width: 100%; }
+.rail-group-toggle { position: relative; padding-right: 40px; }
+.rail-group-chevron { position: absolute; right: 8px; top: 50%; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; color: inherit; opacity: .6; transform: translateY(-50%); transition: transform 180ms ease, background 160ms ease, opacity 160ms ease; }
+.rail-group-chevron:hover { opacity: 1; background: rgba(255,255,255,.12); }
+.rail-group-chevron svg { transform: rotate(-90deg); transition: transform 180ms ease; }
+.rail-group.is-open .rail-group-chevron svg { transform: rotate(0deg); }
+.rail-item.is-active .rail-group-chevron:hover { background: rgba(24,25,27,.08); }
+.app-rail.is-collapsed .rail-group-chevron,
+.app-frame.is-rail-collapsed .rail-group-chevron { display: none; }
+@media (min-width: 941px) and (max-width: 1180px) {
+  .app-frame:not(.is-rail-collapsed) .rail-group-chevron { display: none; }
+}
+.rail-group-chevron { right: 12px; color: rgba(255,255,255,.72); }
+.rail-group-chevron.is-on-active { color: #55701a; }
+.rail-group-chevron.is-on-active:hover { background: rgba(24,25,27,.1); color: #3f5413; }
+.rail-group-chevron:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.rail-group-chevron { background: transparent; border: 0; padding: 0; }
+.rail-group-chevron { z-index: 2; opacity: .75; }
+.rail-group-chevron:hover { opacity: 1; }
+.rail-group-chevron.is-on-active { opacity: .9; }
+.rail-group-toggle .rail-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 621px) and (max-width: 940px) {
+  .app-frame:not(.is-rail-collapsed) .rail-group-toggle { padding-right: 42px; }
+}
+@media (min-width: 1181px) {
+  .app-frame:not(.is-rail-collapsed) .rail-group-toggle { padding-right: 44px; }
+}
+
+/* Admin Dashboard accordion: animated submenu with in-row chevron. */
+.rail-group-toggle { padding-right: 14px; }
+.rail-group-chevron { position: static; width: 22px; height: 22px; margin-left: auto; display: grid; flex: 0 0 auto; place-items: center; transform: none; color: inherit; opacity: .75; background: transparent; border: 0; z-index: auto; }
+.rail-group-chevron svg { transform: rotate(-90deg); transition: transform 220ms ease; }
+.rail-group.is-open .rail-group-chevron svg { transform: rotate(0deg); }
+.rail-item:hover .rail-group-chevron { opacity: 1; }
+.rail-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms ease; }
+.rail-group.is-open .rail-submenu { grid-template-rows: 1fr; }
+.rail-submenu-inner { display: grid; gap: 7px; overflow: hidden; min-height: 0; }
+.app-rail.is-collapsed .rail-group-chevron,
+.app-frame.is-rail-collapsed .rail-group-chevron { display: none; }
+@media (min-width: 941px) and (max-width: 1180px) { .app-frame:not(.is-rail-collapsed) .rail-group-chevron { display: none; } }
+.rail-nav { grid-template-columns: minmax(0, 1fr); }
+.rail-group, .rail-submenu, .rail-submenu-inner { min-width: 0; max-width: 100%; }
+.rail-submenu .rail-item { width: 100%; }
+.rail-group-toggle { padding-right: 8px; }
+@media (min-width: 621px) and (max-width: 940px) { .app-frame:not(.is-rail-collapsed) .rail-group-toggle { padding-right: 8px; } }
+@media (min-width: 1181px) { .app-frame:not(.is-rail-collapsed) .rail-group-toggle { padding-right: 8px; } }
+@media (min-width: 621px) and (max-width: 940px) {
+  .app-frame:not(.is-rail-collapsed) .rail-group-toggle .rail-label { flex: 1; min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 621px) and (max-width: 940px) {
+  .app-frame:not(.is-rail-collapsed) .rail-group-toggle { font-size: 15px; gap: 10px; }
+}
+@media (min-width: 621px) and (max-width: 940px) {
+  .app-frame:not(.is-rail-collapsed) .app-rail { width: 248px; }
+  .app-frame:not(.is-rail-collapsed) .app-content { margin-left: 248px; }
+}
