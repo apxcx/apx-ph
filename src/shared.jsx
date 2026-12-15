@@ -179,19 +179,24 @@ export function AppRail({ current, collapsed, onToggle }) {
 }
 
 const dockItems = [
-  { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'network', label: 'Network', icon: 'network', path: '/network' },
   { key: 'companies', label: 'Companies', icon: 'building', path: '/network/companies' },
+  { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
+  { key: 'profile', label: 'Profile', icon: 'people', path: '/profile' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
-  { key: 'profile', label: 'Profile', icon: 'people', path: '/profile' }
+  { key: 'logout', label: 'Logout', icon: 'login' }
 ];
 
 function MobileDock({ current }) {
+  const handleLogout = async () => {
+    if (supabase) await supabase.auth.signOut();
+    navigate('/login');
+  };
   return (
     <nav className="mobile-dock" aria-label="Primary navigation">
       {dockItems.map((item) => (
-        <button key={item.key} type="button" className={`mobile-dock-item ${current === item.key ? 'is-active' : ''}`} onClick={() => navigate(item.path)} aria-current={current === item.key ? 'page' : undefined} aria-label={item.label}>
+        <button key={item.key} type="button" className={`mobile-dock-item ${current === item.key ? 'is-active' : ''}`} onClick={() => item.key === 'logout' ? handleLogout() : navigate(item.path)} aria-current={current === item.key ? 'page' : undefined} aria-label={item.label}>
           <Icon name={item.icon} size={20} />
           <span>{item.label}</span>
         </button>

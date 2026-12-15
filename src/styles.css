@@ -2451,3 +2451,14 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-frame.is-rail-collapsed .rail-item.is-active { width: 62px; }
   .app-frame.is-rail-collapsed .rail-icon { width: 29px; height: 29px; }
 }
+
+/* Phone dock: fit the six destinations plus logout without horizontal overflow. */
+@media (max-width: 620px) {
+  .mobile-dock { width: min(100% - 20px, 390px); justify-content: space-between; gap: 1px; }
+  .mobile-dock-item { width: 44px; min-width: 0; font-size: 8px; }
+}
+@media (max-width: 370px) {
+  .mobile-dock { width: calc(100% - 12px); padding: 6px 5px; }
+  .mobile-dock-item { width: 40px; font-size: 7px; }
+  .mobile-dock-item svg { width: 19px; height: 19px; }
+}
