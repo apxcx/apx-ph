@@ -2346,3 +2346,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 /* Expanded Admin Dashboard accordion indicator points upward. */
 .app-rail:not(.is-collapsed) .rail-group-chevron svg,
 .app-frame:not(.is-rail-collapsed) .rail-group-chevron svg { transform: rotate(180deg); }
+
+/* Admin Dashboard accordion: down when closed, up when open. */
+.app-rail:not(.is-collapsed) .rail-group-chevron svg,
+.app-frame:not(.is-rail-collapsed) .rail-group-chevron svg { transform: rotate(0deg); }
+.app-rail:not(.is-collapsed) .rail-group.is-open .rail-group-chevron svg,
+.app-frame:not(.is-rail-collapsed) .rail-group.is-open .rail-group-chevron svg { transform: rotate(180deg); }
