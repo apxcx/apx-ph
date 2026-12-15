@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
+import { loadSettings } from './workspaceSettings.js';
 
 export function navigate(path) {
   window.history.pushState({}, '', path);
@@ -33,6 +34,7 @@ export function Icon({ name, size = 18, strokeWidth = 1.8 }) {
     external: <><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 13v5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H11" /></>,
     clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></>,
     settings: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.1 2.1-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-3v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L6.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H5v-3h.4a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L6.6 8 8.7 5.9l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h3v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v3H21a1.7 1.7 0 0 0-1.6 1Z" /></>,
+    sliders: <><path d="M5 7h8M17 7h2M5 17h2M11 17h8M5 12h3M12 12h7" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /><circle cx="10" cy="12" r="2" /></>,
     edit: <><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z" /><path d="m13.5 7 3.5 3.5M4 20.8l3.5-.7" /></>,
     smile: <><circle cx="12" cy="12" r="8.5" /><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0M9 9.7h.01M15 9.7h.01" /></>,
     mic: <><rect x="9" y="3.5" width="6" height="10" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" /></>,
@@ -83,11 +85,18 @@ const railItems = [
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
   { key: 'admin-dashboard', label: 'Admin Dashboard', icon: 'settings', path: '/admin', adminOnly: true },
   { key: 'brand', label: 'Brand', icon: 'brand', path: '/brand-guidelines', nested: true, adminOnly: true },
-  { key: 'admin-users', label: 'User management', icon: 'people', path: '/admin/users', nested: true, adminOnly: true }
+  { key: 'admin-users', label: 'User management', icon: 'people', path: '/admin/users', nested: true, adminOnly: true },
+  { key: 'admin-setup', label: 'Setup', icon: 'sliders', path: '/admin/setup', nested: true, adminOnly: true }
 ];
 
 export function AppRail({ current, collapsed, onToggle }) {
   const [isAdmin, setIsAdmin] = useState(false);
+  const [branding, setBranding] = useState(() => loadSettings());
+  useEffect(() => {
+    const sync = (event) => setBranding(event.detail || loadSettings());
+    window.addEventListener('apx-settings', sync);
+    return () => window.removeEventListener('apx-settings', sync);
+  }, []);
   const [avatarUrl, setAvatarUrl] = useState('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80');
   useEffect(() => {
     let mounted = true;
@@ -110,7 +119,7 @@ export function AppRail({ current, collapsed, onToggle }) {
     <>
       <aside className={`app-rail ${collapsed ? 'is-collapsed' : ''}`} aria-label="Application navigation">
         <div className="rail-header">
-          <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark"><img src="/apx-logo.jpg" alt="APX logo" /></span><span className="rail-brand-copy"><strong>APX<span>.ph</span></strong><small>BUSINESS NETWORK</small></span></button>
+          <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark"><img src={branding.logo} alt={`${branding.brandName} logo`} /></span><span className="rail-brand-copy"><strong>{branding.brandName}</strong><small>{branding.tagline}</small></span></button>
         </div>
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>
@@ -134,10 +143,32 @@ export function AppRail({ current, collapsed, onToggle }) {
   );
 }
 
+const dockItems = [
+  { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
+  { key: 'network', label: 'Network', icon: 'network', path: '/network' },
+  { key: 'companies', label: 'Companies', icon: 'building', path: '/network/companies' },
+  { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
+  { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
+  { key: 'profile', label: 'Profile', icon: 'people', path: '/profile' }
+];
+
+function MobileDock({ current }) {
+  return (
+    <nav className="mobile-dock" aria-label="Primary navigation">
+      {dockItems.map((item) => (
+        <button key={item.key} type="button" className={`mobile-dock-item ${current === item.key ? 'is-active' : ''}`} onClick={() => navigate(item.path)} aria-current={current === item.key ? 'page' : undefined} aria-label={item.label}>
+          <Icon name={item.icon} size={20} />
+          <span>{item.label}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 export function AppFrame({ current, children }) {
   const [collapsed, setCollapsed] = useState(() => window.localStorage.getItem('apx-rail-collapsed') === 'true');
   const toggle = () => setCollapsed((value) => { const next = !value; window.localStorage.setItem('apx-rail-collapsed', String(next)); return next; });
-  return <div className={`app-frame ${collapsed ? 'is-rail-collapsed' : ''}`}><AppRail current={current} collapsed={collapsed} onToggle={toggle} /><div className="app-content">{children}</div></div>;
+  return <div className={`app-frame ${collapsed ? 'is-rail-collapsed' : ''}`}><AppRail current={current} collapsed={collapsed} onToggle={toggle} /><div className="app-content">{children}</div><MobileDock current={current} /></div>;
 }
 
 export function CompactFooter() {

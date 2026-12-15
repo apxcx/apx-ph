@@ -12,10 +12,14 @@ import NetworkPage from './Network.jsx';
 import CompaniesPage, { CompanyProfilePage, CreateCompanyPage, EditCompanyPage } from './Companies.jsx';
 import { ForgotPasswordPage, ResetPasswordPage } from './PasswordRecovery.jsx';
 import AdminUsers from './AdminUsers.jsx';
+import SetupPage from './Setup.jsx';
+import { initSettings } from './workspaceSettings.js';
 import NotificationsPage from './Notifications.jsx';
 import HelpPage from './Help.jsx';
 import { supabase } from './supabase.js';
 import './styles.css';
+
+initSettings();
 
 function UtilityPlaceholder({ current, icon, eyebrow, title, copy, samples }) {
   return (
@@ -145,6 +149,7 @@ function Router() {
 
   const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin' || user?.user_metadata?.role === 'admin';
   if (path === '/admin' || path === '/admin/dashboard') return isAdmin ? <AdminUsers mode="dashboard" /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="This workspace area is reserved for APX.ph administrators." samples={[{ icon: 'people', title: 'Protected dashboard', copy: 'The admin dashboard is available to approved administrator accounts.', meta: 'Private' }]} />;
+  if (path.startsWith('/admin/setup')) return isAdmin ? <SetupPage /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="Workspace setup is available to approved admin accounts." samples={[{ icon: 'settings', title: 'Protected setup', copy: 'Branding and typography settings are available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/admin/users')) return isAdmin ? <AdminUsers mode="users" /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="User management is available to approved admin accounts." samples={[{ icon: 'people', title: 'Protected directory', copy: 'User management is available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
