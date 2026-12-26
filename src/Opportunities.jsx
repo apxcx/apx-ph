@@ -8,7 +8,7 @@ export const opportunitySeed = [
     title: 'Request for quotation: disposable surgical supplies and PPE',
     category: 'Medical Supplies',
     tags: ['Medical Supplies', 'PPE', 'Surgical consumables'],
-    budget: '$4,500–6,000',
+    budget: '₱250,000–340,000',
     budgetType: 'Estimated procurement budget',
     posted: '2h ago',
     description: 'St. Anne Clinic is requesting quotations for a recurring supply of examination gloves, surgical masks, gowns, and sterile procedure packs. Vendors should include product specifications, lead times, minimum order quantities, and delivery terms.',
@@ -24,6 +24,7 @@ export const opportunitySeed = [
     scope: ['Supply nitrile examination gloves in assorted sizes', 'Provide surgical masks, gowns, caps, and shoe covers', 'Include sterile procedure packs with itemized packing lists'],
     requirements: ['Product certifications', 'Sterile packaging', 'Delivery schedule', 'VAT invoice'],
     client: 'St. Anne Community Clinic',
+    location: 'Quezon City, Philippines',
     clientMeta: 'Member since 2023 · 4 procurement requests posted'
   },
   {
@@ -32,7 +33,7 @@ export const opportunitySeed = [
     title: 'Request for quotation: portable diagnostic ultrasound equipment',
     category: 'Medical Equipment',
     tags: ['Medical Equipment', 'Diagnostics', 'Ultrasound'],
-    budget: '$18,000–25,000',
+    budget: '₱1,050,000–1,450,000',
     budgetType: 'Estimated procurement budget',
     posted: '5h ago',
     description: 'Northline Health is seeking quotations for two portable ultrasound systems for community screening and outpatient use. Please propose available models, transducer options, warranty coverage, installation, training, and after-sales support.',
@@ -47,6 +48,7 @@ export const opportunitySeed = [
     scope: ['Quote two portable ultrasound systems with probes', 'Provide delivery, installation, and user orientation', 'Outline warranty, calibration, and maintenance support'],
     requirements: ['Technical datasheet', 'Warranty terms', 'Service coverage', 'Regulatory compliance'],
     client: 'Northline Health Network',
+    location: 'Makati City, Philippines',
     clientMeta: 'Member since 2022 · 8 procurement requests posted'
   },
   {
@@ -55,7 +57,7 @@ export const opportunitySeed = [
     title: 'Request for quotation: preventive maintenance for clinical equipment',
     category: 'Healthcare Services',
     tags: ['Healthcare Services', 'Maintenance', 'Biomedical'],
-    budget: '$7,500–10,000',
+    budget: '₱420,000–560,000',
     budgetType: 'Annual service budget',
     posted: 'Yesterday',
     description: 'Field Notes Hospital is inviting qualified biomedical service providers to quote for scheduled preventive maintenance across patient monitors, infusion pumps, ECG machines, and emergency room equipment.',
@@ -71,6 +73,7 @@ export const opportunitySeed = [
     scope: ['Complete baseline inspection and asset tagging', 'Perform quarterly preventive maintenance visits', 'Provide service reports and urgent response coverage'],
     requirements: ['Biomedical engineering team', 'Calibration records', 'Response-time SLA', 'Service documentation'],
     client: 'Field Notes Hospital',
+    location: 'Cebu City, Philippines',
     clientMeta: 'Member since 2024 · 2 procurement requests posted'
   },
   {
@@ -79,7 +82,7 @@ export const opportunitySeed = [
     title: 'Request for quotation: laboratory consumables and sample collection kits',
     category: 'Laboratory Supplies',
     tags: ['Laboratory Supplies', 'Diagnostics', 'Consumables'],
-    budget: '$2,800–4,200',
+    budget: '₱155,000–235,000',
     budgetType: 'Estimated procurement budget',
     posted: '2d ago',
     description: 'Luca Diagnostics is requesting supplier quotations for vacutainer tubes, pipette tips, specimen containers, and related sample collection materials for a three-month replenishment cycle.',
@@ -92,6 +95,7 @@ export const opportunitySeed = [
     scope: ['Quote consumables by pack and case quantity', 'Confirm storage requirements and expiry dates', 'Provide replenishment schedule and delivery terms'],
     requirements: ['Lot traceability', 'Expiry-date policy', 'Cold-chain capability', 'Itemized quotation'],
     client: 'Luca Diagnostics',
+    location: 'Davao City, Philippines',
     clientMeta: 'Member since 2025 · 1 procurement request posted'
   }
 ];
@@ -172,20 +176,19 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
   return (
     <article className="opportunity-card">
       <div className="mobile-card-top">
-        <UserAvatar user={post.author} size="large" />
         <button className={`mobile-saved-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Save opportunity'}><span>{post.bookmarked ? 'Saved' : 'Save'}</span><Icon name="bookmark" size={18} /></button>
       </div>
-      <div className="mobile-card-author"><strong>{post.author.name}</strong><span>{post.posted}</span></div>
       <div className="opportunity-card-header">
         <div className="opportunity-author"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.author.role} <i>·</i> {post.posted}</span></div></div>
         <div className="opportunity-budget opportunity-budget--header"><strong>{post.budget}</strong><span>Negotiable</span></div>
         <button className={`post-menu-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}><Icon name="bookmark" size={17} /></button>
       </div>
       <button className="opportunity-title-button" type="button" onClick={() => onOpenDetails(post)}><h2>{post.title}</h2></button>
+      <div className="mobile-card-author"><UserAvatar user={post.author} size="large" /><div><strong>By {post.author.name}</strong><span>For {post.client}</span><span>Location: {post.location || 'Philippines'}</span></div></div>
       <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
       <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
-      <div className="mobile-card-footer"><div><strong>{post.budget}</strong><span>{post.client}</span></div><button type="button" onClick={() => onOpenDetails(post)}>Apply now</button></div>
+      <div className="mobile-card-footer"><div><strong>{post.budget}</strong><span>{post.location || 'Philippines'}</span></div><button type="button" onClick={() => onOpenDetails(post)}>Bid</button></div>
     </article>
   );
 }
@@ -251,7 +254,7 @@ export function CreateOpportunityPage({ user }) {
   const metadata = user?.user_metadata || {};
   const displayName = metadata.display_name || user?.email?.split('@')[0] || 'Member';
   const avatar = metadata.avatar_url || fallbackUserAvatar;
-  const [form, setForm] = useState({ title: '', category: 'Web Design', budget: '', timeline: '', description: '' });
+  const [form, setForm] = useState({ title: '', category: 'Medical Supplies', budget: '', timeline: '', description: '' });
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
@@ -285,7 +288,7 @@ export function CreateOpportunityPage({ user }) {
             <div className="create-opportunity-heading"><div><span className="section-kicker">Opportunity / 01</span><h1>Make room for<br /><em>the right fit</em><span className="title-dot">.</span></h1><p>Share a clear brief with the APX.ph community and start a useful conversation.</p></div><UserAvatar user={{ name: displayName, image: avatar }} size="large" /></div>
             <form className="create-opportunity-form" onSubmit={submit}>
               <label className="create-field create-field--wide">Opportunity title<input value={form.title} onChange={(event) => update('title', event.target.value)} placeholder="What kind of help are you looking for?" required /></label>
-              <div className="create-form-grid"><label className="create-field">Category<select value={form.category} onChange={(event) => update('category', event.target.value)}>{categories.slice(1).map((category) => <option key={category}>{category}</option>)}</select></label><label className="create-field">Budget<input value={form.budget} onChange={(event) => update('budget', event.target.value)} placeholder="$1,200–1,800 or open" /></label><label className="create-field">Timeline<input value={form.timeline} onChange={(event) => update('timeline', event.target.value)} placeholder="3–4 weeks" /></label></div>
+              <div className="create-form-grid"><label className="create-field">Category<select value={form.category} onChange={(event) => update('category', event.target.value)}>{categories.slice(1).map((category) => <option key={category}>{category}</option>)}</select></label><label className="create-field">Budget<input value={form.budget} onChange={(event) => update('budget', (event.target.value))} placeholder="₱250,000–340,000 or open" /></label><label className="create-field">Timeline<input value={form.timeline} onChange={(event) => update('timeline', event.target.value)} placeholder="30 days" /></label></div>
               <label className="create-field create-field--wide">Description<textarea rows="8" value={form.description} onChange={(event) => update('description', event.target.value)} placeholder="Describe the context, the outcome you need, and what a good collaboration would look like." required /></label>
               {error && <p className="login-error" role="alert">{error}</p>}
               <div className="create-opportunity-actions"><span><Icon name="checkCircle" size={15} /> Posted as {displayName}</span><div><button className="onboarding-cancel-button" type="button" onClick={() => navigate('/opportunities')}>Cancel</button><button className="login-submit" type="submit" disabled={saving}>{saving ? 'Publishing…' : 'Publish opportunity'} <Icon name="arrowRight" size={16} /></button></div></div>
