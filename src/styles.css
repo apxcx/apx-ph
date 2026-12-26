@@ -2501,28 +2501,28 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 /* Mobile opportunity card: compact job-listing layout based on the supplied reference. */
 .mobile-card-top, .mobile-card-author, .mobile-card-footer { display: none; }
 @media (max-width: 620px) {
-  .opportunity-card { margin-bottom: 16px; padding: 22px 20px 18px; border-radius: 28px; box-shadow: 0 14px 32px rgba(24,25,27,.06); }
+  .opportunity-card { margin-bottom: 16px; padding: 22px 20px 18px; border: 1px solid #e2e3e4; border-radius: 0; box-shadow: 0 8px 24px rgba(24,25,27,.05); }
   .mobile-card-top { display: flex; align-items: flex-start; justify-content: flex-end; min-height: 42px; }
-  .mobile-saved-button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; border: 0; border-radius: 12px; color: var(--ink); background: #ececed; font-size: 15px; font-weight: 600; }
+  .mobile-saved-button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; border: 0; border-radius: 0; color: var(--ink); background: #ececed; font-size: 15px; font-weight: 600; }
   .mobile-saved-button.is-bookmarked { color: var(--ink); background: #e1e2e3; }
   .mobile-saved-button svg { fill: currentColor; stroke: currentColor; }
   .mobile-card-author { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
-  .mobile-card-author .opp-avatar--large { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; }
-  .mobile-card-author > div { display: grid; gap: 3px; min-width: 0; }
-  .mobile-card-author strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -.03em; }
-  .mobile-card-author span { overflow: hidden; color: var(--muted-2); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-card-author .opp-avatar--large { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 0; object-fit: cover; }
+  .mobile-card-author strong { min-width: 0; overflow: hidden; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -.03em; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-card-meta { display: grid; gap: 5px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e7e8e8; color: var(--muted-2); font-size: 14px; }
+  .mobile-card-meta strong { color: var(--ink); font-weight: 600; }
   .opportunity-card-header { display: none; }
   .opportunity-title-button { margin-top: 8px; }
   .opportunity-title-button h2 { font-size: 28px; line-height: 1.08; letter-spacing: -.065em; }
-  .opportunity-tags { gap: 8px; margin-top: 20px; }
-  .opportunity-category, .opportunity-tag { padding: 9px 13px; font-size: 14px; background: #f0f1f1; }
+  .opportunity-tags { gap: 6px; margin-top: 16px; }
+  .opportunity-category, .opportunity-tag { padding: 5px 9px; border-radius: 0; font-size: 12px; background: #f0f1f1; }
   .opportunity-category { color: #4f5356; }
   .engagement-bar, .post-actions { display: none; }
   .mobile-card-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 52px; padding-top: 22px; border-top: 1px solid #e7e8e8; }
-  .mobile-card-footer > div { display: grid; gap: 6px; min-width: 0; }
+  .mobile-card-footer > div { display: grid; min-width: 0; }
   .mobile-card-footer strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 25px; line-height: 1; letter-spacing: -.06em; }
   .mobile-card-footer span { overflow: hidden; color: var(--muted-2); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
-  .mobile-card-footer button { flex: 0 0 auto; min-height: 50px; padding: 0 22px; border: 0; border-radius: 14px; color: white; background: var(--ink); font-size: 15px; font-weight: 600; }
+  .mobile-card-footer button { flex: 0 0 auto; min-height: 50px; padding: 0 22px; border: 0; border-radius: 0; color: white; background: var(--ink); font-size: 15px; font-weight: 600; }
   .mobile-card-footer button:hover { background: #34363a; }
 }
 

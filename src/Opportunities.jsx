@@ -184,11 +184,12 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
         <button className={`post-menu-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}><Icon name="bookmark" size={17} /></button>
       </div>
       <button className="opportunity-title-button" type="button" onClick={() => onOpenDetails(post)}><h2>{post.title}</h2></button>
-      <div className="mobile-card-author"><UserAvatar user={post.author} size="large" /><div><strong>By {post.author.name}</strong><span>For {post.client}</span><span>Location: {post.location || 'Philippines'}</span></div></div>
+      <div className="mobile-card-author"><UserAvatar user={post.author} size="large" /><strong>By {post.author.name}</strong></div>
+      <div className="mobile-card-meta"><span>For <strong>{post.client}</strong></span><span>Location: {post.location || 'Philippines'}</span></div>
       <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
       <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
-      <div className="mobile-card-footer"><div><strong>{post.budget}</strong><span>{post.location || 'Philippines'}</span></div><button type="button" onClick={() => onOpenDetails(post)}>Bid</button></div>
+      <div className="mobile-card-footer"><div><strong>{post.budget}</strong></div><button type="button" onClick={() => onOpenDetails(post)}>Bid</button></div>
     </article>
   );
 }
