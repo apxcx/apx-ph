@@ -2649,3 +2649,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .show-all-button span { writing-mode: horizontal-tb; transform: none; }
   .section-actions .rail-controls { display: none; }
 }
+
+/* Mobile review cards: remove the community review footer line and arrow. */
+@media (max-width: 620px) { .review-card-bottom { display: none; } .review-card { justify-content: flex-start; } }
