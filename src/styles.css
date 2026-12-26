@@ -2603,3 +2603,26 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .mobile-card-author strong { font-size: 16px; }
   .mobile-card-footer strong { font-size: 21px; }
 }
+
+/* Mobile profile: shorter photo and details stacked as a list instead of cards. */
+@media (max-width: 620px) {
+  .profile-grid { gap: 0; border-top: 1px solid var(--line); }
+  .profile-grid .card-surface { height: auto; min-height: 0; }
+  .profile-photo-card, .profile-photo-card img { height: 156px; min-height: 156px; }
+  .profile-photo-card { border: 0; border-radius: 0; box-shadow: none; }
+  .member-badge { bottom: 12px; left: 12px; padding: 8px 12px; border-radius: 0; }
+  .member-badge strong { font-size: 16px; }
+  .photo-caption { right: 12px; bottom: 14px; font-size: 12px; }
+  .profile-grid .info-card,
+  .profile-grid .about-card { min-height: 0; padding: 20px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+  .card-heading-row h1, .about-card h2 { margin-top: 10px; font-size: 24px; }
+  .verified-grid { grid-template-columns: 1fr; gap: 0; padding-top: 14px; }
+  .verified-tile { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding: 12px 0; border: 0; border-bottom: 1px solid #eef0f0; border-radius: 0; background: transparent; font-size: 14px; }
+  .verified-tile:last-child { border-bottom: 0; padding-bottom: 0; }
+  .verified-tile:hover { transform: none; background: transparent; }
+  .verified-tile-copy strong { font-size: 14px; }
+  .verified-tile-copy small { font-size: 12px; }
+  .info-footer { padding-top: 16px; }
+  .about-copy { margin-top: 16px; font-size: 15px; }
+  .about-bottom { padding-top: 12px; }
+}
