@@ -2566,3 +2566,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .apply-button:hover { transform: none; }
 .apply-button--login { border: 1px solid var(--ink); color: var(--ink); background: var(--paper); }
 .apply-button--login:hover { color: var(--paper); background: var(--ink); }
+
+/* Whole opportunity card opens the quote request page. */
+.opportunity-card.is-clickable { cursor: pointer; }
+.opportunity-card.is-clickable:hover { border-color: #cfd5d8; }
+.opportunity-card.is-clickable:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.opportunity-title-button:hover h2 { color: #8e5c54; }

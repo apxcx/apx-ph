@@ -173,20 +173,22 @@ function CommentThread({ post, draft, setDraft, onSubmit, currentAvatar }) {
 }
 
 function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
+  const stop = (handler) => (event) => { event.stopPropagation(); handler(); };
+  const open = () => onOpenDetails(post);
   return (
-    <article className="opportunity-card">
+    <article className="opportunity-card is-clickable" role="link" tabIndex={0} onClick={open} onKeyDown={(event) => { if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return; event.preventDefault(); open(); }} aria-label={`Open quote request: ${post.title}`}>
       <div className="opportunity-card-header">
         <div className="opportunity-author"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.author.role} <i>·</i> {post.posted}</span></div></div>
         <div className="opportunity-budget opportunity-budget--header"><strong>{post.budget}</strong><span>Negotiable</span></div>
-        <button className={`post-menu-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}><Icon name="bookmark" size={17} /></button>
+        <button className={`post-menu-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={stop(() => onBookmark(post.id))} aria-label={post.bookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}><Icon name="bookmark" size={17} /></button>
       </div>
-      <button className="opportunity-title-button" type="button" onClick={() => onOpenDetails(post)}><h2>{post.title}</h2></button>
+      <div className="opportunity-title-button"><h2>{post.title}</h2></div>
       <div className="mobile-card-author"><UserAvatar user={post.author} size="large" /><strong>By {post.author.name}</strong></div>
       <div className="mobile-card-meta"><span>For <strong>{post.client}</strong></span><span>Location: {post.location || 'Philippines'}</span></div>
       <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
-      <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
-      <div className="mobile-card-footer"><div><strong>{post.budget}</strong></div><button type="button" onClick={() => onOpenDetails(post)}>View</button></div>
+      <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={stop(() => onLike(post.id))} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={stop(() => onBookmark(post.id))}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
+      <div className="mobile-card-footer"><div><strong>{post.budget}</strong></div><button type="button" onClick={stop(open)}>View</button></div>
     </article>
   );
 }
