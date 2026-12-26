@@ -2652,3 +2652,10 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 
 /* Mobile review cards: remove the community review footer line and arrow. */
 @media (max-width: 620px) { .review-card-bottom { display: none; } .review-card { justify-content: flex-start; } }
+
+/* Mobile review cards: tighter height. Mobile service cards: no photo. */
+@media (max-width: 620px) {
+  .review-card { min-height: 0; padding: 16px; }
+  .review-card p { margin: 12px 0 0; }
+  .service-media { display: none; }
+}
