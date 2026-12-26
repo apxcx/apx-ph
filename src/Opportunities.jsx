@@ -5,7 +5,7 @@ export const opportunitySeed = [
   {
     id: 'op-01',
     author: { name: 'Maya Chen', role: 'Procurement lead · St. Anne Clinic', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80' },
-    title: 'Request for quotation: disposable surgical supplies and PPE',
+    title: 'Disposable surgical supplies and PPE',
     category: 'Medical Supplies',
     tags: ['Medical Supplies', 'PPE', 'Surgical consumables'],
     budget: '₱250,000–340,000',
@@ -30,7 +30,7 @@ export const opportunitySeed = [
   {
     id: 'op-02',
     author: { name: 'Theo Alvarez', role: 'Operations manager · Northline Health', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80' },
-    title: 'Request for quotation: portable diagnostic ultrasound equipment',
+    title: 'Portable diagnostic ultrasound equipment',
     category: 'Medical Equipment',
     tags: ['Medical Equipment', 'Diagnostics', 'Ultrasound'],
     budget: '₱1,050,000–1,450,000',
@@ -54,7 +54,7 @@ export const opportunitySeed = [
   {
     id: 'op-03',
     author: { name: 'Priya Nair', role: 'Facilities director · Field Notes Hospital', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80' },
-    title: 'Request for quotation: preventive maintenance for clinical equipment',
+    title: 'Preventive maintenance for clinical equipment',
     category: 'Healthcare Services',
     tags: ['Healthcare Services', 'Maintenance', 'Biomedical'],
     budget: '₱420,000–560,000',
@@ -79,7 +79,7 @@ export const opportunitySeed = [
   {
     id: 'op-04',
     author: { name: 'Luca Rossi', role: 'Laboratory manager · Luca Diagnostics', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80' },
-    title: 'Request for quotation: laboratory consumables and sample collection kits',
+    title: 'Laboratory consumables and sample collection kits',
     category: 'Laboratory Supplies',
     tags: ['Laboratory Supplies', 'Diagnostics', 'Consumables'],
     budget: '₱155,000–235,000',
@@ -175,9 +175,6 @@ function CommentThread({ post, draft, setDraft, onSubmit, currentAvatar }) {
 function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
   return (
     <article className="opportunity-card">
-      <div className="mobile-card-top">
-        <button className={`mobile-saved-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Save opportunity'}><span>{post.bookmarked ? 'Saved' : 'Save'}</span><Icon name="bookmark" size={18} /></button>
-      </div>
       <div className="opportunity-card-header">
         <div className="opportunity-author"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.author.role} <i>·</i> {post.posted}</span></div></div>
         <div className="opportunity-budget opportunity-budget--header"><strong>{post.budget}</strong><span>Negotiable</span></div>
