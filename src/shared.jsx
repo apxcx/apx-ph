@@ -140,41 +140,43 @@ export function AppRail({ current, collapsed, onToggle }) {
           <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark"><img src={branding.logo} alt={`${branding.brandName} logo`} /></span><span className="rail-brand-copy"><strong>{branding.brandName}</strong><small>{branding.tagline}</small></span></button>
         </div>
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
-        <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>
+        {isAuthenticated && <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>}
         <button className={`rail-action ${current === 'home' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities')} aria-current={current === 'home' ? 'page' : undefined} title="Home"><Icon name="home" size={18} /><span className="rail-label">Home</span></button>
-        <span className="rail-section-label">Workspace</span>
-        <nav className="rail-nav" aria-label="Primary navigation">
-          {railItems.filter((item) => !item.adminOnly).map((item) => (
-            <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label}>
-              <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
-              <span className="rail-label">{item.label}</span>
-            </button>
-          ))}
-          {isAdmin && <>
-            <div className={`rail-group ${adminOpen || collapsed ? 'is-open' : ''}`}>
-              <button className={`rail-item rail-group-toggle ${adminActive ? 'is-active' : ''}`} type="button" onClick={toggleAdminGroup} aria-expanded={adminOpen || collapsed} aria-controls="rail-admin-menu" aria-current={current === 'admin-dashboard' ? 'page' : undefined} title="Admin Dashboard">
-                <span className="rail-icon"><Icon name="settings" size={22} /></span>
-                <span className="rail-label">Admin Dashboard</span>
-                <span className="rail-group-chevron" aria-hidden="true"><Icon name="chevron" size={16} /></span>
+        {isAuthenticated && <><span className="rail-section-label">Workspace</span>
+          <nav className="rail-nav" aria-label="Primary navigation">
+            {railItems.filter((item) => !item.adminOnly).map((item) => (
+              <button className={`rail-item ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label}>
+                <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
+                <span className="rail-label">{item.label}</span>
               </button>
-              <div className="rail-submenu" id="rail-admin-menu">
-                <div className="rail-submenu-inner">
-                  {railItems.filter((item) => item.adminOnly && item.nested).map((item) => (
-                    <button className={`rail-item rail-item--nested ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
-                      <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
-                      <span className="rail-label">{item.label}</span>
-                    </button>
-                  ))}
+            ))}
+            {isAdmin && <>
+              <div className={`rail-group ${adminOpen || collapsed ? 'is-open' : ''}`}>
+                <button className={`rail-item rail-group-toggle ${adminActive ? 'is-active' : ''}`} type="button" onClick={toggleAdminGroup} aria-expanded={adminOpen || collapsed} aria-controls="rail-admin-menu" aria-current={current === 'admin-dashboard' ? 'page' : undefined} title="Admin Dashboard">
+                  <span className="rail-icon"><Icon name="settings" size={22} /></span>
+                  <span className="rail-label">Admin Dashboard</span>
+                  <span className="rail-group-chevron" aria-hidden="true"><Icon name="chevron" size={16} /></span>
+                </button>
+                <div className="rail-submenu" id="rail-admin-menu">
+                  <div className="rail-submenu-inner">
+                    {railItems.filter((item) => item.adminOnly && item.nested).map((item) => (
+                      <button className={`rail-item rail-item--nested ${current === item.key ? 'is-active' : ''}`} type="button" key={item.key} onClick={() => handleClick(item)} aria-current={current === item.key ? 'page' : undefined} title={item.label === 'Brand' ? 'Brand Guidelines' : item.label}>
+                        <span className="rail-icon"><Icon name={item.icon} size={22} /></span>
+                        <span className="rail-label">{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          </>}
-        </nav>
-        <div className="rail-utilities">
-          <button className={`rail-item rail-item--utility ${current === 'notifications' ? 'is-active' : ''}`} type="button" aria-label="Notifications" onClick={() => navigate('/notifications')}><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
-          <button className={`rail-item rail-item--utility ${current === 'help' ? 'is-active' : ''}`} type="button" aria-label="Help" onClick={() => navigate('/help')}><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
-          {isAuthenticated ? <button className="rail-item rail-item--utility" type="button" aria-label="Log out" onClick={handleLogout}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Logout</span></button> : <button className="rail-item rail-item--utility" type="button" aria-label="Log in" onClick={() => navigate('/login')}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Login</span></button>}
-        </div>
+            </>}
+          </nav>
+          <div className="rail-utilities">
+            <button className={`rail-item rail-item--utility ${current === 'notifications' ? 'is-active' : ''}`} type="button" aria-label="Notifications" onClick={() => navigate('/notifications')}><span className="rail-icon rail-icon--badge"><Icon name="bell" size={22} /><i /></span><span className="rail-label">Notifications</span></button>
+            <button className={`rail-item rail-item--utility ${current === 'help' ? 'is-active' : ''}`} type="button" aria-label="Help" onClick={() => navigate('/help')}><span className="rail-icon"><Icon name="help" size={22} /></span><span className="rail-label">Help</span></button>
+            <button className="rail-item rail-item--utility" type="button" aria-label="Log out" onClick={handleLogout}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Logout</span></button>
+          </div>
+        </>}
+        {!isAuthenticated && <div className="rail-utilities rail-utilities--public"><button className="rail-item rail-item--utility" type="button" aria-label="Log in" onClick={() => navigate('/login')}><span className="rail-icon"><Icon name="login" size={22} /></span><span className="rail-label">Login</span></button></div>}
       </aside>
     </>
   );
