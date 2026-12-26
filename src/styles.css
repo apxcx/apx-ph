@@ -2572,3 +2572,34 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .opportunity-card.is-clickable:hover { border-color: #cfd5d8; }
 .opportunity-card.is-clickable:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .opportunity-title-button:hover h2 { color: #8e5c54; }
+
+/* Boxy feed cards on desktop and tablet, matching the mobile reference layout. */
+.mobile-card-author { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.mobile-card-author .opp-avatar--large { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 0; object-fit: cover; }
+.mobile-card-author strong { min-width: 0; overflow: hidden; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -.03em; text-overflow: ellipsis; white-space: nowrap; }
+.mobile-card-meta { display: grid; gap: 4px; margin-top: 10px; padding-top: 12px; border-top: 1px solid #e7e8e8; color: var(--muted-2); font-size: 14px; }
+.mobile-card-meta strong { color: var(--ink); font-weight: 600; }
+.mobile-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e7e8e8; }
+.mobile-card-footer > div { display: grid; min-width: 0; }
+.mobile-card-footer strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 23px; line-height: 1; letter-spacing: -.055em; }
+.mobile-card-footer button { flex: 0 0 auto; min-height: 48px; padding: 0 26px; border: 0; border-radius: 0; color: white; background: var(--ink); font-size: 15px; font-weight: 600; }
+.mobile-card-footer button:hover { background: #34363a; }
+.opportunity-card { margin-bottom: 14px; padding: 24px 26px 20px; border: 1px solid #e2e3e4; border-radius: 0; background: var(--paper); box-shadow: 0 8px 24px rgba(24,25,27,.05); }
+.opportunity-card .opportunity-card-header,
+.opportunity-card .engagement-bar,
+.opportunity-card .post-actions { display: none; }
+.opportunity-card .opportunity-title-button { margin-top: 0; }
+.opportunity-card .opportunity-title-button h2 { font-size: 25px; line-height: 1.1; letter-spacing: -.055em; }
+.opportunity-card .opportunity-tags { gap: 6px; margin-top: 12px; }
+.opportunity-card .opportunity-category,
+.opportunity-card .opportunity-tag { padding: 5px 9px; border-radius: 0; font-size: 12px; background: #f0f1f1; }
+.opportunity-card .opportunity-category { color: #4f5356; }
+
+/* Square feed chrome to match the edgy card style. */
+.opp-sidebar, .sidebar-block, .feed-toolbar, .saved-mini-card, .sidebar-note, .saved-empty, .empty-feed,
+.opportunities-page .filter-item, .opportunities-page .feed-toolbar button { border-radius: 0; }
+
+@media (max-width: 620px) {
+  .mobile-card-author strong { font-size: 16px; }
+  .mobile-card-footer strong { font-size: 21px; }
+}
