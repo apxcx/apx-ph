@@ -2626,3 +2626,26 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .about-copy { margin-top: 16px; font-size: 15px; }
   .about-bottom { padding-top: 12px; }
 }
+
+/* Mobile profile: split photo panel, no connect button, stacked services and reviews. */
+@media (max-width: 620px) {
+  .profile-photo-card, .profile-photo-card img { height: 180px; min-height: 180px; }
+  .profile-photo-card img { width: 58%; object-position: 50% 35%; }
+  .profile-photo-card { display: flex; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .photo-overlay { display: none; }
+  .verified-orb { top: 0; right: 0; bottom: 0; left: 58%; width: auto; height: auto; display: flex; flex-direction: column; justify-content: center; gap: 6px; color: var(--ink); background: transparent; border-radius: 0; backdrop-filter: none; font-size: 12px; font-weight: 600; text-align: center; }
+  .verified-orb svg { width: 26px; height: 26px; padding: 5px; box-sizing: content-box; border-radius: 50%; background: #e4efe6; color: #557d5d; }
+  .verified-orb::after { content: 'Verified member'; color: var(--muted); font-size: 12px; font-weight: 500; }
+  .photo-actions, .profile-connect-button { display: none; }
+  .member-badge { bottom: 10px; left: 10px; }
+
+  .services-rail, .reviews-rail { display: grid; grid-template-columns: 1fr; gap: 10px; overflow: visible; scroll-snap-type: none; }
+  .rail-spacer { display: none; }
+  .service-card, .review-card { flex: none; width: 100%; scroll-snap-align: none; }
+  .service-card:hover { transform: none; }
+  .reviews-row { display: grid; gap: 10px; }
+  .reviews-rail { width: 100%; }
+  .show-all-button { width: 100%; flex: none; flex-direction: row; gap: 6px; padding: 12px 14px; border-radius: 0; }
+  .show-all-button span { writing-mode: horizontal-tb; transform: none; }
+  .section-actions .rail-controls { display: none; }
+}
