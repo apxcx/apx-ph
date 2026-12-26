@@ -17,8 +17,8 @@ export const opportunitySeed = [
     attachmentMeta: '12 required line items',
     likes: 48,
     comments: [
-      { author: 'Jon Bell', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80', text: 'This sounds like a lovely brief. Sending over a note.', time: '1h ago' },
-      { author: 'Karen', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80', text: 'The editorial direction is a great starting point.', time: '42m ago' }
+      { author: 'Jon Bell', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80', text: 'We can supply certified stock. Sending our quotation shortly.', time: '1h ago' },
+      { author: 'Karen', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80', text: 'Can you confirm the preferred glove sizes and monthly volume?', time: '42m ago' }
     ],
     timeline: 'Delivery within 30 days',
     scope: ['Supply nitrile examination gloves in assorted sizes', 'Provide surgical masks, gowns, caps, and shoe covers', 'Include sterile procedure packs with itemized packing lists'],
@@ -42,7 +42,7 @@ export const opportunitySeed = [
     attachmentMeta: '4 evaluation criteria',
     likes: 32,
     comments: [
-      { author: 'Sofia M.', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80', text: 'I like the focus on a quieter launch. Curious about the audience.', time: '3h ago' }
+      { author: 'Sofia M.', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80', text: 'Do you need probes included in the quote, or system only?', time: '3h ago' }
     ],
     timeline: 'Installation within 8 weeks',
     scope: ['Quote two portable ultrasound systems with probes', 'Provide delivery, installation, and user orientation', 'Outline warranty, calibration, and maintenance support'],
@@ -66,8 +66,8 @@ export const opportunitySeed = [
     attachmentMeta: '38 equipment records',
     likes: 67,
     comments: [
-      { author: 'Markus L.', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80', text: 'A good brief with the right amount of room to explore.', time: 'Yesterday' },
-      { author: 'Nina K.', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80', text: 'Would be happy to share a research referral.', time: 'Yesterday' }
+      { author: 'Markus L.', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80', text: 'Our team can cover all 38 units on a quarterly schedule.', time: 'Yesterday' },
+      { author: 'Nina K.', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80', text: 'Please confirm whether the asset register can be shared for inspection.', time: 'Yesterday' }
     ],
     timeline: '12-month service contract',
     scope: ['Complete baseline inspection and asset tagging', 'Perform quarterly preventive maintenance visits', 'Provide service reports and urgent response coverage'],
@@ -165,7 +165,7 @@ function CommentThread({ post, draft, setDraft, onSubmit, currentAvatar }) {
         ))}
       </div>
       <form className="comment-form" onSubmit={(event) => { event.preventDefault(); onSubmit(); }}>
-        <div className="comment-form-input"><UserAvatar user={{ name: 'You', image: currentAvatar }} size="small" /><input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Add a thoughtful comment…" aria-label="Comment text" /></div>
+        <div className="comment-form-input"><UserAvatar user={{ name: 'You', image: currentAvatar }} size="small" /><input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Ask a question or leave a note…" aria-label="Comment text" /></div>
         <button className="comment-submit" type="submit" aria-label="Post comment"><Icon name="send" size={15} /></button>
       </form>
     </div>
@@ -203,16 +203,16 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments
   return (
     <div className="detail-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside className="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <div className="detail-topbar"><span className="detail-kicker">Opportunity detail</span><div className="detail-topbar-actions"><a className="detail-open-window" href={`/opportunities/${post.id}`} target="_blank" rel="noopener noreferrer">Open job in a new window <Icon name="external" size={13} /></a><button className="drawer-close" type="button" onClick={onClose} aria-label="Close opportunity details"><Icon name="close" size={19} /></button></div></div>
+        <div className="detail-topbar"><span className="detail-kicker">Quote request</span><div className="detail-topbar-actions"><a className="detail-open-window" href={`/opportunities/${post.id}`} target="_blank" rel="noopener noreferrer">Open request in a new window <Icon name="external" size={13} /></a><button className="drawer-close" type="button" onClick={onClose} aria-label="Close opportunity details"><Icon name="close" size={19} /></button></div></div>
         <div className="detail-scroll">
           <div className="detail-client"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.client} <i>·</i> {post.clientMeta.split('·')[0]}</span></div><span className="client-verified"><Icon name="check" size={12} /> Member</span></div>
           <h2 id="detail-title">{post.title}</h2>
           <div className="detail-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
-          <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Community feed</small></div></div>
-          <div className="detail-section"><span className="detail-section-label">About the opportunity</span><p>{post.description} This is placeholder copy for a fuller client brief so the detail view can be evaluated as an Upwork-style listing.</p></div>
-          <div className="detail-section"><span className="detail-section-label">Scope of work</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></div>
-          <div className="detail-section"><span className="detail-section-label">Skills and experience</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></div>
-          <div className="detail-actions"><button className={`detail-action ${post.liked ? 'is-liked' : ''}`} type="button" onClick={() => onLike(post.id)}><Icon name="heart" size={17} /> {post.liked ? 'Liked' : 'Like'} <span>{post.likes}</span></button><button className={`detail-action ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button><button className={`detail-action ${commentsOpen ? 'is-commenting' : ''}`} type="button" onClick={() => onToggleComments(post.id)}><Icon name="comment" size={17} /> Comment</button></div>
+          <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Public feed</small></div></div>
+          <div className="detail-section"><span className="detail-section-label">About this request</span><p>{post.description}</p></div>
+          <div className="detail-section"><span className="detail-section-label">Items and scope</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></div>
+          <div className="detail-section"><span className="detail-section-label">Supplier requirements</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></div>
+          <div className="detail-actions"><button className={`detail-action ${post.liked ? 'is-liked' : ''}`} type="button" onClick={() => onLike(post.id)}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'} <span>{post.likes}</span></button><button className={`detail-action ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button><button className={`detail-action ${commentsOpen ? 'is-commenting' : ''}`} type="button" onClick={() => onToggleComments(post.id)}><Icon name="comment" size={17} /> Comment</button></div>
           {commentsOpen && <CommentThread post={post} draft={draft} setDraft={setDraft} onSubmit={onSubmitComment} currentAvatar={currentAvatar} />}
           <BidAction loggedIn={loggedIn} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} />
           <p className="detail-disclaimer">This interaction is a frontend prototype. No bid is sent and no account data is stored.</p>
@@ -232,22 +232,22 @@ export function OpportunityFullPage({ opportunityId, user }) {
     <AppFrame current="home">
       <div className="site-shell full-opportunity-page" id="top">
         <main className="container full-opportunity-main">
-          <div className="full-detail-topbar"><a href="/opportunities">← Back to opportunities</a><span>Opportunity detail</span></div>
+          <div className="full-detail-topbar"><a href="/opportunities">← Back to opportunities</a><span>Quote request</span></div>
           <article className="full-detail-card">
             <div className="full-detail-client"><div className="detail-client"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.client} <i>·</i> {post.clientMeta.split('·')[0]}</span></div></div><span className="client-verified"><Icon name="check" size={12} /> Member</span></div>
             <h1>{post.title}</h1>
             <div className="detail-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
-            <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Community feed</small></div></div>
+            <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Public feed</small></div></div>
             <div className="full-detail-grid">
               <div>
-                <section className="detail-section"><span className="detail-section-label">About the opportunity</span><p>{post.description} This is placeholder copy for a fuller client brief so the detail view can be evaluated as an Upwork-style listing.</p></section>
-                <section className="detail-section"><span className="detail-section-label">Scope of work</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></section>
-                <section className="detail-section"><span className="detail-section-label">Skills and experience</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></section>
-                <section className="detail-section"><span className="detail-section-label">Reference attachment</span><div className="full-detail-attachment"><img src={post.image} alt="Placeholder opportunity reference" /><div><strong>{post.attachmentLabel}</strong><span>{post.attachmentMeta}</span></div></div></section>
+                <section className="detail-section"><span className="detail-section-label">About this request</span><p>{post.description}</p></section>
+                <section className="detail-section"><span className="detail-section-label">Items and scope</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></section>
+                <section className="detail-section"><span className="detail-section-label">Supplier requirements</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></section>
+                <section className="detail-section"><span className="detail-section-label">Attached brief</span><div className="full-detail-attachment"><img src={post.image} alt="Placeholder procurement brief" /><div><strong>{post.attachmentLabel}</strong><span>{post.attachmentMeta}</span></div></div></section>
               </div>
-              <aside className="full-detail-side"><div className="full-detail-side-card"><span className="detail-section-label">About the client</span><strong>{post.client}</strong><p>{post.clientMeta}</p><span className="client-status"><i /> Active community member</span></div><div className="full-detail-side-card"><span className="detail-section-label">Community activity</span><div className="full-detail-comments">{post.comments.length ? post.comments.map((comment) => <div key={comment.author}><strong>{comment.author}</strong><span>{comment.text}</span><small>{comment.time}</small></div>) : <p>No comments yet. Be the first to respond.</p>}</div></div></aside>
+              <aside className="full-detail-side"><div className="full-detail-side-card"><span className="detail-section-label">About the requester</span><strong>{post.client}</strong><p>{post.clientMeta}</p><span className="client-status"><i /> Verified requester</span></div><div className="full-detail-side-card"><span className="detail-section-label">Bids and questions</span><div className="full-detail-comments">{post.comments.length ? post.comments.map((comment) => <div key={comment.author}><strong>{comment.author}</strong><span>{comment.text}</span><small>{comment.time}</small></div>) : <p>No bids yet. Be the first to respond.</p>}</div></div></aside>
             </div>
-            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save opportunity'}</button><BidAction loggedIn={loggedIn} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} /></div>
+            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save request'}</button><BidAction loggedIn={loggedIn} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} /></div>
           </article>
         </main>
       </div>
