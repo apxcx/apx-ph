@@ -67,7 +67,7 @@ export default function LoginPage({ onSuccess }) {
 
       <section className="login-panel" aria-label="Sign in to APX.ph">
         <div className="login-card">
-          <div className="login-card-top"><span className="section-kicker">Welcome back</span><span className="login-index">01 / 01</span></div>
+          <div className="login-card-top"><a className="login-home-link" href="/" onClick={(event) => { event.preventDefault(); navigate('/'); }}>← View opportunities</a><span className="login-index">01 / 01</span></div>
           <h2>Sign in to<br /><em>APX.ph</em></h2>
           <p className="login-intro">Enter your details to continue to your community workspace.</p>
           <form className="login-form" onSubmit={handleSubmit}>

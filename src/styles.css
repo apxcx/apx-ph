@@ -2497,3 +2497,24 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 @media (max-width: 620px) {
   .profile-utility-button { display: inline-flex; }
 }
+
+/* Public Opportunities landing page. */
+.public-feed-header { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 72px; padding: 0 clamp(20px, 5vw, 72px); border-bottom: 1px solid var(--line); background: rgba(248,249,250,.94); backdrop-filter: blur(14px); }
+.public-feed-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.public-feed-brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.public-feed-brand > span { font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif); font-size: 20px; font-weight: 700; letter-spacing: -.06em; }
+.public-feed-brand > span span { font-size: .65em; font-weight: 500; }
+.public-feed-login { display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); background: var(--paper); font-size: 14px; font-weight: 600; text-decoration: none; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
+.public-feed-login:hover { color: var(--paper); background: var(--ink); transform: translateY(-1px); }
+.public-feed-mode .opp-right-rail { display: none; }
+.public-feed-mode .opportunities-layout { display: block; width: min(860px, calc(100% - 48px)); }
+.public-feed-mode .opportunity-feed { width: 100%; }
+.login-home-link { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 180ms ease; }
+.login-home-link:hover { color: var(--ink); }
+@media (max-width: 620px) {
+  .public-feed-header { min-height: 62px; padding-inline: 16px; }
+  .public-feed-brand img { width: 31px; height: 31px; }
+  .public-feed-brand > span { font-size: 18px; }
+  .public-feed-login { padding: 8px 12px; font-size: 12px; }
+  .public-feed-mode .opportunities-layout { width: calc(100% - 32px); }
+}

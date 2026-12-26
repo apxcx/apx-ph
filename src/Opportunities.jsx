@@ -292,7 +292,7 @@ export function CreateOpportunityPage({ user }) {
   );
 }
 
-export default function Opportunities({ user }) {
+export default function Opportunities({ user, publicView = false }) {
   const [posts, setPosts] = useState(() => [...storedOpportunities(), ...opportunitySeed].map((post) => ({ ...post, liked: false, bookmarked: false })));
   const [activeCategory, setActiveCategory] = useState('All opportunities');
   const [savedOnly, setSavedOnly] = useState(false);
@@ -317,9 +317,8 @@ export default function Opportunities({ user }) {
     setDraft('');
   };
 
-  return (
-    <AppFrame current="home">
-      <div className="site-shell" id="top">
+  const feedContent = (
+      <div className={`site-shell ${publicView ? 'public-feed-mode' : ''}`} id="top">
       <main className="opportunities-page" id="feed">
         <div className="container opportunities-layout">
           <section className="opportunity-feed" aria-label="Opportunities feed">
@@ -335,6 +334,8 @@ export default function Opportunities({ user }) {
       </main>
       <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} currentAvatar={currentAvatar} />
       </div>
-    </AppFrame>
   );
+
+  if (publicView) return <><header className="public-feed-header"><a className="public-feed-brand" href="/" onClick={(event) => { event.preventDefault(); navigate('/'); }}><img src="/apx-logo.jpg" alt="APX.ph logo" /><span>APX<span>.ph</span></span></a><a className="public-feed-login" href="/login" onClick={(event) => { event.preventDefault(); navigate('/login'); }}>Log in <Icon name="arrowRight" size={15} /></a></header>{feedContent}</>;
+  return <AppFrame current="home">{feedContent}</AppFrame>;
 }
