@@ -191,10 +191,11 @@ const dockItems = [
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' }
 ];
 
-function MobileDock({ current }) {
+function MobileDock({ current, isAuthenticated }) {
+  const visibleItems = isAuthenticated ? dockItems : [{ key: 'home', label: 'Home', icon: 'home', path: '/opportunities' }, { key: 'login', label: 'Login', icon: 'login', path: '/login' }];
   return (
     <nav className="mobile-dock" aria-label="Primary navigation">
-      {dockItems.map((item) => (
+      {visibleItems.map((item) => (
         <button key={item.key} type="button" className={`mobile-dock-item ${current === item.key ? 'is-active' : ''}`} onClick={() => navigate(item.path)} aria-current={current === item.key ? 'page' : undefined} aria-label={item.label}>
           <Icon name={item.icon} size={20} />
           <span>{item.label}</span>
@@ -206,8 +207,14 @@ function MobileDock({ current }) {
 
 export function AppFrame({ current, children }) {
   const [collapsed, setCollapsed] = useState(() => window.localStorage.getItem('apx-rail-collapsed') === 'true');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    supabase?.auth.getSession().then(({ data }) => { if (mounted) setIsAuthenticated(Boolean(data.session)); });
+    return () => { mounted = false; };
+  }, []);
   const toggle = () => setCollapsed((value) => { const next = !value; window.localStorage.setItem('apx-rail-collapsed', String(next)); return next; });
-  return <div className={`app-frame ${collapsed ? 'is-rail-collapsed' : ''}`}><AppRail current={current} collapsed={collapsed} onToggle={toggle} /><div className="app-content">{children}</div><MobileDock current={current} /></div>;
+  return <div className={`app-frame ${collapsed ? 'is-rail-collapsed' : ''}`}><AppRail current={current} collapsed={collapsed} onToggle={toggle} /><div className="app-content">{children}</div><MobileDock current={current} isAuthenticated={isAuthenticated} /></div>;
 }
 
 export function CompactFooter() {
