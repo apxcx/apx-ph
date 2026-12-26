@@ -171,6 +171,11 @@ function CommentThread({ post, draft, setDraft, onSubmit, currentAvatar }) {
 function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
   return (
     <article className="opportunity-card">
+      <div className="mobile-card-top">
+        <UserAvatar user={post.author} size="large" />
+        <button className={`mobile-saved-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)} aria-label={post.bookmarked ? 'Remove bookmark' : 'Save opportunity'}><span>{post.bookmarked ? 'Saved' : 'Save'}</span><Icon name="bookmark" size={18} /></button>
+      </div>
+      <div className="mobile-card-author"><strong>{post.author.name}</strong><span>{post.posted}</span></div>
       <div className="opportunity-card-header">
         <div className="opportunity-author"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.author.role} <i>·</i> {post.posted}</span></div></div>
         <div className="opportunity-budget opportunity-budget--header"><strong>{post.budget}</strong><span>Negotiable</span></div>
@@ -180,6 +185,7 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
       <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
       <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
+      <div className="mobile-card-footer"><div><strong>{post.budget}</strong><span>{post.client}</span></div><button type="button" onClick={() => onOpenDetails(post)}>Apply now</button></div>
     </article>
   );
 }
