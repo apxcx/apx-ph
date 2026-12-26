@@ -2542,3 +2542,27 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .public-feed-login { padding: 8px 12px; font-size: 12px; }
   .public-feed-mode .opportunities-layout { width: calc(100% - 32px); }
 }
+
+/* Full post page and detail drawer: boxy, edgy surfaces with no corner radius. */
+.full-detail-card,
+.full-detail-side-card,
+.full-detail-attachment,
+.full-detail-attachment img,
+.detail-metrics > div,
+.scope-list li > span,
+.detail-skill-list span,
+.detail-action,
+.apply-button,
+.proposal-form,
+.proposal-form textarea,
+.opportunity-tag,
+.opportunity-category,
+.full-opportunity-page .opp-avatar,
+.detail-drawer .opp-avatar,
+.full-opportunity-page .client-verified,
+.detail-drawer .client-verified { border-radius: 0; }
+.full-detail-card { border-color: #e2e3e4; box-shadow: 0 8px 24px rgba(24,25,27,.05); }
+.full-detail-side-card, .full-detail-attachment, .detail-metrics > div { background: #fafafa; }
+.apply-button:hover { transform: none; }
+.apply-button--login { border: 1px solid var(--ink); color: var(--ink); background: var(--paper); }
+.apply-button--login:hover { color: var(--paper); background: var(--ink); }

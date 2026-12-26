@@ -107,7 +107,7 @@ function Router() {
       if (!mounted) return;
       setAuthenticated(Boolean(session));
       setUser(session?.user || null);
-      const publicPath = window.location.pathname === '/' || window.location.pathname === '/opportunities';
+      const publicPath = window.location.pathname === '/' || window.location.pathname.startsWith('/opportunities');
       if (!session && window.location.pathname !== '/login' && !publicPath) {
         window.history.replaceState({}, '', '/login');
         setPath('/login');
@@ -144,6 +144,7 @@ function Router() {
   if (path === '/forgot-password') return <ForgotPasswordPage />;
   if (path === '/reset-password') return <ResetPasswordPage />;
 
+  if (!authenticated && path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
   if (!authenticated && (path === '/' || path === '/opportunities')) return <Opportunities publicView />;
   if (!authenticated) return <LoginPage onSuccess={continueAfterAuth} />;
   if (path === '/profile/edit') return <OnboardingPage user={user} editing onCancel={() => { window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} onComplete={async () => { const { data: { session } } = await supabase.auth.getSession(); setUser(session?.user || user); window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} />;
@@ -164,7 +165,7 @@ function Router() {
   if (path.startsWith('/notifications')) return <NotificationsPage />;
   if (path.startsWith('/help')) return <HelpPage />;
   if (path === '/opportunities/new') return <CreateOpportunityPage user={user} />;
-  if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
+  if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} user={user} />;
   if (path.startsWith('/profile/')) return <MemberProfilePage user={user} memberId={path.split('/')[2]} />;
   if (path.startsWith('/profile')) return <App user={user} />;
   return path === '/' ? <Opportunities publicView={false} user={user} /> : <Opportunities user={user} />;

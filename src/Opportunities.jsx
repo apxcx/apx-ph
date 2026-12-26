@@ -191,7 +191,13 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
   );
 }
 
-function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments, commentsOpen, draft, setDraft, onSubmitComment, currentAvatar }) {
+function BidAction({ loggedIn, proposalOpen, setProposalOpen }) {
+  if (!loggedIn) return <button className="apply-button apply-button--login" type="button" onClick={() => navigate('/login')}>Log in to Bid <Icon name="arrowRight" size={16} /></button>;
+  if (!proposalOpen) return <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Bid <Icon name="arrowRight" size={16} /></button>;
+  return <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); setProposalOpen(false); }}><div className="proposal-heading"><span>Mock bid</span><span>Local only</span></div><textarea rows="5" placeholder="Write a short introduction and outline your quote, delivery terms, and lead time…" /><button className="apply-button" type="submit">Submit bid <Icon name="send" size={15} /></button></form>;
+}
+
+function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments, commentsOpen, draft, setDraft, onSubmitComment, currentAvatar, loggedIn = true }) {
   const [proposalOpen, setProposalOpen] = useState(false);
   if (!post) return null;
   return (
@@ -208,16 +214,17 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments
           <div className="detail-section"><span className="detail-section-label">Skills and experience</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></div>
           <div className="detail-actions"><button className={`detail-action ${post.liked ? 'is-liked' : ''}`} type="button" onClick={() => onLike(post.id)}><Icon name="heart" size={17} /> {post.liked ? 'Liked' : 'Like'} <span>{post.likes}</span></button><button className={`detail-action ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button><button className={`detail-action ${commentsOpen ? 'is-commenting' : ''}`} type="button" onClick={() => onToggleComments(post.id)}><Icon name="comment" size={17} /> Comment</button></div>
           {commentsOpen && <CommentThread post={post} draft={draft} setDraft={setDraft} onSubmit={onSubmitComment} currentAvatar={currentAvatar} />}
-          {!proposalOpen ? <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Apply / Submit proposal <Icon name="arrowRight" size={16} /></button> : <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); setProposalOpen(false); }}><div className="proposal-heading"><span>Mock proposal</span><span>Local only</span></div><textarea rows="5" placeholder="Write a short introduction and outline how you could help…" /><button className="apply-button" type="submit">Send proposal <Icon name="send" size={15} /></button></form>}
-          <p className="detail-disclaimer">This interaction is a frontend prototype. No proposal is sent and no account data is stored.</p>
+          <BidAction loggedIn={loggedIn} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} />
+          <p className="detail-disclaimer">This interaction is a frontend prototype. No bid is sent and no account data is stored.</p>
         </div>
       </aside>
     </div>
   );
 }
 
-export function OpportunityFullPage({ opportunityId }) {
+export function OpportunityFullPage({ opportunityId, user }) {
   const post = opportunitySeed.find((item) => item.id === opportunityId) || opportunitySeed[0];
+  const loggedIn = Boolean(user);
   const [saved, setSaved] = useState(false);
   const [proposalOpen, setProposalOpen] = useState(false);
 
@@ -240,7 +247,7 @@ export function OpportunityFullPage({ opportunityId }) {
               </div>
               <aside className="full-detail-side"><div className="full-detail-side-card"><span className="detail-section-label">About the client</span><strong>{post.client}</strong><p>{post.clientMeta}</p><span className="client-status"><i /> Active community member</span></div><div className="full-detail-side-card"><span className="detail-section-label">Community activity</span><div className="full-detail-comments">{post.comments.length ? post.comments.map((comment) => <div key={comment.author}><strong>{comment.author}</strong><span>{comment.text}</span><small>{comment.time}</small></div>) : <p>No comments yet. Be the first to respond.</p>}</div></div></aside>
             </div>
-            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save opportunity'}</button>{!proposalOpen ? <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Apply / Submit proposal <Icon name="arrowRight" size={16} /></button> : <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); setProposalOpen(false); }}><div className="proposal-heading"><span>Mock proposal</span><span>Local only</span></div><textarea rows="5" placeholder="Write a short introduction and outline how you could help…" /><button className="apply-button" type="submit">Send proposal <Icon name="send" size={15} /></button></form>}</div>
+            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save opportunity'}</button><BidAction loggedIn={loggedIn} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} /></div>
           </article>
         </main>
       </div>
@@ -338,7 +345,7 @@ export default function Opportunities({ user, publicView = false }) {
           </div>
         </div>
       </main>
-      <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} currentAvatar={currentAvatar} />
+      <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} currentAvatar={currentAvatar} loggedIn={Boolean(user)} />
       </div>
   );
 
