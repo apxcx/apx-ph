@@ -183,10 +183,8 @@ export function AppRail({ current, collapsed, onToggle }) {
 }
 
 const dockItems = [
-  { key: 'network', label: 'Network', icon: 'network', path: '/network' },
-  { key: 'companies', label: 'Companies', icon: 'building', path: '/network/companies' },
-  { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'profile', label: 'Profile', icon: 'people', path: '/profile' },
+  { key: 'home', label: 'Home', icon: 'home', path: '/opportunities' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' }
 ];
