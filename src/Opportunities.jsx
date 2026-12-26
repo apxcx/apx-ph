@@ -186,7 +186,7 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
       <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
       <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={() => onLike(post.id)} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
-      <div className="mobile-card-footer"><div><strong>{post.budget}</strong></div><button type="button" onClick={() => onOpenDetails(post)}>Bid</button></div>
+      <div className="mobile-card-footer"><div><strong>{post.budget}</strong></div><button type="button" onClick={() => onOpenDetails(post)}>View</button></div>
     </article>
   );
 }
