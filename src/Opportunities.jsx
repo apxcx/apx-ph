@@ -134,6 +134,103 @@ function FilterSidebar({ activeCategory, setActiveCategory, savedOnly, setSavedO
   );
 }
 
+const budgetRanges = [
+  { id: 'any', label: 'Any budget', test: () => true },
+  { id: 'lt300', label: 'Under ₱300,000', test: (value) => value < 300000 },
+  { id: '300-600', label: '₱300,000 – ₱600,000', test: (value) => value >= 300000 && value < 600000 },
+  { id: '600-1m', label: '₱600,000 – ₱1,000,000', test: (value) => value >= 600000 && value < 1000000 },
+  { id: 'gt1m', label: '₱1,000,000 and above', test: (value) => value >= 1000000 }
+];
+
+export const emptyListFilters = { q: '', budget: 'any', location: 'all' };
+
+const budgetValue = (post) => {
+  const match = String(post.budget || '').match(/\d[\d,.]*/);
+  return match ? Number(match[0].replace(/[^\d]/g, '')) : 0;
+};
+
+const postCity = (post) => String(post.location || 'Philippines').split(',')[0].trim();
+
+export function applyListFilters(posts, filters) {
+  const query = filters.q.trim().toLowerCase();
+  const range = budgetRanges.find((item) => item.id === filters.budget) || budgetRanges[0];
+  return posts.filter((post) => {
+    if (filters.location !== 'all' && postCity(post) !== filters.location) return false;
+    if (!range.test(budgetValue(post))) return false;
+    if (query) {
+      const haystack = [post.title, post.category, post.client, post.author?.name, post.location, post.description].join(' ').toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
+    return true;
+  });
+}
+
+function ListFilterPanel({ posts, filters, setFilters, activeCategory, setActiveCategory, savedOnly, setSavedOnly, onClear, open, onToggle }) {
+  const locations = useMemo(() => {
+    const map = new Map();
+    posts.forEach((post) => { const city = postCity(post); map.set(city, (map.get(city) || 0) + 1); });
+    return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [posts]);
+  const categoryCount = (category) => posts.filter((post) => category === 'All opportunities' || post.category === category).length;
+
+  return (
+    <section className={`list-filters ${open ? 'is-open' : ''}`} aria-label="Search and filter quote requests">
+      <div className="list-filters-head">
+        <strong>Search &amp; filter</strong>
+        <div className="list-filters-head-actions">
+          <button type="button" className="list-filters-clear" onClick={onClear}>Reset</button>
+          <button type="button" className="list-filters-toggle" aria-expanded={open} onClick={onToggle}>{open ? 'Hide filters' : 'Show filters'}</button>
+        </div>
+      </div>
+      <div className="list-filters-body">
+        <div className="list-filter-block">
+          <label className="list-filter-label" htmlFor="opp-search">Search</label>
+          <div className="list-filter-search">
+            <Icon name="search" size={15} />
+            <input id="opp-search" type="search" value={filters.q} placeholder="Title, company, or item…" onChange={(event) => setFilters((current) => ({ ...current, q: event.target.value }))} />
+          </div>
+        </div>
+
+        <div className="list-filter-block">
+          <span className="list-filter-label">Budget range</span>
+          {budgetRanges.map((range) => (
+            <label className="list-filter-option" key={range.id}>
+              <input type="radio" name="opp-budget" value={range.id} checked={filters.budget === range.id} onChange={() => setFilters((current) => ({ ...current, budget: range.id }))} />
+              <span>{range.label}</span>
+            </label>
+          ))}
+        </div>
+
+        <div className="list-filter-block">
+          <label className="list-filter-label" htmlFor="opp-location">Location</label>
+          <select id="opp-location" className="list-filter-select" value={filters.location} onChange={(event) => setFilters((current) => ({ ...current, location: event.target.value }))}>
+            <option value="all">All locations</option>
+            {locations.map(([city, count]) => <option key={city} value={city}>{city} ({count})</option>)}
+          </select>
+        </div>
+
+        <div className="list-filter-block">
+          <span className="list-filter-label">Category</span>
+          <div className="list-filter-chips" role="radiogroup" aria-label="Category">
+            {categories.map((category) => (
+              <button key={category} type="button" role="radio" aria-checked={activeCategory === category && !savedOnly} className={activeCategory === category && !savedOnly ? 'is-active' : ''} onClick={() => { setActiveCategory(category); setSavedOnly(false); }}>
+                {category === 'All opportunities' ? 'All' : category} <em>{categoryCount(category)}</em>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="list-filter-block">
+          <label className="list-filter-option">
+            <input type="checkbox" checked={savedOnly} onChange={() => setSavedOnly(!savedOnly)} />
+            <span>Saved only</span>
+          </label>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function SavedSidebar({ posts, onSelect }) {
   const savedPosts = posts.filter((post) => post.bookmarked);
   return (
@@ -311,6 +408,8 @@ export default function Opportunities({ user, publicView = false }) {
   const [posts, setPosts] = useState(() => [...storedOpportunities(), ...opportunitySeed].map((post) => ({ ...post, liked: false, bookmarked: false })));
   const [activeCategory, setActiveCategory] = useState('All opportunities');
   const [savedOnly, setSavedOnly] = useState(false);
+  const [listFilters, setListFilters] = useState(emptyListFilters);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [commentsOpen, setCommentsOpen] = useState(null);
   const [draft, setDraft] = useState('');
   const [selectedPostId, setSelectedPostId] = useState(null);
@@ -318,10 +417,14 @@ export default function Opportunities({ user, publicView = false }) {
   const setViewMode = (mode) => { window.localStorage.setItem('apx-feed-view', mode); setViewModeState(mode); };
   const currentAvatar = user?.user_metadata?.avatar_url || fallbackUserAvatar;
 
-  const visiblePosts = useMemo(() => posts.filter((post) => {
+  const visiblePosts = useMemo(() => applyListFilters(posts.filter((post) => {
     if (savedOnly) return post.bookmarked;
     return activeCategory === 'All opportunities' || post.category === activeCategory;
-  }), [posts, activeCategory, savedOnly]);
+  }), listFilters), [posts, activeCategory, savedOnly, listFilters]);
+
+  const listFilterActive = Boolean(listFilters.q.trim()) || listFilters.budget !== 'any' || listFilters.location !== 'all';
+  const anyFilterActive = listFilterActive || savedOnly || activeCategory !== 'All opportunities';
+  const clearAllFilters = () => { setActiveCategory('All opportunities'); setSavedOnly(false); setListFilters(emptyListFilters); };
 
   const selectedPost = posts.find((post) => post.id === selectedPostId) || null;
   const updatePost = (id, updater) => setPosts((current) => current.map((post) => post.id === id ? updater(post) : post));
@@ -339,12 +442,16 @@ export default function Opportunities({ user, publicView = false }) {
       <main className="opportunities-page" id="feed">
         <div className="container opportunities-layout">
           <section className={`opportunity-feed feed-view--${viewMode}`} aria-label="Opportunities feed">
-            <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><div className="feed-toolbar-actions"><button type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}>Clear filters ↗</button><div className="view-toggle" role="group" aria-label="Feed layout"><button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')} title="List view"><Icon name="listView" size={15} /> <span>List</span></button><button type="button" className={viewMode === 'cards' ? 'is-active' : ''} aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')} title="Cards view"><Icon name="gridView" size={15} /> <span>Cards</span></button></div></div></div>
-            {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>No saved opportunities yet</h2><p>Use the bookmark control on any post to keep it close.</p><button type="button" onClick={() => setSavedOnly(false)}>Browse all opportunities</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
+            <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><div className="feed-toolbar-actions">{viewMode === 'list' && <button type="button" className={`list-filter-trigger ${filtersOpen ? 'is-open' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}><Icon name="filter" size={15} /> Filters</button>}<button type="button" className="feed-clear-filters" hidden={!anyFilterActive} onClick={clearAllFilters}>Clear filters ↗</button><div className="view-toggle" role="group" aria-label="Feed layout"><button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')} title="List view"><Icon name="listView" size={15} /> <span>List</span></button><button type="button" className={viewMode === 'cards' ? 'is-active' : ''} aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')} title="Cards view"><Icon name="gridView" size={15} /> <span>Cards</span></button></div></div></div>
+            {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>{savedOnly ? 'No saved opportunities yet' : anyFilterActive ? 'No quote requests match' : 'No quote requests yet'}</h2><p>{savedOnly ? 'Use the bookmark control on any post to keep it close.' : anyFilterActive ? 'Try a wider budget range, another location, or a different search.' : 'New quote requests will appear here.'}</p><button type="button" onClick={clearAllFilters}>{savedOnly ? 'Browse all opportunities' : anyFilterActive ? 'Clear filters' : 'Refresh'}</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> All posts, users, and interactions are placeholder content for prototype review.</div>
           </section>
           <div className="opp-right-rail">
-            <FilterSidebar activeCategory={activeCategory} setActiveCategory={setActiveCategory} savedOnly={savedOnly} setSavedOnly={setSavedOnly} posts={posts} />
+            {viewMode === 'list' ? (
+              <ListFilterPanel posts={posts} filters={listFilters} setFilters={setListFilters} activeCategory={activeCategory} setActiveCategory={setActiveCategory} savedOnly={savedOnly} setSavedOnly={setSavedOnly} onClear={clearAllFilters} open={filtersOpen} onToggle={() => setFiltersOpen((value) => !value)} />
+            ) : (
+              <FilterSidebar activeCategory={activeCategory} setActiveCategory={setActiveCategory} savedOnly={savedOnly} setSavedOnly={setSavedOnly} posts={posts} />
+            )}
             <SavedSidebar posts={posts} onSelect={(post) => setSelectedPostId(post.id)} />
           </div>
         </div>
