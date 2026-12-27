@@ -134,15 +134,13 @@ function FilterSidebar({ activeCategory, setActiveCategory, savedOnly, setSavedO
   );
 }
 
-const budgetRanges = [
-  { id: 'any', label: 'Any budget', test: () => true },
-  { id: 'lt300', label: 'Under ₱300,000', test: (value) => value < 300000 },
-  { id: '300-600', label: '₱300,000 – ₱600,000', test: (value) => value >= 300000 && value < 600000 },
-  { id: '600-1m', label: '₱600,000 – ₱1,000,000', test: (value) => value >= 600000 && value < 1000000 },
-  { id: 'gt1m', label: '₱1,000,000 and above', test: (value) => value >= 1000000 }
-];
+const BUDGET_MAX = 1500000;
+const BUDGET_STEP = 50000;
+const BUDGET_MIN = 100000;
 
-export const emptyListFilters = { q: '', budget: 'any', location: 'all' };
+export const emptyListFilters = { q: '', budget: BUDGET_MAX, location: 'all' };
+
+const formatPeso = (value) => `₱${Number(value).toLocaleString('en-PH')}`;
 
 const budgetValue = (post) => {
   const match = String(post.budget || '').match(/\d[\d,.]*/);
@@ -153,10 +151,9 @@ const postCity = (post) => String(post.location || 'Philippines').split(',')[0].
 
 export function applyListFilters(posts, filters) {
   const query = filters.q.trim().toLowerCase();
-  const range = budgetRanges.find((item) => item.id === filters.budget) || budgetRanges[0];
   return posts.filter((post) => {
     if (filters.location !== 'all' && postCity(post) !== filters.location) return false;
-    if (!range.test(budgetValue(post))) return false;
+    if (filters.budget < BUDGET_MAX && budgetValue(post) > filters.budget) return false;
     if (query) {
       const haystack = [post.title, post.category, post.client, post.author?.name, post.location, post.description].join(' ').toLowerCase();
       if (!haystack.includes(query)) return false;
@@ -192,13 +189,23 @@ function ListFilterPanel({ posts, filters, setFilters, activeCategory, setActive
         </div>
 
         <div className="list-filter-block">
-          <span className="list-filter-label">Budget range</span>
-          {budgetRanges.map((range) => (
-            <label className="list-filter-option" key={range.id}>
-              <input type="radio" name="opp-budget" value={range.id} checked={filters.budget === range.id} onChange={() => setFilters((current) => ({ ...current, budget: range.id }))} />
-              <span>{range.label}</span>
-            </label>
-          ))}
+          <div className="list-filter-label-row">
+            <label className="list-filter-label" htmlFor="opp-budget">Budget</label>
+            <span className="list-filter-value">{filters.budget >= BUDGET_MAX ? 'Any budget' : `Up to ${formatPeso(filters.budget)}`}</span>
+          </div>
+          <input
+            id="opp-budget"
+            className="list-filter-range"
+            type="range"
+            min={BUDGET_MIN}
+            max={BUDGET_MAX}
+            step={BUDGET_STEP}
+            value={filters.budget}
+            aria-valuetext={filters.budget >= BUDGET_MAX ? 'Any budget' : `Up to ${formatPeso(filters.budget)}`}
+            style={{ '--fill': `${((filters.budget - BUDGET_MIN) / (BUDGET_MAX - BUDGET_MIN)) * 100}%` }}
+            onChange={(event) => setFilters((current) => ({ ...current, budget: Number(event.target.value) }))}
+          />
+          <div className="list-filter-range-scale"><span>{formatPeso(BUDGET_MIN)}</span><span>₱1.5M+</span></div>
         </div>
 
         <div className="list-filter-block">
@@ -210,14 +217,11 @@ function ListFilterPanel({ posts, filters, setFilters, activeCategory, setActive
         </div>
 
         <div className="list-filter-block">
-          <span className="list-filter-label">Category</span>
-          <div className="list-filter-chips" role="radiogroup" aria-label="Category">
-            {categories.map((category) => (
-              <button key={category} type="button" role="radio" aria-checked={activeCategory === category && !savedOnly} className={activeCategory === category && !savedOnly ? 'is-active' : ''} onClick={() => { setActiveCategory(category); setSavedOnly(false); }}>
-                {category === 'All opportunities' ? 'All' : category} <em>{categoryCount(category)}</em>
-              </button>
-            ))}
-          </div>
+          <label className="list-filter-label" htmlFor="opp-category">Category</label>
+          <select id="opp-category" className="list-filter-select" value={savedOnly ? '' : activeCategory} onChange={(event) => { setActiveCategory(event.target.value); setSavedOnly(false); }}>
+            {savedOnly && <option value="" disabled>Saved opportunities</option>}
+            {categories.map((category) => <option key={category} value={category}>{category === 'All opportunities' ? 'All categories' : category} ({categoryCount(category)})</option>)}
+          </select>
         </div>
 
         <div className="list-filter-block">
@@ -422,7 +426,7 @@ export default function Opportunities({ user, publicView = false }) {
     return activeCategory === 'All opportunities' || post.category === activeCategory;
   }), listFilters), [posts, activeCategory, savedOnly, listFilters]);
 
-  const listFilterActive = Boolean(listFilters.q.trim()) || listFilters.budget !== 'any' || listFilters.location !== 'all';
+  const listFilterActive = Boolean(listFilters.q.trim()) || listFilters.budget < BUDGET_MAX || listFilters.location !== 'all';
   const anyFilterActive = listFilterActive || savedOnly || activeCategory !== 'All opportunities';
   const clearAllFilters = () => { setActiveCategory('All opportunities'); setSavedOnly(false); setListFilters(emptyListFilters); };
 
