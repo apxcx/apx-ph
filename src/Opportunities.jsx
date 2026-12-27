@@ -97,10 +97,150 @@ export const opportunitySeed = [
     client: 'Luca Diagnostics',
     location: 'Davao City, Philippines',
     clientMeta: 'Member since 2025 · 1 procurement request posted'
+  },
+  {
+    id: 'op-05',
+    author: { name: 'Camille Reyes', role: 'Purchasing manager · Bayfront Grand Hotel', image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=120&q=80' },
+    title: 'Guest room linen and terry refresh',
+    category: 'Hospitality',
+    tags: ['Hospitality', 'Linen', 'Hotel supplies'],
+    budget: '₱780,000–950,000',
+    budgetType: 'Estimated procurement budget',
+    posted: '3h ago',
+    description: 'Bayfront Grand Hotel is requesting quotations for the replacement of bath towels, hand towels, bed sheets, pillowcases, and duvet covers across 180 guest rooms. Suppliers should indicate fabric weight, color-fastness, laundering durability, and delivery schedule.',
+    image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80',
+    attachmentLabel: 'Linen specification sheet',
+    attachmentMeta: '9 required line items',
+    likes: 41,
+    comments: [
+      { author: 'Renzo D.', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80', text: 'Can we send samples of our cotton-terry range for evaluation?', time: '2h ago' }
+    ],
+    timeline: 'First delivery within 45 days',
+    scope: ['Quote all linen items by room count and size', 'Provide sample swatches for approval', 'Include laundering and shrinkage test data'],
+    requirements: ['Hotel-grade fabric', 'Sample swatches', 'Delivery schedule', 'Replacement policy'],
+    client: 'Bayfront Grand Hotel',
+    location: 'Pasay City, Philippines',
+    clientMeta: 'Member since 2021 · 12 procurement requests posted'
+  },
+  {
+    id: 'op-06',
+    author: { name: 'Marco Villanueva', role: 'General manager · Coral Bay Resorts', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80' },
+    title: 'Event and banquet equipment for resort functions',
+    category: 'Hospitality',
+    tags: ['Hospitality', 'Events', 'Banquet equipment'],
+    budget: '₱520,000–680,000',
+    budgetType: 'Capital equipment budget',
+    posted: '6h ago',
+    description: 'Coral Bay Resorts is seeking quotations for banquet tables, stackable event chairs, chafing dishes, folding stages, and mobile bar units for weddings, conferences, and corporate functions. Vendors should propose models, finishes, warranty, and delivery to Bohol.',
+    image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80',
+    attachmentLabel: 'Equipment list',
+    attachmentMeta: '14 items across 3 venues',
+    likes: 28,
+    comments: [],
+    timeline: 'Delivery before the peak season',
+    scope: ['Quote each banquet item by quantity', 'Provide product photos and finishes', 'Outline delivery, assembly, and freight to Bohol'],
+    requirements: ['Commercial-grade build', 'Warranty terms', 'Assembly service', 'Delivery to Bohol'],
+    client: 'Coral Bay Resorts',
+    location: 'Tagbilaran City, Philippines',
+    clientMeta: 'Member since 2023 · 3 procurement requests posted'
+  },
+  {
+    id: 'op-07',
+    author: { name: 'Aisha Lim', role: 'Housekeeping director · Summit Suites Manila', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80' },
+    title: 'Housekeeping amenities and cleaning chemicals',
+    category: 'Hospitality',
+    tags: ['Hospitality', 'Housekeeping', 'Amenities'],
+    budget: '₱240,000–360,000',
+    budgetType: '6-month supply budget',
+    posted: 'Yesterday',
+    description: 'Summit Suites Manila is requesting quotations for guest amenities, including toiletries, slippers, hangers, and tissue, plus an eco-certified range of cleaning and sanitizing chemicals for a six-month supply cycle.',
+    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
+    attachmentLabel: 'Supply schedule',
+    attachmentMeta: '6-month replenishment',
+    likes: 19,
+    comments: [
+      { author: 'Grace T.', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80', text: 'Do you prefer branded or unbranded amenity packaging?', time: 'Yesterday' }
+    ],
+    timeline: 'Monthly deliveries for 6 months',
+    scope: ['Quote amenities by monthly quantity', 'Provide eco-certification for chemicals', 'Include safety data sheets for each product'],
+    requirements: ['Safety data sheets', 'Eco-certification', 'Consistent stock', 'VAT invoice'],
+    client: 'Summit Suites Manila',
+    location: 'Manila, Philippines',
+    clientMeta: 'Member since 2024 · 5 procurement requests posted'
+  },
+  {
+    id: 'op-08',
+    author: { name: 'Daniel Santos', role: 'Chef-owner · Ember & Grain Kitchen', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80' },
+    title: 'Commercial kitchen equipment for new restaurant',
+    category: 'Food & Beverage',
+    tags: ['Food & Beverage', 'Restaurant', 'Kitchen equipment'],
+    budget: '₱1,200,000–1,500,000',
+    budgetType: 'Startup equipment budget',
+    posted: '1h ago',
+    description: 'Ember & Grain Kitchen is opening its first 90-seat restaurant and is requesting quotations for ranges, convection ovens, walk-in chillers, stainless prep tables, hood systems, and dishwashing machines. Vendors should include installation and a service contract.',
+    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80',
+    attachmentLabel: 'Kitchen layout and equipment list',
+    attachmentMeta: '22 equipment items',
+    likes: 56,
+    comments: [
+      { author: 'Paolo R.', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80', text: 'We can bundle a one-year service contract with the kitchen package.', time: '40m ago' }
+    ],
+    timeline: 'Installation within 10 weeks',
+    scope: ['Quote equipment against the kitchen layout', 'Provide gas and electrical requirements', 'Include installation, commissioning, and training'],
+    requirements: ['DOLE-certified units', 'Installation service', '1-year warranty', 'Service contract'],
+    client: 'Ember & Grain Kitchen',
+    location: 'Quezon City, Philippines',
+    clientMeta: 'Member since 2025 · 1 procurement request posted'
+  },
+  {
+    id: 'op-09',
+    author: { name: 'Bea Navarro', role: 'Operations lead · Kape Collective Cafés', image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=120&q=80' },
+    title: 'Monthly coffee beans and dairy supply for 6 cafés',
+    category: 'Food & Beverage',
+    tags: ['Food & Beverage', 'Café', 'Coffee supply'],
+    budget: '₱300,000–420,000',
+    budgetType: 'Monthly recurring supply',
+    posted: '4h ago',
+    description: 'Kape Collective is requesting quotations for espresso and filter coffee beans, fresh and oat milk, and syrup line-ups across six café branches. Suppliers should indicate roast profiles, roast-to-delivery lead times, and weekly delivery capability.',
+    image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80',
+    attachmentLabel: 'Product list',
+    attachmentMeta: '12 recurring SKUs',
+    likes: 73,
+    comments: [
+      { author: 'Jules M.', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80', text: 'Are Philippine single-origin beans preferred over imported blends?', time: '3h ago' }
+    ],
+    timeline: 'Weekly deliveries, starting in 3 weeks',
+    scope: ['Quote each SKU by weekly volume', 'Provide roast dates and tasting notes', 'Support chilled delivery for dairy'],
+    requirements: ['Food safety certification', 'Roast-date freshness', 'Cold-chain delivery', 'Consistent supply'],
+    client: 'Kape Collective Cafés',
+    location: 'Makati City, Philippines',
+    clientMeta: 'Member since 2022 · 7 procurement requests posted'
+  },
+  {
+    id: 'op-10',
+    author: { name: 'Rico Mendoza', role: 'Procurement officer · Lola Marina Catering', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' },
+    title: 'Dry goods, canned items, and packaging for catering',
+    category: 'Food & Beverage',
+    tags: ['Food & Beverage', 'Catering', 'Grocery', 'Packaging'],
+    budget: '₱180,000–260,000',
+    budgetType: 'Quarterly supply budget',
+    posted: '2d ago',
+    description: 'Lola Marina Catering is requesting supplier quotations for rice, cooking oil, canned goods, condiments, and compostable meal boxes for a quarterly catering season covering weddings and corporate events in Batangas.',
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80',
+    attachmentLabel: 'Purchase list',
+    attachmentMeta: '18 SKUs, quarterly',
+    likes: 21,
+    comments: [],
+    timeline: 'First delivery within 10 days',
+    scope: ['Quote grocery items by case and sack', 'Provide packaging samples for approval', 'Include delivery to the commissary in Batangas'],
+    requirements: ['FDA-registered products', 'Long shelf life', 'Delivery capability', 'Itemized quotation'],
+    client: 'Lola Marina Catering',
+    location: 'Batangas City, Philippines',
+    clientMeta: 'Member since 2024 · 2 procurement requests posted'
   }
 ];
 
-const categories = ['All opportunities', 'Medical Supplies', 'Medical Equipment', 'Healthcare Services', 'Laboratory Supplies', 'Others'];
+const categories = ['All opportunities', 'Medical Supplies', 'Medical Equipment', 'Healthcare Services', 'Laboratory Supplies', 'Hospitality', 'Food & Beverage', 'Others'];
 
 function UserAvatar({ user, size = 'normal' }) {
   return <img className={`opp-avatar opp-avatar--${size}`} src={user.image} alt={`${user.name} placeholder avatar`} />;
