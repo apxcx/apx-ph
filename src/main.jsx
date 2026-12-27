@@ -14,7 +14,7 @@ import SetupPage from './Setup.jsx';
 import { initSettings } from './workspaceSettings.js';
 import NotificationsPage from './Notifications.jsx';
 import HelpPage from './Help.jsx';
-import SuppliersPage from './Suppliers.jsx';
+import SuppliersPage, { SupplierListingPage } from './Suppliers.jsx';
 import { supabase } from './supabase.js';
 import './styles.css';
 
@@ -160,6 +160,8 @@ function Router() {
   if (path.startsWith('/network')) { window.history.replaceState({}, '', '/opportunities'); return <Opportunities user={user} />; }
   if (path.startsWith('/brand-guidelines')) return isAdmin ? <BrandGuidelines /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="Brand guidelines are available to approved admin accounts." samples={[{ icon: 'brand', title: 'Protected brand board', copy: 'Brand guidelines are available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/notifications')) return <NotificationsPage />;
+  if (path === '/suppliers/new') return <SupplierListingPage user={user} />;
+  if (path.startsWith('/suppliers/') && path.endsWith('/edit')) return <SupplierListingPage user={user} listingId={path.split('/')[2]} />;
   if (path.startsWith('/suppliers')) return <SuppliersPage user={user} />;
   if (path.startsWith('/help')) return <HelpPage />;
   if (path === '/opportunities/new') return <CreateOpportunityPage user={user} />;
