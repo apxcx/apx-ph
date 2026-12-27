@@ -2659,3 +2659,37 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .review-card p { margin: 12px 0 0; }
   .service-media { display: none; }
 }
+
+/* Feed view toggle and list layout. */
+.feed-toolbar-actions { display: flex; align-items: center; gap: 14px; }
+.feed-toolbar .view-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 0; background: var(--paper); overflow: hidden; }
+.feed-toolbar .view-toggle button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 0; border-radius: 0; color: var(--muted); background: transparent; font-size: 13px; font-weight: 500; }
+.feed-toolbar .view-toggle button + button { border-left: 1px solid var(--line); }
+.feed-toolbar .view-toggle button:hover { color: var(--ink); background: var(--tile); }
+.feed-toolbar .view-toggle button.is-active,
+.feed-toolbar .view-toggle button.is-active:hover { color: var(--paper); background: var(--ink); }
+
+.feed-view--list .opportunity-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 6px; align-items: center; margin-bottom: 10px; padding: 16px 20px; }
+.feed-view--list .opportunity-title-button { grid-column: 1; grid-row: 1; }
+.feed-view--list .opportunity-title-button h2 { font-size: 19px; line-height: 1.2; }
+.feed-view--list .mobile-card-author { grid-column: 1; grid-row: 2; margin-top: 0; gap: 8px; }
+.feed-view--list .mobile-card-author .opp-avatar--large { width: 26px; height: 26px; }
+.feed-view--list .mobile-card-author strong { font-size: 14px; font-weight: 500; color: var(--muted); }
+.feed-view--list .mobile-card-meta { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; border: 0; font-size: 13px; }
+.feed-view--list .opportunity-tags { grid-column: 1; grid-row: 4; margin-top: 2px; }
+.feed-view--list .mobile-card-footer { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; flex-direction: column; align-items: flex-end; justify-content: center; gap: 10px; margin: 0; padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--line); }
+.feed-view--list .mobile-card-footer strong { font-size: 19px; }
+.feed-view--list .mobile-card-footer button { min-height: 38px; padding: 0 18px; font-size: 14px; }
+
+@media (max-width: 620px) {
+  .feed-toolbar { flex-wrap: wrap; gap: 8px; }
+  .feed-toolbar-actions { width: 100%; justify-content: space-between; }
+  .feed-view--list .opportunity-card { grid-template-columns: 1fr; row-gap: 5px; padding: 14px 16px; }
+  .feed-view--list .mobile-card-author,
+  .feed-view--list .mobile-card-meta,
+  .feed-view--list .opportunity-tags { grid-column: 1; }
+  .feed-view--list .mobile-card-author { grid-row: 2; }
+  .feed-view--list .mobile-card-meta { grid-row: 3; }
+  .feed-view--list .opportunity-tags { grid-row: 4; }
+  .feed-view--list .mobile-card-footer { grid-column: 1; grid-row: 5; flex-direction: row; align-items: center; justify-content: space-between; margin-top: 8px; padding: 10px 0 0; border-left: 0; border-top: 1px solid #e7e8e8; }
+}

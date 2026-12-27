@@ -314,6 +314,8 @@ export default function Opportunities({ user, publicView = false }) {
   const [commentsOpen, setCommentsOpen] = useState(null);
   const [draft, setDraft] = useState('');
   const [selectedPostId, setSelectedPostId] = useState(null);
+  const [viewMode, setViewModeState] = useState(() => window.localStorage.getItem('apx-feed-view') === 'cards' ? 'cards' : 'list');
+  const setViewMode = (mode) => { window.localStorage.setItem('apx-feed-view', mode); setViewModeState(mode); };
   const currentAvatar = user?.user_metadata?.avatar_url || fallbackUserAvatar;
 
   const visiblePosts = useMemo(() => posts.filter((post) => {
@@ -336,8 +338,8 @@ export default function Opportunities({ user, publicView = false }) {
       <div className={`site-shell ${publicView ? 'public-feed-mode' : ''}`} id="top">
       <main className="opportunities-page" id="feed">
         <div className="container opportunities-layout">
-          <section className="opportunity-feed" aria-label="Opportunities feed">
-            <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><button type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}>Clear filters ↗</button></div>
+          <section className={`opportunity-feed feed-view--${viewMode}`} aria-label="Opportunities feed">
+            <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><div className="feed-toolbar-actions"><button type="button" onClick={() => { setActiveCategory('All opportunities'); setSavedOnly(false); }}>Clear filters ↗</button><div className="view-toggle" role="group" aria-label="Feed layout"><button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')} title="List view"><Icon name="listView" size={15} /> <span>List</span></button><button type="button" className={viewMode === 'cards' ? 'is-active' : ''} aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')} title="Cards view"><Icon name="gridView" size={15} /> <span>Cards</span></button></div></div></div>
             {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>No saved opportunities yet</h2><p>Use the bookmark control on any post to keep it close.</p><button type="button" onClick={() => setSavedOnly(false)}>Browse all opportunities</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> All posts, users, and interactions are placeholder content for prototype review.</div>
           </section>
