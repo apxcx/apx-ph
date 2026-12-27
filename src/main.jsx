@@ -14,6 +14,7 @@ import SetupPage from './Setup.jsx';
 import { initSettings } from './workspaceSettings.js';
 import NotificationsPage from './Notifications.jsx';
 import HelpPage from './Help.jsx';
+import SuppliersPage from './Suppliers.jsx';
 import { supabase } from './supabase.js';
 import './styles.css';
 
@@ -105,7 +106,7 @@ function Router() {
       if (!mounted) return;
       setAuthenticated(Boolean(session));
       setUser(session?.user || null);
-      const publicPath = window.location.pathname === '/' || window.location.pathname.startsWith('/opportunities') || window.location.pathname.startsWith('/network');
+      const publicPath = window.location.pathname === '/' || window.location.pathname.startsWith('/opportunities') || window.location.pathname.startsWith('/network') || window.location.pathname.startsWith('/suppliers');
       if (!session && window.location.pathname !== '/login' && !publicPath) {
         window.history.replaceState({}, '', '/login');
         setPath('/login');
@@ -145,6 +146,7 @@ function Router() {
   if (!authenticated && path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
   if (!authenticated && path.startsWith('/network')) { window.history.replaceState({}, '', '/opportunities'); return <Opportunities publicView />; }
   if (!authenticated && (path === '/' || path === '/opportunities')) return <Opportunities publicView />;
+  if (!authenticated && path.startsWith('/suppliers')) return <SuppliersPage publicView />;
   if (!authenticated) return <LoginPage onSuccess={continueAfterAuth} />;
   if (path === '/profile/edit') return <OnboardingPage user={user} editing onCancel={() => { window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} onComplete={async () => { const { data: { session } } = await supabase.auth.getSession(); setUser(session?.user || user); window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} />;
   if ((path === '/onboarding' && !isAdminAccount(user)) || profileIsIncomplete(user)) return <OnboardingPage user={user} onComplete={() => continueAfterAuth()} />;
@@ -158,6 +160,7 @@ function Router() {
   if (path.startsWith('/network')) { window.history.replaceState({}, '', '/opportunities'); return <Opportunities user={user} />; }
   if (path.startsWith('/brand-guidelines')) return isAdmin ? <BrandGuidelines /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="Brand guidelines are available to approved admin accounts." samples={[{ icon: 'brand', title: 'Protected brand board', copy: 'Brand guidelines are available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/notifications')) return <NotificationsPage />;
+  if (path.startsWith('/suppliers')) return <SuppliersPage user={user} />;
   if (path.startsWith('/help')) return <HelpPage />;
   if (path === '/opportunities/new') return <CreateOpportunityPage user={user} />;
   if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} user={user} />;

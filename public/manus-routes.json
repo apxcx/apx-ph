@@ -29,6 +29,10 @@
       "title": "APX.ph opportunities feed"
     },
     {
+      "path": "/suppliers",
+      "title": "APX.ph suppliers directory"
+    },
+    {
       "path": "/opportunities/new",
       "title": "APX.ph create opportunity"
     },
