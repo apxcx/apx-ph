@@ -82,8 +82,6 @@ export function Brand({ light = false, href = '#top' }) {
 
 const adminKeys = ['admin-dashboard', 'brand', 'admin-users', 'admin-setup'];
 const railItems = [
-  { key: 'network', label: 'Network', icon: 'network', path: '/network' },
-  { key: 'companies', label: 'Companies', icon: 'building', path: '/network/companies' },
   { key: 'messages', label: 'Messages', icon: 'messages', path: '/messages' },
   { key: 'contracts', label: 'Contracts', icon: 'briefcase', path: '/contracts' },
   { key: 'admin-dashboard', label: 'Admin Dashboard', icon: 'settings', path: '/admin', adminOnly: true },

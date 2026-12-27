@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
 import { supabase } from './supabase.js';
 
-const emptyForm = { email: '', password: '', display_name: '', role: 'profile' };
+const emptyForm = { email: '', password: '', display_name: '', role: 'member' };
 const emptyEditForm = { user_id: '', email: '', username: '', password: '', role: 'member' };
 const defaultAdminWorkerUrl = '/api/admin';
 
@@ -12,7 +12,7 @@ function formatDate(value) {
 }
 
 function roleFor(user) {
-  return user.app_metadata?.role || user.user_metadata?.role || 'member';
+  return (user.app_metadata?.role || user.user_metadata?.role) === 'admin' ? 'admin' : 'member';
 }
 
 export default function AdminUsers({ mode = 'dashboard' }) {
@@ -141,7 +141,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
             <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="checkCircle" size={17} /></span><span className="admin-metric-label">Active accounts</span><strong>{String(users.filter((user) => user.email_confirmed_at && !(user.banned_until && new Date(user.banned_until) > new Date())).length).padStart(2, '0')}</strong><small>{users.filter((user) => user.email_confirmed_at).length} confirmed · ready to sign in</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="document" size={17} /></span><span className="admin-metric-label">Profile-ready members</span><strong>{String(users.filter((user) => user.user_metadata?.profile_complete).length).padStart(2, '0')}</strong><small>Completed onboarding profiles</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="clock" size={17} /></span><span className="admin-metric-label">Needs attention</span><strong>{String(users.filter((user) => !user.email_confirmed_at || Boolean(user.banned_until && new Date(user.banned_until) > new Date())).length).padStart(2, '0')}</strong><small>Unconfirmed or suspended</small><span className="admin-metric-arrow">↗</span></div>
-            <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="network" size={17} /></span><span className="admin-metric-label">Network roles</span><strong>{new Set(users.map((user) => roleFor(user))).size.toString().padStart(2, '0')}</strong><small>Distinct access levels in use</small><span className="admin-metric-arrow">↗</span></div>
+            <div className="admin-metric-card"><span className="admin-metric-icon"><Icon name="network" size={17} /></span><span className="admin-metric-label">Member accounts</span><strong>{String(users.filter((user) => roleFor(user) !== 'admin').length).padStart(2, '0')}</strong><small>Accounts with member access</small><span className="admin-metric-arrow">↗</span></div>
             <div className="admin-metric-card admin-metric-card--dark"><span className="admin-metric-icon"><Icon name="settings" size={17} /></span><span className="admin-metric-label">Admin access</span><strong>{String(users.filter((user) => roleFor(user) === 'admin').length).padStart(2, '0')}</strong><small>Privileged workspace accounts</small><span className="admin-metric-arrow">↗</span></div>
           </section>}
 
@@ -151,12 +151,12 @@ export default function AdminUsers({ mode = 'dashboard' }) {
           </section>}
 
           {mode === 'dashboard' && <section className="admin-control-section" aria-label="Workspace controls">
-            <div className="admin-dashboard-card-heading"><div><span className="section-kicker">Workspace controls</span><h2>Manage the network</h2></div><span className="admin-dashboard-index">05 areas</span></div>
+            <div className="admin-dashboard-card-heading"><div><span className="section-kicker">Workspace controls</span><h2>Manage the platform</h2></div><span className="admin-dashboard-index">04 areas</span></div>
             <div className="admin-control-grid">
               <article className="admin-control-card"><span className="admin-control-icon"><Icon name="trend" size={20} /></span><div><span className="section-kicker">Feed / opportunities</span><h3>Review the opportunity feed</h3><p>Open the live feed to review posts, saved items, and opportunity details.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/opportunities')}>Open feed <Icon name="arrowRight" size={14} /></button><button type="button" onClick={() => navigate('/opportunities/new')}>Create opportunity <Icon name="plus" size={14} /></button></div></article>
               <article className="admin-control-card"><span className="admin-control-icon"><Icon name="messages" size={20} /></span><div><span className="section-kicker">Messages</span><h3>Open message workspace</h3><p>Review the full split-view messaging workspace and conversation details.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/messages')}>Open messages <Icon name="arrowRight" size={14} /></button></div></article>
-              <article className="admin-control-card"><span className="admin-control-icon"><Icon name="people" size={20} /></span><div><span className="section-kicker">Profiles / access</span><h3>User management</h3><p>Review registered profiles, change roles, confirm accounts, suspend access, or delete users.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/admin/users')}>Open user management <Icon name="arrowRight" size={14} /></button><button type="button" onClick={() => navigate('/network')}>View network <Icon name="arrowRight" size={14} /></button></div></article>
-              <article className="admin-control-card"><span className="admin-control-icon"><Icon name="briefcase" size={20} /></span><div><span className="section-kicker">Companies / directory</span><h3>Manage companies</h3><p>Review businesses in the APX.ph directory or create a new company profile for the network.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/network/companies')}>Open companies <Icon name="arrowRight" size={14} /></button><button type="button" onClick={() => navigate('/network/companies/new')}>Create a company <Icon name="plus" size={14} /></button></div></article><article className="admin-control-card"><span className="admin-control-icon"><Icon name="brand" size={20} /></span><div><span className="section-kicker">Brand / guidelines</span><h3>Brand guidelines</h3><p>Review the APX.ph logo, colour, typography, imagery, and brand element standards.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/brand-guidelines')}>Open brand guidelines <Icon name="arrowRight" size={14} /></button></div></article>
+              <article className="admin-control-card"><span className="admin-control-icon"><Icon name="people" size={20} /></span><div><span className="section-kicker">Profiles / access</span><h3>User management</h3><p>Review registered profiles, change roles, confirm accounts, suspend access, or delete users.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/admin/users')}>Open user management <Icon name="arrowRight" size={14} /></button></div></article>
+              <article className="admin-control-card"><span className="admin-control-icon"><Icon name="brand" size={20} /></span><div><span className="section-kicker">Brand / guidelines</span><h3>Brand guidelines</h3><p>Review the APX.ph logo, colour, typography, imagery, and brand element standards.</p></div><div className="admin-control-actions"><button type="button" onClick={() => navigate('/brand-guidelines')}>Open brand guidelines <Icon name="arrowRight" size={14} /></button></div></article>
             </div>
           </section>}
 
@@ -177,7 +177,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
                     const isWorking = working === user.id;
                     return <tr key={user.id}>
                       <td><div className="admin-user-cell"><span className="admin-avatar">{(user.user_metadata?.display_name || user.email || '?').slice(0, 1).toUpperCase()}</span><div><strong>{user.user_metadata?.display_name || user.email?.split('@')[0]}</strong><small>{user.email}</small></div></div></td>
-                      <td><select className="admin-role-select" value={role} disabled={isWorking} onChange={(event) => runAction(user.id, { action: 'update', user_id: user.id, role: event.target.value }, 'Role updated.')}><option value="member">Member</option><option value="profile">Profile</option><option value="admin">Admin</option></select></td>
+                      <td><select className="admin-role-select" value={role} disabled={isWorking} onChange={(event) => runAction(user.id, { action: 'update', user_id: user.id, role: event.target.value }, 'Role updated.')}><option value="member">Member</option><option value="admin">Admin</option></select></td>
                       <td><span className={`admin-status ${banned ? 'admin-status--blocked' : user.email_confirmed_at ? 'admin-status--active' : 'admin-status--pending'}`}><i />{banned ? 'Suspended' : user.email_confirmed_at ? 'Active' : 'Unconfirmed'}</span></td>
                       <td className="admin-muted">{formatDate(user.created_at)}</td>
                       <td><div className="admin-actions">
@@ -203,7 +203,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
           <span className="section-kicker">Account controls</span><h2>Edit user<span className="title-dot">.</span></h2><p>Update access details for <strong>{editForm.email}</strong>. Password changes are applied securely by the protected Worker.</p>
           <label>Username<input type="text" value={editForm.username} onChange={(event) => setEditForm((current) => ({ ...current, username: event.target.value }))} placeholder="username" autoComplete="off" /></label>
           <label>New password<input type="password" minLength="8" value={editForm.password} onChange={(event) => setEditForm((current) => ({ ...current, password: event.target.value }))} placeholder="Leave blank to keep current password" autoComplete="new-password" /></label>
-          <label>Role<select value={editForm.role} onChange={(event) => setEditForm((current) => ({ ...current, role: event.target.value }))}><option value="profile">Profile</option><option value="member">Member</option><option value="admin">Admin</option></select></label>
+          <label>Role<select value={editForm.role} onChange={(event) => setEditForm((current) => ({ ...current, role: event.target.value }))}><option value="member">Member</option><option value="admin">Admin</option></select></label>
           <button className="admin-primary-button admin-primary-button--full" type="submit" disabled={working === editForm.user_id}>{working === editForm.user_id ? 'Saving…' : 'Save user changes'} <Icon name="arrowRight" size={15} /></button>
         </form>
       </div>}
@@ -215,7 +215,7 @@ export default function AdminUsers({ mode = 'dashboard' }) {
           <label>Email address<input type="email" required value={form.email} onChange={(event) => updateField('email', event.target.value)} placeholder="person@apx.ph" /></label>
           <label>Temporary password<input type="password" required minLength="8" value={form.password} onChange={(event) => updateField('password', event.target.value)} placeholder="At least 8 characters" /></label>
           <label>Display name<input value={form.display_name} onChange={(event) => updateField('display_name', event.target.value)} placeholder="Optional name" /></label>
-          <label>Role<select value={form.role} onChange={(event) => updateField('role', event.target.value)}><option value="profile">Profile</option><option value="member">Member</option><option value="admin">Admin</option></select></label>
+          <label>Role<select value={form.role} onChange={(event) => updateField('role', event.target.value)}><option value="member">Member</option><option value="admin">Admin</option></select></label>
           <button className="admin-primary-button admin-primary-button--full" type="submit" disabled={working === 'create'}>{working === 'create' ? 'Creating…' : 'Create account'} <Icon name="arrowRight" size={15} /></button>
         </form>
       </div>}

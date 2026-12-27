@@ -41,26 +41,6 @@
       "title": "APX.ph edit profile"
     },
     {
-      "path": "/network",
-      "title": "APX.ph business network"
-    },
-    {
-      "path": "/network/companies",
-      "title": "APX.ph companies directory"
-    },
-    {
-      "path": "/network/companies/new",
-      "title": "APX.ph create company"
-    },
-    {
-      "path": "/network/companies/:id",
-      "title": "APX.ph company profile"
-    },
-    {
-      "path": "/network/companies/:id/edit",
-      "title": "APX.ph edit company profile"
-    },
-    {
       "path": "/messages",
       "title": "APX.ph messages"
     },

@@ -8,8 +8,6 @@ import { AppFrame, Icon } from './shared.jsx';
 import LoginPage from './Login.jsx';
 import RegisterPage from './Register.jsx';
 import OnboardingPage from './Onboarding.jsx';
-import NetworkPage from './Network.jsx';
-import CompaniesPage, { CompanyProfilePage, CreateCompanyPage, EditCompanyPage } from './Companies.jsx';
 import { ForgotPasswordPage, ResetPasswordPage } from './PasswordRecovery.jsx';
 import AdminUsers from './AdminUsers.jsx';
 import SetupPage from './Setup.jsx';
@@ -60,7 +58,7 @@ function MemberProfilePage({ user, memberId }) {
     return () => { mounted = false; };
   }, [memberId]);
 
-  if (error) return <UtilityPlaceholder current="network" icon="people" eyebrow="Network / profile" title="Profile unavailable" copy={error} samples={[{ icon: 'network', title: 'Return to your network', copy: 'Browse registered APX.ph members again.', meta: 'Network' }]} />;
+  if (error) return <UtilityPlaceholder current="network" icon="people" eyebrow="Members / profile" title="Profile unavailable" copy={error} samples={[{ icon: 'home', title: 'Return home', copy: 'Open the opportunities feed again.', meta: 'Home' }]} />;
   if (!member) return <div className="auth-loading">Loading member profile…</div>;
   return <App user={user} profileUser={member} />;
 }
@@ -107,7 +105,7 @@ function Router() {
       if (!mounted) return;
       setAuthenticated(Boolean(session));
       setUser(session?.user || null);
-      const publicPath = window.location.pathname === '/' || window.location.pathname.startsWith('/opportunities');
+      const publicPath = window.location.pathname === '/' || window.location.pathname.startsWith('/opportunities') || window.location.pathname.startsWith('/network');
       if (!session && window.location.pathname !== '/login' && !publicPath) {
         window.history.replaceState({}, '', '/login');
         setPath('/login');
@@ -145,6 +143,7 @@ function Router() {
   if (path === '/reset-password') return <ResetPasswordPage />;
 
   if (!authenticated && path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} />;
+  if (!authenticated && path.startsWith('/network')) { window.history.replaceState({}, '', '/opportunities'); return <Opportunities publicView />; }
   if (!authenticated && (path === '/' || path === '/opportunities')) return <Opportunities publicView />;
   if (!authenticated) return <LoginPage onSuccess={continueAfterAuth} />;
   if (path === '/profile/edit') return <OnboardingPage user={user} editing onCancel={() => { window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} onComplete={async () => { const { data: { session } } = await supabase.auth.getSession(); setUser(session?.user || user); window.history.replaceState({}, '', '/profile'); setPath('/profile'); }} />;
@@ -156,11 +155,7 @@ function Router() {
   if (path.startsWith('/admin/users')) return isAdmin ? <AdminUsers mode="users" /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="User management is available to approved admin accounts." samples={[{ icon: 'people', title: 'Protected directory', copy: 'User management is available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/messages')) return <MessagesPage />;
   if (path.startsWith('/contracts')) return <ContractsPage />;
-  if (path.startsWith('/network/companies/new')) return <CreateCompanyPage />;
-  if (path.startsWith('/network/companies/') && path.endsWith('/edit')) return <EditCompanyPage companyId={path.split('/')[3]} />;
-  if (path.startsWith('/network/companies/')) return <CompanyProfilePage companyId={path.split('/')[3]} />;
-  if (path.startsWith('/network/companies')) return <CompaniesPage />;
-  if (path.startsWith('/network')) return <NetworkPage />;
+  if (path.startsWith('/network')) { window.history.replaceState({}, '', '/opportunities'); return <Opportunities user={user} />; }
   if (path.startsWith('/brand-guidelines')) return isAdmin ? <BrandGuidelines /> : <UtilityPlaceholder current="admin" icon="settings" eyebrow="Admin / access control" title="Admin access required" copy="Brand guidelines are available to approved admin accounts." samples={[{ icon: 'brand', title: 'Protected brand board', copy: 'Brand guidelines are available to approved admin accounts.', meta: 'Private' }]} />;
   if (path.startsWith('/notifications')) return <NotificationsPage />;
   if (path.startsWith('/help')) return <HelpPage />;

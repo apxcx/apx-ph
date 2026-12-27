@@ -123,7 +123,7 @@ export default {
       if (body.action === 'create') {
         const email = String(body.email || '').trim().toLowerCase();
         const password = String(body.password || '');
-        const role = ['admin', 'profile', 'member'].includes(String(body.role)) ? String(body.role) : 'member';
+        const role = ['admin', 'member'].includes(String(body.role)) ? String(body.role) : 'member';
         if (!email.includes('@')) return response({ error: 'A valid email address is required.' }, 400, origin, env);
         if (password.length < 8) return response({ error: 'Password must be at least 8 characters.' }, 400, origin, env);
         const result = await supabaseRequest(env, '/auth/v1/admin/users', { method: 'POST', body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { display_name: String(body.display_name || '').trim() }, app_metadata: { role } }) });
@@ -156,7 +156,7 @@ export default {
           if (body.password.length < 8) return response({ error: 'Password must be at least 8 characters.' }, 400, origin, env);
           updates.password = body.password;
         }
-        if (typeof body.role === 'string' && ['admin', 'profile', 'member'].includes(body.role)) {
+        if (typeof body.role === 'string' && ['admin', 'member'].includes(body.role)) {
           if (userId === caller.id && body.role !== 'admin') return response({ error: 'You cannot remove admin access from your own account.' }, 400, origin, env);
           const currentResult = await supabaseRequest(env, `/auth/v1/admin/users/${encodeURIComponent(userId)}`);
           const currentPayload = await currentResult.json();

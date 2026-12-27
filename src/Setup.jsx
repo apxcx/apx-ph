@@ -196,9 +196,8 @@ export default function SetupPage() {
                 <div className="setup-preview-rail" style={{ background: draft.sidebar }}>
                   <div className="setup-preview-brand"><span className="setup-preview-mark" style={{ background: draft.accent, overflow: 'hidden' }}><img src={draft.logo} alt="" /></span><div><strong>{draft.brandName || 'APX.ph'}</strong><small>{draft.tagline || 'BUSINESS NETWORK'}</small></div></div>
                   <span className="setup-preview-nav is-active" style={{ background: draft.accent }}>Home</span>
-                  <span className="setup-preview-nav">Network</span>
-                  <span className="setup-preview-nav">Companies</span>
                   <span className="setup-preview-nav">Messages</span>
+                  <span className="setup-preview-nav">Contracts</span>
                 </div>
                 <div className="setup-preview-body" style={{ color: draft.text }}>
                   <span className="setup-preview-kicker">Workspace</span>
@@ -206,7 +205,7 @@ export default function SetupPage() {
                   <p style={{ fontFamily: draft.bodyFont, fontSize: `${Math.max(12, draft.baseSize * 0.6)}px`, fontWeight: draft.bodyWeight }}>Your brand colors carry through every dashboard, button, and document.</p>
                   <div className="setup-preview-actions">
                     <span className="setup-preview-cta" style={{ background: draft.accent, borderRadius: `${Math.max(6, draft.radius / 2)}px` }}>Home</span>
-                    <span className="setup-preview-pill" style={{ borderRadius: `${Math.max(6, draft.radius / 2)}px` }}>Network</span>
+                    <span className="setup-preview-pill" style={{ borderRadius: `${Math.max(6, draft.radius / 2)}px` }}>Home</span>
                   </div>
                   <div className="setup-preview-card" style={{ borderRadius: `${Math.max(8, draft.radius)}px` }}>
                     <span>Payroll preview</span>
