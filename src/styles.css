@@ -3095,3 +3095,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail .rail-accordion + .rail-accordion .rail-action { margin-top: 0; }
   .app-rail .rail-accordion + .rail-accordion:not(.is-open) .rail-action { margin-bottom: 20px; }
 }
+
+/* Balanced gap in the collapsed icon-only rail */
+@media (max-width: 940px) {
+  .app-frame.is-rail-collapsed .app-rail .rail-accordion:has(+ .rail-accordion) .rail-action { margin-bottom: 8px; }
+  .app-frame.is-rail-collapsed .app-rail .rail-accordion + .rail-accordion .rail-action { margin-top: 0; }
+}
