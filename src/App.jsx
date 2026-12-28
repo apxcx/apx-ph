@@ -136,7 +136,7 @@ function App({ user, profileUser = user }) {
             {isOwnProfile && <button className="profile-list-action" type="button" onClick={() => navigate('/suppliers/new')}><Icon name="plus" size={14} /> Add new supply</button>}
           </div>
           {mySupplies.length === 0 ? (
-            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'List an item for sale to show it here and in the suppliers directory.' : `${firstName} has not listed any supplies yet.`}</p>{isOwnProfile && <button type="button" onClick={() => navigate('/suppliers/new')}>Add new supply</button>}</div>
+            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'List an item for sale to show it here and in the suppliers directory.' : `${firstName} has not listed any supplies yet.`}</p></div>
           ) : (
             <div className="profile-feed-list">
               {mySupplies.map((supplier) => {
@@ -156,7 +156,7 @@ function App({ user, profileUser = user }) {
             {isOwnProfile && <button className="profile-list-action" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={14} /> Add new opportunity</button>}
           </div>
           {myOpportunities.length === 0 ? (
-            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'Post a quote request to show it here and on the opportunities feed.' : `${firstName} has not posted any quote requests yet.`}</p>{isOwnProfile && <button type="button" onClick={() => navigate('/opportunities/new')}>Add new opportunity</button>}</div>
+            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'Post a quote request to show it here and on the opportunities feed.' : `${firstName} has not posted any quote requests yet.`}</p></div>
           ) : (
             <div className="profile-feed-list">
               {myOpportunities.map((post) => <button className="profile-feed-row" type="button" key={post.id} onClick={() => navigate(`/opportunities/${post.id}`)}><span className="profile-feed-main"><strong>{post.title}</strong><small>{post.posted || 'Just now'}</small></span><span className="profile-feed-cell">{post.category}</span><span className="profile-feed-cell">{post.budget}</span><span className="profile-feed-view">View ↗</span></button>)}
