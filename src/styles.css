@@ -3057,3 +3057,12 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .rail-action-chevron { display: none; }
   .rail-accordion .rail-quick { max-height: 0; margin: 0; }
 }
+
+/* Compact icon-only rail rhythm */
+@media (max-width: 940px) {
+  .app-rail .rail-accordion { margin: 0; }
+  .app-rail .rail-accordion .rail-action { margin: 9px 0 10px; }
+  .app-rail .rail-accordion + .rail-accordion { margin-top: 0; }
+  .app-rail .rail-nav { gap: 4px; margin-top: 0; }
+  .app-rail .rail-item { min-height: 44px; }
+}
