@@ -3073,3 +3073,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail .rail-nav { gap: 3px; }
   .app-rail .rail-item { min-height: 41px; }
 }
+
+@media (max-width: 940px) {
+  .app-rail .rail-accordion + .rail-accordion .rail-action { margin-top: 2px; }
+}
