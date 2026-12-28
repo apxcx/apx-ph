@@ -89,7 +89,7 @@ function Router() {
   };
 
   useEffect(() => {
-    document.title = ['/login', '/register', '/forgot-password', '/reset-password'].includes(path) ? 'B2B Opportunities' : 'APX.ph · Business Network';
+    document.title = ['/login', '/register', '/forgot-password', '/reset-password'].includes(path) ? 'B2B Opportunities' : 'APX.ph · B2B';
     const handlePopState = () => setPath(window.location.pathname);
     let mounted = true;
     if (!supabase) {
@@ -106,7 +106,7 @@ function Router() {
       if (!mounted) return;
       setAuthenticated(Boolean(session));
       setUser(session?.user || null);
-      const publicPath = window.location.pathname === '/' || window.location.pathname.startsWith('/opportunities') || window.location.pathname.startsWith('/network') || window.location.pathname.startsWith('/suppliers');
+      const publicPath = window.location.pathname === '/' || window.location.pathname.startsWith('/opportunities') || window.location.pathname.startsWith('/network') || window.location.pathname.startsWith('/suppliers') || window.location.pathname === '/opportunities/my';
       if (!session && window.location.pathname !== '/login' && !publicPath) {
         window.history.replaceState({}, '', '/login');
         setPath('/login');
@@ -162,8 +162,10 @@ function Router() {
   if (path.startsWith('/notifications')) return <NotificationsPage />;
   if (path === '/suppliers/new') return <SupplierListingPage user={user} />;
   if (path.startsWith('/suppliers/') && path.endsWith('/edit')) return <SupplierListingPage user={user} listingId={path.split('/')[2]} />;
+  if (path === '/suppliers/my') return <SuppliersPage user={user} myOnly />;
   if (path.startsWith('/suppliers')) return <SuppliersPage user={user} />;
   if (path.startsWith('/help')) return <HelpPage />;
+  if (path === '/opportunities/my') return <Opportunities user={user} myOnly />;
   if (path === '/opportunities/new') return <CreateOpportunityPage user={user} />;
   if (path.startsWith('/opportunities/')) return <OpportunityFullPage opportunityId={path.split('/')[2]} user={user} />;
   if (path.startsWith('/profile/')) return <MemberProfilePage user={user} memberId={path.split('/')[2]} />;

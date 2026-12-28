@@ -334,15 +334,15 @@ function SupplierDetail({ supplier, onClose, loggedIn, userId, onDelete }) {
   );
 }
 
-export default function SuppliersPage({ user, publicView = false }) {
+export default function SuppliersPage({ user, publicView = false, myOnly = false }) {
   const [filters, setFilters] = useState(supplierFilters);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [stored, setStored] = useState(() => storedSuppliers());
   const [selectedId, setSelectedId] = useState(() => new URLSearchParams(window.location.search).get('open'));
-  const suppliers = useMemo(() => [...stored, ...supplierSeed], [stored]);
   const userId = user?.id || null;
+  const suppliers = useMemo(() => myOnly ? stored.filter((supplier) => supplier.ownerId === userId) : [...stored, ...supplierSeed], [stored, myOnly, userId]);
   const visible = useMemo(() => filterSuppliers(suppliers, filters), [suppliers, filters]);
-  const anyActive = Boolean(filters.q.trim()) || filters.category !== 'All categories' || filters.location !== 'all' || filters.verifiedOnly;
+  const anyActive = !myOnly && (Boolean(filters.q.trim()) || filters.category !== 'All categories' || filters.location !== 'all' || filters.verifiedOnly);
   const clear = () => setFilters(supplierFilters);
   const selected = suppliers.find((supplier) => supplier.id === selectedId) || null;
   const closeDetail = () => { setSelectedId(null); if (window.location.search) window.history.replaceState({}, '', window.location.pathname); };
@@ -359,17 +359,19 @@ export default function SuppliersPage({ user, publicView = false }) {
         <div className="container opportunities-layout">
           <section className="opportunity-feed feed-view--list supplier-feed" aria-label="Suppliers directory">
             <div className="feed-toolbar">
-              <span><strong>{filters.category === 'All categories' ? 'All suppliers' : filters.category}</strong> <i>·</i> {visible.length} suppliers</span>
+              <span><strong>{myOnly ? 'My supplies' : filters.category === 'All categories' ? 'All suppliers' : filters.category}</strong> <i>·</i> {visible.length} {myOnly ? 'listings' : 'suppliers'}</span>
               <div className="feed-toolbar-actions">
                 <button type="button" className={`list-filter-trigger ${filtersOpen ? 'is-open' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}><Icon name="filter" size={15} /> Filters</button>
                 {anyActive && <button type="button" className="feed-clear-filters" onClick={clear}>Clear filters ↗</button>}
-                <button type="button" className="supplier-add-button" onClick={() => navigate(userId ? '/suppliers/new' : '/login')}><Icon name="plus" size={15} /> {userId ? 'Add supplier listing' : 'List as a supplier'}</button>
+                <button type="button" className="supplier-add-button" onClick={() => navigate(userId ? '/suppliers/new' : '/login')}><Icon name="plus" size={15} /> {userId ? 'Add new supply' : 'List as a supplier'}</button>
               </div>
             </div>
-            {visible.length === 0 ? (
+            {visible.length === 0 && myOnly ? (
+              <div className="empty-feed"><span>✦</span><h2>No supplies listed yet</h2><p>Items you list for sale will appear here and in the directory.</p><button type="button" onClick={() => navigate('/suppliers/new')}>Add new supply</button></div>
+            ) : visible.length === 0 ? (
               <div className="empty-feed"><span>✦</span><h2>No suppliers match</h2><p>Try another industry, location, or search term.</p><button type="button" onClick={clear}>Clear filters</button></div>
             ) : visible.map((supplier) => <SupplierRow key={supplier.id} supplier={supplier} onOpen={() => setSelectedId(supplier.id)} />)}
-            <div className="feed-endnote"><span className="footnote-dot" /> All suppliers and contact details are placeholder content for prototype review.</div>
+            <div className="feed-endnote"><span className="footnote-dot" /> {myOnly ? 'Your listings are visible to every member who opens the directory.' : 'All suppliers and contact details are placeholder content for prototype review.'}</div>
           </section>
           <div className="opp-right-rail">
             <SupplierFilterPanel suppliers={suppliers} filters={filters} setFilters={setFilters} onClear={clear} open={filtersOpen} onToggle={() => setFiltersOpen((value) => !value)} />
@@ -380,6 +382,7 @@ export default function SuppliersPage({ user, publicView = false }) {
     </div>
   );
 
+  if (myOnly) return <AppFrame current="my-supplies">{content}</AppFrame>;
   if (publicView) return <AppFrame current="suppliers"><><header className="public-feed-header"><a className="public-feed-brand" href="/" onClick={(event) => { event.preventDefault(); navigate('/'); }}><img src="/apx-logo.jpg" alt="APX.ph logo" /><span>APX<span>.ph</span></span></a><a className="public-feed-login" href="/login" onClick={(event) => { event.preventDefault(); navigate('/login'); }}>Log in <Icon name="arrowRight" size={15} /></a></header>{content}</></AppFrame>;
   return <AppFrame current="suppliers">{content}</AppFrame>;
 }
@@ -392,10 +395,10 @@ export function SupplierListingPage({ user, listingId }) {
   const existing = listingId ? storedSuppliers().find((supplier) => supplier.id === listingId && supplier.ownerId === user?.id) : null;
   const [form, setForm] = useState(() => existing ? { name: existing.name, category: existing.category, location: existing.location, leadTime: existing.leadTime, minimumOrder: existing.minimumOrder, about: existing.about, person: existing.contact?.person || '', email: existing.contact?.email || '', phone: existing.contact?.phone || '' } : { ...emptyListing, person: displayName, email: user?.email || '' });
   const [specialties, setSpecialties] = useState(existing ? (existing.specialties || []).join(', ') : '');
-  const [items, setItems] = useState(existing?.items?.length ? existing.items : [{ name: '', price: '', unit: '' }]);
+  const [item, setItem] = useState(() => existing?.items?.[0] || { name: '', price: '', unit: '' });
   const [error, setError] = useState('');
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
-  const updateItem = (index, field, value) => setItems((current) => current.map((item, i) => i === index ? { ...item, [field]: value } : item));
+  const updateItem = (field, value) => setItem((current) => ({ ...current, [field]: value }));
   const back = () => navigate(existing ? `/suppliers?open=${existing.id}` : '/suppliers');
 
   if (listingId && !existing) return <AppFrame current="suppliers"><div className="site-shell create-opportunity-page"><main className="container create-opportunity-main"><div className="create-opportunity-topbar"><button type="button" onClick={() => navigate('/suppliers')}>← Back to suppliers</button><span>Edit listing</span></div><section className="create-opportunity-card"><h1>Listing not found</h1><p>This listing was removed or belongs to another member.</p><button className="login-submit" type="button" onClick={() => navigate('/suppliers')}>Back to suppliers</button></section></main></div></AppFrame>;
@@ -403,9 +406,9 @@ export function SupplierListingPage({ user, listingId }) {
   const submit = (event) => {
     event.preventDefault();
     if (!user?.id) { navigate('/login'); return; }
-    const cleanItems = items.map((item) => ({ name: item.name.trim(), price: item.price.trim(), unit: item.unit.trim() })).filter((item) => item.name);
+    const cleanItems = item.name.trim() ? [{ name: item.name.trim(), price: item.price.trim(), unit: item.unit.trim() }] : [];
     if (!form.name.trim() || !form.location.trim() || !form.about.trim()) { setError('Add a supplier name, location, and a short description.'); return; }
-    if (cleanItems.length === 0) { setError('Add at least one item or service you sell.'); return; }
+    if (cleanItems.length === 0) { setError('Add the item you have for sale.'); return; }
     const listing = {
       id: existing?.id || `user-sup-${Date.now()}`,
       ownerId: user.id,
@@ -433,9 +436,9 @@ export function SupplierListingPage({ user, listingId }) {
     <AppFrame current="suppliers">
       <div className="site-shell create-opportunity-page" id="top">
         <main className="container create-opportunity-main">
-          <div className="create-opportunity-topbar"><button type="button" onClick={back}>← Back to suppliers</button><span>{existing ? 'Edit supplier listing' : 'Add supplier listing'}</span></div>
+          <div className="create-opportunity-topbar"><button type="button" onClick={back}>← Back to suppliers</button><span>{existing ? 'Edit supply' : 'Add new supply'}</span></div>
           <section className="create-opportunity-card">
-            <div className="create-opportunity-heading"><div><span className="section-kicker">Supplier directory / 01</span><h1>List what<br /><em>you supply</em><span className="title-dot">.</span></h1><p>Your listing appears in the Suppliers directory so buyers can find and quote you.</p></div></div>
+            <div className="create-opportunity-heading"><div><span className="section-kicker">Supplies / 01</span><h1>List what<br /><em>you supply</em><span className="title-dot">.</span></h1><p>Your listing appears in the Suppliers directory so buyers can find and quote you.</p></div></div>
             <form className="create-opportunity-form" onSubmit={submit}>
               <label className="create-field create-field--wide">Supplier or company name<input value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="e.g. Manila MediSupply Trading" required /></label>
               <div className="create-form-grid">
@@ -446,16 +449,12 @@ export function SupplierListingPage({ user, listingId }) {
                 <label className="create-field create-field--wide">Specialties (comma separated)<input value={specialties} onChange={(event) => setSpecialties(event.target.value)} placeholder="PPE, Gloves, Surgical masks" /></label>
               </div>
               <div className="supplier-items-editor">
-                <span className="detail-section-label">Items for sale</span>
-                {items.map((item, index) => (
-                  <div className="supplier-item-row" key={index}>
-                    <input value={item.name} onChange={(event) => updateItem(index, 'name', event.target.value)} placeholder="Item or service" aria-label="Item name" />
-                    <input value={item.price} onChange={(event) => updateItem(index, 'price', event.target.value)} placeholder="Price (₱)" aria-label="Item price" />
-                    <input value={item.unit} onChange={(event) => updateItem(index, 'unit', event.target.value)} placeholder="Unit, e.g. per box" aria-label="Item unit" />
-                    <button type="button" onClick={() => setItems((current) => current.length > 1 ? current.filter((_, i) => i !== index) : current)} aria-label="Remove item"><Icon name="close" size={15} /></button>
-                  </div>
-                ))}
-                <button className="supplier-item-add" type="button" onClick={() => setItems((current) => [...current, { name: '', price: '', unit: '' }])}><Icon name="plus" size={14} /> Add another item</button>
+                <span className="detail-section-label">Item for sale <em className="supplier-items-note">1 item per listing</em></span>
+                <div className="supplier-item-row supplier-item-row--single">
+                  <input value={item.name} onChange={(event) => updateItem('name', event.target.value)} placeholder="Item or service" aria-label="Item name" />
+                  <input value={item.price} onChange={(event) => updateItem('price', event.target.value)} placeholder="Price (₱)" aria-label="Item price" />
+                  <input value={item.unit} onChange={(event) => updateItem('unit', event.target.value)} placeholder="Unit, e.g. per box" aria-label="Item unit" />
+                </div>
               </div>
               <label className="create-field create-field--wide">About your company<textarea rows="6" value={form.about} onChange={(event) => update('about', event.target.value)} placeholder="What you supply, who you serve, and what makes your quotation competitive." required /></label>
               <div className="create-form-grid">

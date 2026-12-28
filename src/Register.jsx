@@ -31,14 +31,14 @@ export default function RegisterPage({ onRegistered }) {
     <main className="login-page register-page">
       <section className="login-visual" aria-label="APX.ph introduction">
         <a className="login-wordmark" href="/login" onClick={(event) => { event.preventDefault(); navigate('/login'); }} aria-label="APX.ph home"><img src="/apx-logo.jpg" alt="APX logo" /><span>APX</span><small>.ph</small></a>
-        <div className="login-visual-copy"><span className="section-kicker">Business Network / 01</span><h1>Make room<br /><em>for growth</em><span className="title-dot">.</span></h1><p>A portal for partnerships and growth.</p></div>
-        <div className="login-visual-footer"><span><i /> Business Network</span><span>APX.ph</span></div>
+        <div className="login-visual-copy"><span className="section-kicker">B2B / 01</span><h1>Make room<br /><em>for growth</em><span className="title-dot">.</span></h1><p>A portal for partnerships and growth.</p></div>
+        <div className="login-visual-footer"><span><i /> B2B</span><span>APX.ph</span></div>
       </section>
       <section className="login-panel" aria-label="Create an APX.ph account">
         <div className="login-card">
           <div className="login-card-top"><span className="section-kicker">Open registration</span><span className="login-index">01 / 01</span></div>
           <h2>Create an<br /><em>account</em></h2>
-          <p className="login-intro">Join the APX.ph business network and complete your profile after signing in.</p>
+          <p className="login-intro">Join the APX.ph B2B platform and complete your profile after signing in.</p>
           <form className="login-form" onSubmit={submit}>
             <label>Full name<input type="text" value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="Your name" autoComplete="name" required /></label>
             <label>Username<input type="text" value={form.username} onChange={(event) => update('username', event.target.value.replace(/\s/g, ''))} placeholder="yourusername" autoComplete="username" pattern="[A-Za-z0-9._-]+" required /></label>

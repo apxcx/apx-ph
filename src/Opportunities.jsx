@@ -514,6 +514,7 @@ export function CreateOpportunityPage({ user }) {
     const tags = [form.category];
     const newPost = {
       id: `user-${Date.now()}`,
+      ownerId: user?.id || null,
       author: { name: displayName, role: metadata.role || 'Community member', image: avatar },
       title: form.title.trim(), category: form.category, tags,
       budget: form.budget.trim() || 'Budget open', budgetType: 'Project budget', posted: 'Just now',
@@ -531,7 +532,7 @@ export function CreateOpportunityPage({ user }) {
     <AppFrame current="home">
       <div className="site-shell create-opportunity-page" id="top">
         <main className="container create-opportunity-main">
-          <div className="create-opportunity-topbar"><button type="button" onClick={() => navigate('/opportunities')}>← Back to opportunities</button><span>New opportunity</span></div>
+          <div className="create-opportunity-topbar"><button type="button" onClick={() => navigate('/opportunities')}>← Back to opportunities</button><span>Add new opportunity</span></div>
           <section className="create-opportunity-card">
             <div className="create-opportunity-heading"><div><span className="section-kicker">Opportunity / 01</span><h1>Make room for<br /><em>the right fit</em><span className="title-dot">.</span></h1><p>Share a clear brief with the APX.ph community and start a useful conversation.</p></div><UserAvatar user={{ name: displayName, image: avatar }} size="large" /></div>
             <form className="create-opportunity-form" onSubmit={submit}>
@@ -548,7 +549,7 @@ export function CreateOpportunityPage({ user }) {
   );
 }
 
-export default function Opportunities({ user, publicView = false }) {
+export default function Opportunities({ user, publicView = false, myOnly = false }) {
   const [posts, setPosts] = useState(() => [...storedOpportunities(), ...opportunitySeed].map((post) => ({ ...post, liked: false, bookmarked: false })));
   const [activeCategory, setActiveCategory] = useState('All opportunities');
   const [savedOnly, setSavedOnly] = useState(false);
@@ -562,12 +563,13 @@ export default function Opportunities({ user, publicView = false }) {
   const currentAvatar = user?.user_metadata?.avatar_url || fallbackUserAvatar;
 
   const visiblePosts = useMemo(() => applyListFilters(posts.filter((post) => {
+    if (myOnly && (!user?.id || post.ownerId !== user.id)) return false;
     if (savedOnly) return post.bookmarked;
     return activeCategory === 'All opportunities' || post.category === activeCategory;
-  }), listFilters), [posts, activeCategory, savedOnly, listFilters]);
+  }), listFilters), [posts, activeCategory, savedOnly, listFilters, myOnly, user?.id]);
 
   const listFilterActive = Boolean(listFilters.q.trim()) || listFilters.budget < BUDGET_MAX || listFilters.location !== 'all';
-  const anyFilterActive = listFilterActive || savedOnly || activeCategory !== 'All opportunities';
+  const anyFilterActive = !myOnly && (listFilterActive || savedOnly || activeCategory !== 'All opportunities');
   const clearAllFilters = () => { setActiveCategory('All opportunities'); setSavedOnly(false); setListFilters(emptyListFilters); };
 
   const selectedPost = posts.find((post) => post.id === selectedPostId) || null;
@@ -586,8 +588,8 @@ export default function Opportunities({ user, publicView = false }) {
       <main className="opportunities-page" id="feed">
         <div className="container opportunities-layout">
           <section className={`opportunity-feed feed-view--${viewMode}`} aria-label="Opportunities feed">
-            <div className="feed-toolbar"><span><strong>{savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><div className="feed-toolbar-actions"><button type="button" className="member-new-button" onClick={() => navigate(user ? '/opportunities/new' : '/login')}><Icon name="plus" size={15} /> {user ? 'New opportunity' : 'Post a quote request'}</button>{viewMode === 'list' && <button type="button" className={`list-filter-trigger ${filtersOpen ? 'is-open' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}><Icon name="filter" size={15} /> Filters</button>}<button type="button" className="feed-clear-filters" hidden={!anyFilterActive} onClick={clearAllFilters}>Clear filters ↗</button><div className="view-toggle" role="group" aria-label="Feed layout"><button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')} title="List view"><Icon name="listView" size={15} /> <span>List</span></button><button type="button" className={viewMode === 'cards' ? 'is-active' : ''} aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')} title="Cards view"><Icon name="gridView" size={15} /> <span>Cards</span></button></div></div></div>
-            {visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>{savedOnly ? 'No saved opportunities yet' : anyFilterActive ? 'No quote requests match' : 'No quote requests yet'}</h2><p>{savedOnly ? 'Use the bookmark control on any post to keep it close.' : anyFilterActive ? 'Try a wider budget range, another location, or a different search.' : 'New quote requests will appear here.'}</p><button type="button" onClick={clearAllFilters}>{savedOnly ? 'Browse all opportunities' : anyFilterActive ? 'Clear filters' : 'Refresh'}</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
+            <div className="feed-toolbar"><span><strong>{myOnly ? 'My opportunities' : savedOnly ? 'Saved opportunities' : activeCategory}</strong> <i>·</i> {visiblePosts.length} posts</span><div className="feed-toolbar-actions"><button type="button" className="member-new-button" onClick={() => navigate(user ? '/opportunities/new' : '/login')}><Icon name="plus" size={15} /> {user ? 'New opportunity' : 'Post a quote request'}</button>{viewMode === 'list' && <button type="button" className={`list-filter-trigger ${filtersOpen ? 'is-open' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}><Icon name="filter" size={15} /> Filters</button>}<button type="button" className="feed-clear-filters" hidden={!anyFilterActive} onClick={clearAllFilters}>Clear filters ↗</button><div className="view-toggle" role="group" aria-label="Feed layout"><button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')} title="List view"><Icon name="listView" size={15} /> <span>List</span></button><button type="button" className={viewMode === 'cards' ? 'is-active' : ''} aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')} title="Cards view"><Icon name="gridView" size={15} /> <span>Cards</span></button></div></div></div>
+            {visiblePosts.length === 0 && myOnly ? <div className="empty-feed"><span>✦</span><h2>No opportunities yet</h2><p>Quote requests you create will appear here.</p><button type="button" onClick={() => navigate('/opportunities/new')}>Add new opportunity</button></div> : visiblePosts.length === 0 ? <div className="empty-feed"><span>✦</span><h2>{savedOnly ? 'No saved opportunities yet' : anyFilterActive ? 'No quote requests match' : 'No quote requests yet'}</h2><p>{savedOnly ? 'Use the bookmark control on any post to keep it close.' : anyFilterActive ? 'Try a wider budget range, another location, or a different search.' : 'New quote requests will appear here.'}</p><button type="button" onClick={clearAllFilters}>{savedOnly ? 'Browse all opportunities' : anyFilterActive ? 'Clear filters' : 'Refresh'}</button></div> : visiblePosts.map((post) => <OpportunityCard key={post.id} post={post} onLike={toggleLike} onBookmark={toggleBookmark} commentsOpen={commentsOpen === post.id} onToggleComments={toggleComments} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} onOpenDetails={(item) => setSelectedPostId(item.id)} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> All posts, users, and interactions are placeholder content for prototype review.</div>
           </section>
           <div className="opp-right-rail">
@@ -604,6 +606,7 @@ export default function Opportunities({ user, publicView = false }) {
       </div>
   );
 
+  if (myOnly) return <AppFrame current="my-opportunities">{feedContent}</AppFrame>;
   if (publicView) return <AppFrame current="home"><><header className="public-feed-header"><a className="public-feed-brand" href="/" onClick={(event) => { event.preventDefault(); navigate('/'); }}><img src="/apx-logo.jpg" alt="APX.ph logo" /><span>APX<span>.ph</span></span></a><a className="public-feed-login" href="/login" onClick={(event) => { event.preventDefault(); navigate('/login'); }}>Log in <Icon name="arrowRight" size={15} /></a></header>{feedContent}</></AppFrame>;
   return <AppFrame current="home">{feedContent}</AppFrame>;
 }

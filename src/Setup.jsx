@@ -91,7 +91,7 @@ export default function SetupPage() {
       <div className="site-shell admin-shell setup-shell" id="top">
         <main className="container admin-main setup-main">
           <header className="admin-reference-topbar">
-            <div><span>Workspace settings · APX.ph Business Network</span><strong>Setup</strong></div>
+            <div><span>Workspace settings · APX.ph B2B</span><strong>Setup</strong></div>
             <div className="admin-header-actions">
               <span className={`setup-save-state ${dirty ? 'is-dirty' : ''}`}>{dirty ? 'Unsaved changes' : 'All changes saved'}</span>
               <button className="admin-primary-button" type="button" onClick={handleSave}>Save changes</button>
@@ -117,7 +117,7 @@ export default function SetupPage() {
                 </div>
                 <div className="setup-grid-two">
                   <label className="setup-field"><span className="setup-label">Business name</span><input type="text" value={draft.brandName} onChange={(event) => update('brandName', event.target.value)} placeholder="APX.ph" /></label>
-                  <label className="setup-field"><span className="setup-label">Tagline</span><input type="text" value={draft.tagline} onChange={(event) => update('tagline', event.target.value)} placeholder="BUSINESS NETWORK" /><small>Optional second line shown below the business name.</small></label>
+                  <label className="setup-field"><span className="setup-label">Tagline</span><input type="text" value={draft.tagline} onChange={(event) => update('tagline', event.target.value)} placeholder="B2B" /><small>Optional second line shown below the business name.</small></label>
                 </div>
                 <div className="setup-logo-row">
                   <span className="setup-logo-preview"><img src={draft.logo} alt="Business logo preview" /></span>

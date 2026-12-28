@@ -1,7 +1,18 @@
 import { useRef, useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
-import { defaultServices } from './profileData.js';
+import { storedSuppliers, supplierSeed } from './Suppliers.jsx';
+import { opportunitySeed } from './Opportunities.jsx';
 import { supabase } from './supabase.js';
+
+function storedOpportunitiesLocal() {
+  try {
+    const value = JSON.parse(window.localStorage.getItem('apx-user-opportunities') || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+const cityOf = (supplier) => String(supplier.location || '').split(',')[0].trim();
 
 const fallbackProfileImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85';
 
@@ -27,7 +38,6 @@ function RailControls({ onPrev, onNext, label }) {
 }
 
 function App({ user, profileUser = user }) {
-  const [openService, setOpenService] = useState(null);
   const [activeReview, setActiveReview] = useState(0);
   const [connected, setConnected] = useState(false);
   const metadata = profileUser?.user_metadata || {};
@@ -37,22 +47,21 @@ function App({ user, profileUser = user }) {
   const phone = metadata.phone || 'Not provided';
   const location = metadata.location || 'Location not provided';
   const portfolio = metadata.portfolio || '';
-  const bioParagraphs = (metadata.bio || 'A member of the APX.ph business network.').split(/\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
+  const bioParagraphs = (metadata.bio || 'A member of the APX.ph B2B platform.').split(/\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
   const memberSince = profileUser?.created_at ? new Date(profileUser.created_at).getFullYear() : new Date().getFullYear();
   const updatedDate = profileUser?.updated_at ? new Date(profileUser.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently';
   const profileImage = metadata.avatar_url || fallbackProfileImage;
   const isOwnProfile = !profileUser?.id || profileUser.id === user?.id;
   const personalize = (text) => text.replaceAll('Karen', firstName);
-  const profileServices = Array.isArray(metadata.services) && metadata.services.length ? metadata.services : defaultServices;
-  const servicesRail = useRef(null);
+  const profileId = profileUser?.id;
+  const memberOpportunities = [...storedOpportunitiesLocal(), ...opportunitySeed];
+  const memberSupplies = [...storedSuppliers(), ...supplierSeed];
+  const myOpportunities = profileId ? memberOpportunities.filter((post) => post.ownerId === profileId) : [];
+  const mySupplies = profileId ? memberSupplies.filter((supplier) => supplier.ownerId === profileId) : [];
   const reviewsRail = useRef(null);
   const handleLogout = async () => {
     if (supabase) await supabase.auth.signOut();
     navigate('/login');
-  };
-
-  const slideServices = (direction) => {
-    servicesRail.current?.scrollBy({ left: direction * 340, behavior: 'smooth' });
   };
 
   const slideReviews = (direction) => {
@@ -70,7 +79,7 @@ function App({ user, profileUser = user }) {
           <article className="profile-photo-card card-surface">
             <div className="photo-overlay" />
             <img src={profileImage} alt={`${displayName} profile portrait`} />
-            <div className="verified-orb" aria-label="Verified member"><Icon name="check" size={15} /></div>
+            <span className="verified-badge" aria-label="Verified member"><Icon name="check" size={13} /> Verified</span>
             <div className="member-badge">
               <span className="eyebrow">Member</span>
               <strong>{displayName}</strong>
@@ -118,61 +127,48 @@ function App({ user, profileUser = user }) {
           </article>
         </section>
 
-        <section className="container services-section" id="services" aria-labelledby="services-title">
+        <section className="container profile-listings" id="supplies" aria-labelledby="supplies-title">
           <div className="section-topline">
             <div>
-                <span className="section-kicker">03 / what {firstName} offers</span>
-              <h2 id="services-title">Services<span className="title-dot">.</span></h2>
+              <span className="section-kicker">03 / supplies</span>
+              <h2 id="supplies-title">{isOwnProfile ? 'My supplies' : `${firstName}'s supplies`}<span className="title-dot">.</span></h2>
             </div>
-            <div className="section-actions">
-              <span className="rail-note">Scroll to explore</span>
-              <RailControls label="Service navigation" onPrev={() => slideServices(-1)} onNext={() => slideServices(1)} />
-            </div>
+            {isOwnProfile && <button className="profile-list-action" type="button" onClick={() => navigate('/suppliers/new')}><Icon name="plus" size={14} /> Add new supply</button>}
           </div>
+          {mySupplies.length === 0 ? (
+            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'List an item for sale to show it here and in the suppliers directory.' : `${firstName} has not listed any supplies yet.`}</p>{isOwnProfile && <button type="button" onClick={() => navigate('/suppliers/new')}>Add new supply</button>}</div>
+          ) : (
+            <div className="profile-feed-list">
+              {mySupplies.map((supplier) => {
+                const item = supplier.items?.[0];
+                return <button className="profile-feed-row" type="button" key={supplier.id} onClick={() => navigate(`/suppliers?open=${supplier.id}`)}><span className="profile-feed-main"><strong>{supplier.name}</strong><small>{item ? `${item.name}${item.price ? ` · ${item.price}` : ''}` : supplier.category}</small></span><span className="profile-feed-cell">{supplier.category}</span><span className="profile-feed-cell">{cityOf(supplier)}</span><span className="profile-feed-view">View ↗</span></button>;
+              })}
+            </div>
+          )}
+        </section>
 
-          <div className="services-rail" ref={servicesRail}>
-            {profileServices.map((service, index) => {
-              const isOpen = openService === index;
-              return (
-                <article className={`service-card ${isOpen ? 'service-card--open' : ''}`} key={service.title}>
-                  <div className="service-media" style={{ backgroundImage: `url(${service.image})` }} role="img" aria-label={`${service.title} placeholder image`}>
-                    <div className="service-media-shade" />
-                    <span className="service-tag">{service.category}</span>
-                    <span className="service-rating"><Icon name="star" size={12} /> {service.rating}</span>
-                    <span className="service-index">0{index + 1}</span>
-                  </div>
-                  <div className="service-card-body">
-                    <div className="service-card-heading">
-                      <div>
-                        <h3>{service.title}</h3>
-                        <p>{personalize(service.summary)}</p>
-                      </div>
-                      <span className="service-price">{service.price}</span>
-                    </div>
-                    <button className="service-toggle" type="button" onClick={() => setOpenService(isOpen ? null : index)} aria-expanded={isOpen}>
-                      <span>{isOpen ? 'Close details' : 'View details'}</span>
-                      <span className={`toggle-icon ${isOpen ? 'toggle-icon--open' : ''}`}><Icon name={isOpen ? 'close' : 'plus'} size={16} /></span>
-                    </button>
-                    <div className={`service-details ${isOpen ? 'service-details--open' : ''}`}>
-                      <p>{personalize(service.detail)}</p>
-                      <span className="deliverables-label">Includes</span>
-                      <ul>{service.deliverables.map((item) => <li key={item}><Icon name="check" size={13} />{item}</li>)}</ul>
-                      <button className="cta-button" type="button">Ask about this service <Icon name="arrowRight" size={15} /></button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-            <div className="rail-spacer" aria-hidden="true" />
+        <section className="container profile-listings profile-listings--alt" id="opportunities" aria-labelledby="opportunities-title">
+          <div className="section-topline">
+            <div>
+              <span className="section-kicker">04 / opportunities</span>
+              <h2 id="opportunities-title">{isOwnProfile ? 'My opportunities' : `${firstName}'s opportunities`}<span className="title-dot">.</span></h2>
+            </div>
+            {isOwnProfile && <button className="profile-list-action" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={14} /> Add new opportunity</button>}
           </div>
-          <div className="section-footnote"><span><span className="footnote-dot" /> Services and details are managed from Edit Profile</span><span className="footnote-count">{profileServices.length} {profileServices.length === 1 ? 'service' : 'services'}</span></div>
+          {myOpportunities.length === 0 ? (
+            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'Post a quote request to show it here and on the opportunities feed.' : `${firstName} has not posted any quote requests yet.`}</p>{isOwnProfile && <button type="button" onClick={() => navigate('/opportunities/new')}>Add new opportunity</button>}</div>
+          ) : (
+            <div className="profile-feed-list">
+              {myOpportunities.map((post) => <button className="profile-feed-row" type="button" key={post.id} onClick={() => navigate(`/opportunities/${post.id}`)}><span className="profile-feed-main"><strong>{post.title}</strong><small>{post.posted || 'Just now'}</small></span><span className="profile-feed-cell">{post.category}</span><span className="profile-feed-cell">{post.budget}</span><span className="profile-feed-view">View ↗</span></button>)}
+            </div>
+          )}
         </section>
 
         <section className="reviews-section" id="reviews" aria-labelledby="reviews-title">
           <div className="container reviews-inner">
             <div className="section-topline reviews-heading">
               <div>
-                <span className="section-kicker">04 / community notes</span>
+                <span className="section-kicker">05 / community notes</span>
                 <h2 id="reviews-title">{firstName}'s Reviews<span className="title-dot">.</span></h2>
                 <p className="review-subtitle">In total 256 placeholder reviews</p>
               </div>
@@ -193,7 +189,6 @@ function App({ user, profileUser = user }) {
                       <div className="score"><span className="stars">★★★★★</span><strong>{review.score}</strong></div>
                     </div>
                     <p>“{personalize(review.quote)}”</p>
-                    <div className="review-card-bottom"><span>Community review</span><span>↗</span></div>
                   </article>
                 ))}
               </div>

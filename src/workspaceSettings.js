@@ -2,7 +2,7 @@ const STORAGE_KEY = 'apx-workspace-settings';
 
 export const DEFAULT_SETTINGS = {
   brandName: 'APX.ph',
-  tagline: 'BUSINESS NETWORK',
+  tagline: 'B2B',
   logo: '/apx-logo.jpg',
   bodyFont: "'DM Sans', sans-serif",
   headingFont: "'Plus Jakarta Sans', sans-serif",
@@ -53,7 +53,9 @@ export function loadSettings() {
   try {
     const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null');
     if (!stored || typeof stored !== 'object') return { ...DEFAULT_SETTINGS };
-    return { ...DEFAULT_SETTINGS, ...stored };
+    const merged = { ...DEFAULT_SETTINGS, ...stored };
+    if (merged.tagline === 'BUSINESS NETWORK') merged.tagline = DEFAULT_SETTINGS.tagline;
+    return merged;
   } catch {
     return { ...DEFAULT_SETTINGS };
   }

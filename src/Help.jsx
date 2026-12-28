@@ -3,7 +3,7 @@ import { AppFrame, Icon } from './shared.jsx';
 
 const helpTopics = [
   { id: 'h1', category: 'Getting started', title: 'How do I complete my profile?', answer: 'Open your Profile from the sidebar, choose Edit Profile, then update your identity, role, location, introduction, services, profile image, and resume. Select Save and continue when you are ready.' },
-  { id: 'h2', category: 'Getting started', title: 'How do I create an opportunity?', answer: 'Choose New opportunity from the sidebar or open Opportunities and select the create action. Add a clear title, category, budget, and description, then publish it to your business network.' },
+  { id: 'h2', category: 'Getting started', title: 'How do I create an opportunity?', answer: 'Choose New opportunity from the sidebar or open Opportunities and select the create action. Add a clear title, category, budget, and description, then publish it to the APX.ph B2B platform.' },
   { id: 'h3', category: 'Messages', title: 'How do Messages work?', answer: 'Select a conversation from the Messages list. You can search conversations, filter unread or favorite threads, and send a message from the composer. Your local workspace keeps sent messages after refresh.' },
   { id: 'h4', category: 'Profile', title: 'How do I edit my services?', answer: 'Open Profile, select Edit Profile, and scroll to Services. You can add, remove, and update service names, categories, rates, summaries, details, and deliverables.' },
   { id: 'h5', category: 'Account', title: 'Can I sign in with a username?', answer: 'Yes. APX.ph supports both your registered username and your email address. New accounts choose a username during registration.' },

@@ -100,6 +100,7 @@ export function AppRail({ current, collapsed, onToggle }) {
     return () => window.removeEventListener('apx-settings', sync);
   }, []);
   const [avatarUrl, setAvatarUrl] = useState('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80');
+  const [userName, setUserName] = useState('');
   useEffect(() => {
     let mounted = true;
     supabase?.auth.getUser().then(({ data }) => {
@@ -107,6 +108,7 @@ export function AppRail({ current, collapsed, onToggle }) {
       setIsAuthenticated(Boolean(data.user));
       setIsAdmin(data.user?.email?.toLowerCase() === 'admin@apx.ph' || data.user?.app_metadata?.role === 'admin' || data.user?.user_metadata?.role === 'admin');
       if (data.user?.user_metadata?.avatar_url) setAvatarUrl(data.user.user_metadata.avatar_url);
+      if (data.user) setUserName(data.user.user_metadata?.display_name || data.user.email?.split('@')[0] || '');
     });
     return () => { mounted = false; };
   }, []);
@@ -140,9 +142,17 @@ export function AppRail({ current, collapsed, onToggle }) {
           <button className="rail-brand" type="button" onClick={() => navigate('/opportunities')} aria-label="Return to the opportunities homepage"><span className="rail-brand-mark"><img src={branding.logo} alt={`${branding.brandName} logo`} /></span><span className="rail-brand-copy"><strong>{branding.brandName}</strong><small>{branding.tagline}</small></span></button>
         </div>
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
-        {isAuthenticated && <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" /></button>}
+        {isAuthenticated && <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" />{userName && <span className="rail-user-name" title={userName}>{userName}</span>}</button>}
         <button className={`rail-action ${current === 'home' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities')} aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span></button>
+        {isAuthenticated && <div className="rail-quick" role="group" aria-label="Opportunity shortcuts">
+          <button className={`rail-quick-item ${current === 'my-opportunities' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities/my')}><Icon name="listView" size={15} /> My opportunities</button>
+          <button className="rail-quick-item" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={15} /> Add new opportunity</button>
+        </div>}
         <button className={`rail-action ${current === 'suppliers' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers')} aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span></button>
+        {isAuthenticated && <div className="rail-quick" role="group" aria-label="Supply shortcuts">
+          <button className={`rail-quick-item ${current === 'my-supplies' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers/my')}><Icon name="listView" size={15} /> My supplies</button>
+          <button className="rail-quick-item" type="button" onClick={() => navigate('/suppliers/new')}><Icon name="plus" size={15} /> Add new supply</button>
+        </div>}
         {isAuthenticated && <><span className="rail-section-label">Workspace</span>
           <nav className="rail-nav" aria-label="Primary navigation">
             {railItems.filter((item) => !item.adminOnly).map((item) => (
