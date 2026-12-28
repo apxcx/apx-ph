@@ -3006,3 +3006,40 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .profile-feed-row > .profile-feed-cell:nth-of-type(2) { display: none; }
   .profile-feed-row > .profile-feed-cell:nth-of-type(3) { display: block; }
 }
+
+/* Tablet profile header refinement */
+@media (min-width: 621px) and (max-width: 940px) {
+  .profile-page-toolbar,
+  .profile-page-toolbar.container {
+    width: calc(100% - 32px);
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 18px auto 8px;
+    padding: 0;
+  }
+  .profile-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+  .profile-edit-button,
+  .profile-utility-button {
+    min-height: 38px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .profile-grid {
+    width: calc(100% - 32px);
+    margin-top: 12px;
+    gap: 12px;
+  }
+  .profile-grid .card-surface { min-width: 0; }
+  .profile-grid .info-card,
+  .profile-grid .about-card { padding: 20px; }
+  .profile-grid .card-heading-row { gap: 10px; }
+  .profile-grid .verified-tile { padding: 14px; }
+}
