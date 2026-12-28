@@ -2984,3 +2984,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .profile-listings .section-topline { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 16px; }
   .profile-listings .profile-list-action { margin-bottom: 0; }
 }
+
+/* Keep the final profile listing from touching the Reviews band */
+.profile-listings--alt { margin-bottom: 48px; }
+@media (max-width: 767px) {
+  .profile-listings--alt { margin-bottom: 34px; }
+}
