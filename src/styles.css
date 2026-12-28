@@ -3043,3 +3043,17 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .profile-grid .card-heading-row { gap: 10px; }
   .profile-grid .verified-tile { padding: 14px; }
 }
+
+/* Opportunities and Suppliers accordions */
+.rail-accordion { width: 100%; }
+.rail-accordion .rail-action { margin-bottom: 8px; }
+.rail-action-chevron { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; color: currentColor; transition: transform 180ms ease; }
+.rail-accordion.is-open .rail-action-chevron { transform: rotate(180deg); }
+.rail-accordion .rail-quick { max-height: 0; overflow: hidden; opacity: 0; margin: 0; transition: max-height 180ms ease, opacity 160ms ease, margin 180ms ease; }
+.rail-accordion.is-open .rail-quick { max-height: 96px; opacity: 1; margin: 0 0 14px; }
+.app-rail.is-collapsed .rail-action-chevron { display: none; }
+.app-rail.is-collapsed .rail-quick { max-height: 0; margin: 0; }
+@media (max-width: 940px) {
+  .rail-action-chevron { display: none; }
+  .rail-accordion .rail-quick { max-height: 0; margin: 0; }
+}
