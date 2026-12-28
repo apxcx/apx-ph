@@ -2959,3 +2959,13 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .thread-back-button:hover { background: #f8f9fa; }
   .thread-header { padding: 18px 18px 14px; }
 }
+
+/* Rail profile row: avatar + name side by side */
+.rail-avatar-button:has(.rail-user-name) { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin: 34px 0 22px; padding: 0 10px 0 6px; border-radius: 0; }
+.rail-avatar-button .rail-avatar { flex: 0 0 auto; }
+.rail-avatar-button .rail-user-name { display: block; max-width: none; min-width: 0; margin: 0; flex: 1 1 auto; color: #fff; font-size: 15px; font-weight: 600; }
+.app-rail.is-collapsed .rail-avatar-button:has(.rail-user-name) { width: 34px; min-height: 34px; justify-content: center; margin: 15px 0 9px; padding: 0; }
+.app-frame:not(.is-rail-collapsed) .app-rail .rail-avatar-button:has(.rail-user-name) { width: 100%; height: auto; min-height: 52px; display: flex; align-items: center; justify-content: flex-start; align-self: stretch; gap: 12px; margin: 34px 0 22px; padding: 0 10px 0 6px; border-radius: 0; }
+.app-frame.is-rail-collapsed .app-rail .rail-avatar-button:has(.rail-user-name) { width: 34px; min-height: 34px; height: 34px; justify-content: center; align-self: center; margin: 15px 0 9px; padding: 0; border-radius: 50%; }
+.rail-avatar-button .rail-user-name { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-frame .app-rail .rail-avatar-button:has(.rail-user-name):hover, .app-frame .app-rail .rail-avatar-button:has(.rail-user-name).is-active { background: rgba(255,255,255,.06); }
