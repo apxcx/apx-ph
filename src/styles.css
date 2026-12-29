@@ -3128,6 +3128,13 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .reviews-row { display: block; }
 .reviews-rail { display: grid; gap: 11px; width: 100%; }
 .review-card { width: 100%; min-height: 0; }
+
+/* Give the public rail a clearer break between the brand controls and Opportunities. */
+@media (min-width: 621px) {
+  .app-frame:not(.is-rail-collapsed) .app-rail > .rail-collapse-toggle + .rail-accordion {
+    margin-top: 14px;
+  }
+}
 .bid-unavailable { display: grid; gap: 7px; margin-top: 21px; padding: 16px; border: 1px solid #ead6d1; background: #fff8f6; color: var(--muted); }
 .bid-unavailable strong { color: var(--ink); font-size: 14px; }
 .bid-unavailable span { font-size: 13px; line-height: 1.5; }
