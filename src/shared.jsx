@@ -126,11 +126,13 @@ export function AppRail({ current, collapsed, onToggle }) {
   const supplyNestedActive = current === 'my-supplies' || currentPath === '/suppliers/new' || currentPath.endsWith('/edit');
   const [opportunitiesOpen, setOpportunitiesOpen] = useState(() => {
     const stored = window.localStorage.getItem('apx-opportunities-group-open');
-    return stored !== null ? stored === 'true' : opportunityNestedActive;
+    const suppliersStored = window.localStorage.getItem('apx-suppliers-group-open');
+    return opportunityNestedActive || (stored === 'true' && suppliersStored !== 'true');
   });
   const [suppliersOpen, setSuppliersOpen] = useState(() => {
     const stored = window.localStorage.getItem('apx-suppliers-group-open');
-    return stored !== null ? stored === 'true' : supplyNestedActive;
+    const opportunitiesStored = window.localStorage.getItem('apx-opportunities-group-open');
+    return supplyNestedActive || (stored === 'true' && opportunitiesStored !== 'true');
   });
   useEffect(() => {
     if (adminActive) setAdminOpen(true);
@@ -138,13 +140,31 @@ export function AppRail({ current, collapsed, onToggle }) {
   useEffect(() => {
     if (opportunityNestedActive) {
       setOpportunitiesOpen(true);
+      setSuppliersOpen(false);
       window.localStorage.setItem('apx-opportunities-group-open', 'true');
+      window.localStorage.setItem('apx-suppliers-group-open', 'false');
     }
-    if (supplyNestedActive) {
+    if (!opportunityNestedActive && supplyNestedActive) {
+      setOpportunitiesOpen(false);
       setSuppliersOpen(true);
+      window.localStorage.setItem('apx-opportunities-group-open', 'false');
       window.localStorage.setItem('apx-suppliers-group-open', 'true');
     }
   }, [opportunityNestedActive, supplyNestedActive]);
+  const openOpportunities = () => {
+    setOpportunitiesOpen(true);
+    setSuppliersOpen(false);
+    window.localStorage.setItem('apx-opportunities-group-open', 'true');
+    window.localStorage.setItem('apx-suppliers-group-open', 'false');
+    navigate('/opportunities');
+  };
+  const openSuppliers = () => {
+    setOpportunitiesOpen(false);
+    setSuppliersOpen(true);
+    window.localStorage.setItem('apx-opportunities-group-open', 'false');
+    window.localStorage.setItem('apx-suppliers-group-open', 'true');
+    navigate('/suppliers');
+  };
   const toggleAdminGroup = () => setAdminOpen((value) => {
     const next = !value;
     window.localStorage.setItem('apx-admin-group-open', String(next));
@@ -168,14 +188,14 @@ export function AppRail({ current, collapsed, onToggle }) {
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         {isAuthenticated && <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" />{userName && <span className="rail-user-name" title={userName}>{userName}</span>}</button>}
         <div className={`rail-accordion ${opportunitiesOpen ? 'is-open' : ''}`}>
-          <button className={`rail-action ${current === 'home' || opportunityNestedActive ? 'is-active' : ''}`} type="button" onClick={() => { setOpportunitiesOpen(true); window.localStorage.setItem('apx-opportunities-group-open', 'true'); navigate('/opportunities'); }} aria-expanded={opportunitiesOpen} aria-controls="rail-opportunities-menu" aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
+          <button className={`rail-action ${current === 'home' || opportunityNestedActive ? 'is-active' : ''}`} type="button" onClick={openOpportunities} aria-expanded={opportunitiesOpen} aria-controls="rail-opportunities-menu" aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
           <div className="rail-quick" id="rail-opportunities-menu" role="group" aria-label="Opportunity shortcuts">
             <button className={`rail-quick-item ${current === 'my-opportunities' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/opportunities/my' : '/login')}><Icon name="listView" size={15} /> My opportunities</button>
             <button className={`rail-quick-item ${current === 'opportunities-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/opportunities/new' : '/login')}><Icon name="plus" size={15} /> Add new opportunity</button>
           </div>
         </div>
         <div className={`rail-accordion ${suppliersOpen ? 'is-open' : ''}`}>
-          <button className={`rail-action ${current === 'suppliers' || supplyNestedActive ? 'is-active' : ''}`} type="button" onClick={() => { setSuppliersOpen(true); window.localStorage.setItem('apx-suppliers-group-open', 'true'); navigate('/suppliers'); }} aria-expanded={suppliersOpen} aria-controls="rail-suppliers-menu" aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
+          <button className={`rail-action ${current === 'suppliers' || supplyNestedActive ? 'is-active' : ''}`} type="button" onClick={openSuppliers} aria-expanded={suppliersOpen} aria-controls="rail-suppliers-menu" aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
           <div className="rail-quick" id="rail-suppliers-menu" role="group" aria-label="Supply shortcuts">
             <button className={`rail-quick-item ${current === 'my-supplies' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/suppliers/my' : '/login')}><Icon name="listView" size={15} /> My supplies</button>
             <button className={`rail-quick-item ${current === 'suppliers-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/suppliers/new' : '/login')}><Icon name="plus" size={15} /> Add new supply</button>
