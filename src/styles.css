@@ -3126,6 +3126,29 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-frame.is-rail-collapsed .app-rail .rail-accordion + .rail-accordion .rail-action { margin-top: 0; }
 }
 
+/* Keep the icon-only Opportunities and Suppliers controls circular and separated. */
+@media (max-width: 940px) {
+  .app-rail .rail-accordion .rail-action {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    border-radius: 50%;
+  }
+  .app-rail .rail-accordion + .rail-accordion { margin-top: 8px; }
+}
+
+@media (min-width: 941px) {
+  .app-rail.is-collapsed .rail-accordion .rail-action {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    border-radius: 50%;
+  }
+  .app-rail.is-collapsed .rail-accordion + .rail-accordion { margin-top: 8px; }
+}
+
 /* Stacked member reviews and supply-aware bidding */
 .reviews-row { display: block; }
 
