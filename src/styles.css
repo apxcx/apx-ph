@@ -3168,6 +3168,15 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail.is-collapsed .rail-item.is-active { width: 44px; min-height: 44px; }
 }
 
+/* Align both parent controls with the centered collapse arrow and profile avatar. */
+@media (max-width: 940px) {
+  .app-rail .rail-accordion .rail-action { margin-inline: auto; }
+}
+
+@media (min-width: 941px) {
+  .app-rail.is-collapsed .rail-accordion .rail-action { margin-inline: auto; }
+}
+
 /* Add breathing room between the collapse arrow and the first Home control. */
 @media (max-width: 940px) {
   .app-rail > .rail-collapse-toggle { margin-bottom: 14px; }
