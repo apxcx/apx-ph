@@ -3126,6 +3126,16 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 
 /* Stacked member reviews and supply-aware bidding */
 .reviews-row { display: block; }
+
+/* Keep directory accordions functional on expanded tablet rails as well as desktop. */
+@media (max-width: 940px) {
+  .app-frame:not(.is-rail-collapsed) .rail-action-chevron { display: inline-flex; }
+  .app-frame:not(.is-rail-collapsed) .rail-accordion.is-open .rail-quick {
+    max-height: 96px;
+    opacity: 1;
+    margin: 0 0 14px;
+  }
+}
 .reviews-rail { display: grid; gap: 11px; width: 100%; }
 .review-card { width: 100%; min-height: 0; }
 
