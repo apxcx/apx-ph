@@ -121,14 +121,26 @@ export function AppRail({ current, collapsed, onToggle }) {
   const currentPath = window.location.pathname;
   const opportunityNestedActive = current === 'my-opportunities' || currentPath === '/opportunities/new';
   const supplyNestedActive = current === 'my-supplies' || currentPath === '/suppliers/new' || currentPath.endsWith('/edit');
-  const [opportunitiesOpen, setOpportunitiesOpen] = useState(opportunityNestedActive);
-  const [suppliersOpen, setSuppliersOpen] = useState(supplyNestedActive);
+  const [opportunitiesOpen, setOpportunitiesOpen] = useState(() => {
+    const stored = window.localStorage.getItem('apx-opportunities-group-open');
+    return stored !== null ? stored === 'true' : opportunityNestedActive;
+  });
+  const [suppliersOpen, setSuppliersOpen] = useState(() => {
+    const stored = window.localStorage.getItem('apx-suppliers-group-open');
+    return stored !== null ? stored === 'true' : supplyNestedActive;
+  });
   useEffect(() => {
     if (adminActive) setAdminOpen(true);
   }, [adminActive]);
   useEffect(() => {
-    if (opportunityNestedActive) setOpportunitiesOpen(true);
-    if (supplyNestedActive) setSuppliersOpen(true);
+    if (opportunityNestedActive) {
+      setOpportunitiesOpen(true);
+      window.localStorage.setItem('apx-opportunities-group-open', 'true');
+    }
+    if (supplyNestedActive) {
+      setSuppliersOpen(true);
+      window.localStorage.setItem('apx-suppliers-group-open', 'true');
+    }
   }, [opportunityNestedActive, supplyNestedActive]);
   const toggleAdminGroup = () => setAdminOpen((value) => {
     const next = !value;
@@ -153,14 +165,14 @@ export function AppRail({ current, collapsed, onToggle }) {
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         {isAuthenticated && <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" />{userName && <span className="rail-user-name" title={userName}>{userName}</span>}</button>}
         <div className={`rail-accordion ${opportunitiesOpen ? 'is-open' : ''}`}>
-          <button className={`rail-action ${current === 'home' || opportunityNestedActive ? 'is-active' : ''}`} type="button" onClick={() => { setOpportunitiesOpen(true); navigate('/opportunities'); }} aria-expanded={opportunitiesOpen} aria-controls="rail-opportunities-menu" aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
+          <button className={`rail-action ${current === 'home' || opportunityNestedActive ? 'is-active' : ''}`} type="button" onClick={() => { setOpportunitiesOpen(true); window.localStorage.setItem('apx-opportunities-group-open', 'true'); navigate('/opportunities'); }} aria-expanded={opportunitiesOpen} aria-controls="rail-opportunities-menu" aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
           {isAuthenticated && <div className="rail-quick" id="rail-opportunities-menu" role="group" aria-label="Opportunity shortcuts">
             <button className={`rail-quick-item ${current === 'my-opportunities' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities/my')}><Icon name="listView" size={15} /> My opportunities</button>
             <button className={`rail-quick-item ${current === 'opportunities-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={15} /> Add new opportunity</button>
           </div>}
         </div>
         <div className={`rail-accordion ${suppliersOpen ? 'is-open' : ''}`}>
-          <button className={`rail-action ${current === 'suppliers' || supplyNestedActive ? 'is-active' : ''}`} type="button" onClick={() => { setSuppliersOpen(true); navigate('/suppliers'); }} aria-expanded={suppliersOpen} aria-controls="rail-suppliers-menu" aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
+          <button className={`rail-action ${current === 'suppliers' || supplyNestedActive ? 'is-active' : ''}`} type="button" onClick={() => { setSuppliersOpen(true); window.localStorage.setItem('apx-suppliers-group-open', 'true'); navigate('/suppliers'); }} aria-expanded={suppliersOpen} aria-controls="rail-suppliers-menu" aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
           {isAuthenticated && <div className="rail-quick" id="rail-suppliers-menu" role="group" aria-label="Supply shortcuts">
             <button className={`rail-quick-item ${current === 'my-supplies' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers/my')}><Icon name="listView" size={15} /> My supplies</button>
             <button className={`rail-quick-item ${current === 'suppliers-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers/new')}><Icon name="plus" size={15} /> Add new supply</button>
