@@ -3168,6 +3168,19 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail.is-collapsed .rail-item.is-active { width: 44px; min-height: 44px; }
 }
 
+/* Add breathing room between the collapse arrow and the first Home control. */
+@media (max-width: 940px) {
+  .app-rail > .rail-collapse-toggle { margin-bottom: 14px; }
+}
+
+@media (min-width: 941px) and (max-width: 1180px) {
+  .app-rail > .rail-collapse-toggle { margin-bottom: 14px; }
+}
+
+@media (min-width: 1181px) {
+  .app-rail.is-collapsed > .rail-collapse-toggle { margin-bottom: 14px; }
+}
+
 /* Stacked member reviews and supply-aware bidding */
 .reviews-row { display: block; }
 
