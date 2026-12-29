@@ -289,6 +289,7 @@ function SupplierRow({ supplier, onOpen, onDelete }) {
         {supplier.verified && <span className="supplier-verified" title="Verified supplier"><Icon name="check" size={11} /> <span className="supplier-verified-text">Verified</span></span>}
       </div>
       <span className="supplier-category-cell">{supplier.category}</span>
+      <span className="supplier-price-cell"><span className="supplier-mobile-label">Price: </span>{supplier.items?.[0]?.price || 'On request'}</span>
       <span className="supplier-location-cell"><span className="supplier-mobile-label">Location: </span>{cityOf(supplier)}</span>
       <span className="supplier-lead-cell"><span className="supplier-mobile-label">Lead time: </span>{supplier.leadTime}</span>
       <div className="supplier-row-actions"><button type="button" onClick={(event) => { event.stopPropagation(); onOpen(); }}>View</button>{onDelete && <button className="supplier-row-delete" type="button" onClick={(event) => { event.stopPropagation(); onDelete(); }}>Delete</button>}</div>
