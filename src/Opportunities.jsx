@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
+import { storedSuppliers } from './Suppliers.jsx';
 
 export const opportunitySeed = [
   {
@@ -434,13 +435,16 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails }) {
   );
 }
 
-function BidAction({ loggedIn, proposalOpen, setProposalOpen }) {
+function BidAction({ loggedIn, user, proposalOpen, setProposalOpen }) {
+  const supplies = loggedIn && user?.id ? storedSuppliers().filter((supplier) => supplier.ownerId === user.id) : [];
+  const [selectedSupply, setSelectedSupply] = useState('');
   if (!loggedIn) return <button className="apply-button apply-button--login" type="button" onClick={() => navigate('/login')}>Log in to Bid <Icon name="arrowRight" size={16} /></button>;
+  if (!supplies.length) return <div className="bid-unavailable"><strong>You need a My Supplies listing to bid.</strong><span>Add at least one supply first, then return to this opportunity.</span><button className="apply-button" type="button" onClick={() => navigate('/suppliers/new')}>Add a supply <Icon name="arrowRight" size={16} /></button></div>;
   if (!proposalOpen) return <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Bid <Icon name="arrowRight" size={16} /></button>;
-  return <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); setProposalOpen(false); }}><div className="proposal-heading"><span>Mock bid</span><span>Local only</span></div><textarea rows="5" placeholder="Write a short introduction and outline your quote, delivery terms, and lead time…" /><button className="apply-button" type="submit">Submit bid <Icon name="send" size={15} /></button></form>;
+  return <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); if (!selectedSupply) return; setProposalOpen(false); }}><div className="proposal-heading"><span>Submit a bid</span><span>Local only</span></div><label className="proposal-field">Supply<select value={selectedSupply} onChange={(event) => setSelectedSupply(event.target.value)} required><option value="">Select one of your supplies</option>{supplies.map((supplier) => <option value={supplier.id} key={supplier.id}>{supplier.name}{supplier.items?.[0]?.name ? ` · ${supplier.items[0].name}` : ''}</option>)}</select></label><textarea rows="5" placeholder="Write a short introduction and outline your quote, delivery terms, and lead time…" /><button className="apply-button" type="submit" disabled={!selectedSupply}>Submit bid <Icon name="send" size={15} /></button></form>;
 }
 
-function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments, commentsOpen, draft, setDraft, onSubmitComment, currentAvatar, loggedIn = true }) {
+function OpportunityDetail({ post, onClose, onLike, onBookmark, user, loggedIn = true }) {
   const [proposalOpen, setProposalOpen] = useState(false);
   if (!post) return null;
   return (
@@ -455,9 +459,8 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, onToggleComments
           <div className="detail-section"><span className="detail-section-label">About this request</span><p>{post.description}</p></div>
           <div className="detail-section"><span className="detail-section-label">Items and scope</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></div>
           <div className="detail-section"><span className="detail-section-label">Supplier requirements</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></div>
-          <div className="detail-actions"><button className={`detail-action ${post.liked ? 'is-liked' : ''}`} type="button" onClick={() => onLike(post.id)}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'} <span>{post.likes}</span></button><button className={`detail-action ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button><button className={`detail-action ${commentsOpen ? 'is-commenting' : ''}`} type="button" onClick={() => onToggleComments(post.id)}><Icon name="comment" size={17} /> Comment</button></div>
-          {commentsOpen && <CommentThread post={post} draft={draft} setDraft={setDraft} onSubmit={onSubmitComment} currentAvatar={currentAvatar} />}
-          <BidAction loggedIn={loggedIn} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} />
+          <div className="detail-actions"><button className={`detail-action ${post.liked ? 'is-liked' : ''}`} type="button" onClick={() => onLike(post.id)}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'} <span>{post.likes}</span></button><button className={`detail-action ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
+          <BidAction loggedIn={loggedIn} user={user} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} />
           <p className="detail-disclaimer">This interaction is a frontend prototype. No bid is sent and no account data is stored.</p>
         </div>
       </aside>
@@ -488,9 +491,9 @@ export function OpportunityFullPage({ opportunityId, user }) {
                 <section className="detail-section"><span className="detail-section-label">Supplier requirements</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></section>
                 <section className="detail-section"><span className="detail-section-label">Attached brief</span><div className="full-detail-attachment"><img src={post.image} alt="Placeholder procurement brief" /><div><strong>{post.attachmentLabel}</strong><span>{post.attachmentMeta}</span></div></div></section>
               </div>
-              <aside className="full-detail-side"><div className="full-detail-side-card"><span className="detail-section-label">About the requester</span><strong>{post.client}</strong><p>{post.clientMeta}</p><span className="client-status"><i /> Verified requester</span></div><div className="full-detail-side-card"><span className="detail-section-label">Bids and questions</span><div className="full-detail-comments">{post.comments.length ? post.comments.map((comment) => <div key={comment.author}><strong>{comment.author}</strong><span>{comment.text}</span><small>{comment.time}</small></div>) : <p>No bids yet. Be the first to respond.</p>}</div></div></aside>
+              <aside className="full-detail-side"><div className="full-detail-side-card"><span className="detail-section-label">About the requester</span><strong>{post.client}</strong><p>{post.clientMeta}</p><span className="client-status"><i /> Verified requester</span></div></aside>
             </div>
-            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save request'}</button><BidAction loggedIn={loggedIn} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} /></div>
+            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save request'}</button><BidAction loggedIn={loggedIn} user={user} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} /></div>
           </article>
         </main>
       </div>
@@ -502,7 +505,7 @@ export function CreateOpportunityPage({ user }) {
   const metadata = user?.user_metadata || {};
   const displayName = metadata.display_name || user?.email?.split('@')[0] || 'Member';
   const avatar = metadata.avatar_url || fallbackUserAvatar;
-  const [form, setForm] = useState({ title: '', category: 'Medical Supplies', budget: '', timeline: '', description: '' });
+  const [form, setForm] = useState({ title: '', category: 'Medical Supplies', budget: '', budgetBasis: 'price_per_quantity', quantity: '1', timeline: '', description: '' });
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
@@ -510,6 +513,7 @@ export function CreateOpportunityPage({ user }) {
   const submit = (event) => {
     event.preventDefault();
     if (!form.title.trim() || !form.description.trim()) { setError('Add a title and a clear description before publishing.'); return; }
+    if (!Number.isInteger(Number(form.quantity)) || Number(form.quantity) < 1) { setError('Quantity must be at least 1.'); return; }
     setSaving(true);
     const tags = [form.category];
     const newPost = {
@@ -517,7 +521,7 @@ export function CreateOpportunityPage({ user }) {
       ownerId: user?.id || null,
       author: { name: displayName, role: metadata.role || 'Community member', image: avatar },
       title: form.title.trim(), category: form.category, tags,
-      budget: form.budget.trim() || 'Budget open', budgetType: 'Project budget', posted: 'Just now',
+      budget: form.budget.trim() || 'Budget open', budgetType: form.budgetBasis === 'price_per_quantity' ? 'Price per Quantity' : 'Total Budget', quantity: Number(form.quantity), budgetBasis: form.budgetBasis, posted: 'Just now',
       description: form.description.trim(), image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80',
       attachmentLabel: 'Opportunity brief', attachmentMeta: `${form.category} brief`, likes: 0, comments: [],
       timeline: form.timeline.trim() || 'To be discussed', scope: [], requirements: [], client: displayName,
@@ -537,7 +541,7 @@ export function CreateOpportunityPage({ user }) {
             <div className="create-opportunity-heading"><div><span className="section-kicker">Opportunity / 01</span><h1>Make room for<br /><em>the right fit</em><span className="title-dot">.</span></h1><p>Share a clear brief with the APX.ph community and start a useful conversation.</p></div><UserAvatar user={{ name: displayName, image: avatar }} size="large" /></div>
             <form className="create-opportunity-form" onSubmit={submit}>
               <label className="create-field create-field--wide">Opportunity title<input value={form.title} onChange={(event) => update('title', event.target.value)} placeholder="What kind of help are you looking for?" required /></label>
-              <div className="create-form-grid"><label className="create-field">Category<select value={form.category} onChange={(event) => update('category', event.target.value)}>{categories.slice(1).map((category) => <option key={category}>{category}</option>)}</select></label><label className="create-field">Budget<input value={form.budget} onChange={(event) => update('budget', (event.target.value))} placeholder="₱250,000–340,000 or open" /></label><label className="create-field">Timeline<input value={form.timeline} onChange={(event) => update('timeline', event.target.value)} placeholder="30 days" /></label></div>
+              <div className="create-form-grid"><label className="create-field">Category<select value={form.category} onChange={(event) => update('category', event.target.value)}>{categories.slice(1).map((category) => <option key={category}>{category}</option>)}</select></label><label className="create-field">Quantity<input type="number" min="1" step="1" value={form.quantity} onChange={(event) => update('quantity', event.target.value)} required /></label><label className="create-field">Budget<input value={form.budget} onChange={(event) => update('budget', event.target.value)} placeholder="₱250,000–340,000 or open" /></label><label className="create-field">Budget basis<select value={form.budgetBasis} onChange={(event) => update('budgetBasis', event.target.value)}><option value="price_per_quantity">Price per Quantity</option><option value="total_budget">Total Budget</option></select></label><label className="create-field">Timeline<input value={form.timeline} onChange={(event) => update('timeline', event.target.value)} placeholder="30 days" /></label></div>
               <label className="create-field create-field--wide">Description<textarea rows="8" value={form.description} onChange={(event) => update('description', event.target.value)} placeholder="Describe the context, the outcome you need, and what a good collaboration would look like." required /></label>
               {error && <p className="login-error" role="alert">{error}</p>}
               <div className="create-opportunity-actions"><span><Icon name="checkCircle" size={15} /> Posted as {displayName}</span><div><button className="onboarding-cancel-button" type="button" onClick={() => navigate('/opportunities')}>Cancel</button><button className="login-submit" type="submit" disabled={saving}>{saving ? 'Publishing…' : 'Publish opportunity'} <Icon name="arrowRight" size={16} /></button></div></div>
@@ -602,7 +606,7 @@ export default function Opportunities({ user, publicView = false, myOnly = false
           </div>
         </div>
       </main>
-      <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} onToggleComments={toggleComments} commentsOpen={commentsOpen === selectedPostId} draft={draft} setDraft={setDraft} onSubmitComment={submitComment} currentAvatar={currentAvatar} loggedIn={Boolean(user)} />
+      <OpportunityDetail post={selectedPost} onClose={() => { setSelectedPostId(null); setCommentsOpen(null); setDraft(''); }} onLike={toggleLike} onBookmark={toggleBookmark} user={user} loggedIn={Boolean(user)} />
       </div>
   );
 

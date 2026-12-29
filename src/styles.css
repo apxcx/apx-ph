@@ -3101,3 +3101,16 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-frame.is-rail-collapsed .app-rail .rail-accordion:has(+ .rail-accordion) .rail-action { margin-bottom: 8px; }
   .app-frame.is-rail-collapsed .app-rail .rail-accordion + .rail-accordion .rail-action { margin-top: 0; }
 }
+
+/* Stacked member reviews and supply-aware bidding */
+.reviews-row { display: block; }
+.reviews-rail { display: grid; gap: 11px; width: 100%; }
+.review-card { width: 100%; min-height: 0; }
+.bid-unavailable { display: grid; gap: 7px; margin-top: 21px; padding: 16px; border: 1px solid #ead6d1; background: #fff8f6; color: var(--muted); }
+.bid-unavailable strong { color: var(--ink); font-size: 14px; }
+.bid-unavailable span { font-size: 13px; line-height: 1.5; }
+.bid-unavailable .apply-button { margin-top: 5px; }
+.proposal-field { display: grid; gap: 7px; margin-top: 12px; color: var(--muted); font-size: 13px; }
+.proposal-field select { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: var(--ink); background: var(--tile); font: inherit; }
+.proposal-form .apply-button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
+@media (max-width: 620px) { .review-card { width: 100%; } .reviews-rail { gap: 9px; } }

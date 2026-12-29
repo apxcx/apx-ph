@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
 import { storedSuppliers, supplierSeed } from './Suppliers.jsx';
 import { opportunitySeed } from './Opportunities.jsx';
@@ -38,7 +38,6 @@ function RailControls({ onPrev, onNext, label }) {
 }
 
 function App({ user, profileUser = user }) {
-  const [activeReview, setActiveReview] = useState(0);
   const [connected, setConnected] = useState(false);
   const metadata = profileUser?.user_metadata || {};
   const displayName = metadata.display_name || profileUser?.email?.split('@')[0] || 'Member';
@@ -58,16 +57,9 @@ function App({ user, profileUser = user }) {
   const memberSupplies = [...storedSuppliers(), ...supplierSeed];
   const myOpportunities = profileId ? memberOpportunities.filter((post) => post.ownerId === profileId) : [];
   const mySupplies = profileId ? memberSupplies.filter((supplier) => supplier.ownerId === profileId) : [];
-  const reviewsRail = useRef(null);
   const handleLogout = async () => {
     if (supabase) await supabase.auth.signOut();
     navigate('/login');
-  };
-
-  const slideReviews = (direction) => {
-    const nextIndex = Math.max(0, Math.min(reviews.length - 1, activeReview + direction));
-    setActiveReview(nextIndex);
-    reviewsRail.current?.scrollBy({ left: direction * 360, behavior: 'smooth' });
   };
 
   return (
@@ -127,10 +119,27 @@ function App({ user, profileUser = user }) {
           </article>
         </section>
 
-        <section className="container profile-listings" id="supplies" aria-labelledby="supplies-title">
+        <section className="container profile-listings" id="opportunities" aria-labelledby="opportunities-title">
           <div className="section-topline">
             <div>
-              <span className="section-kicker">03 / supplies</span>
+              <span className="section-kicker">03 / opportunities</span>
+              <h2 id="opportunities-title">{isOwnProfile ? 'My opportunities' : `${firstName}'s opportunities`}<span className="title-dot">.</span></h2>
+            </div>
+            {isOwnProfile && <button className="profile-list-action" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={14} /> Add new opportunity</button>}
+          </div>
+          {myOpportunities.length === 0 ? (
+            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'Post a quote request to show it here and on the opportunities feed.' : `${firstName} has not posted any quote requests yet.`}</p></div>
+          ) : (
+            <div className="profile-feed-list">
+              {myOpportunities.map((post) => <button className="profile-feed-row" type="button" key={post.id} onClick={() => navigate(`/opportunities/${post.id}`)}><span className="profile-feed-main"><strong>{post.title}</strong><small>{post.posted || 'Just now'}</small></span><span className="profile-feed-cell">{post.category}</span><span className="profile-feed-cell">{post.budget}</span><span className="profile-feed-view">View ↗</span></button>)}
+            </div>
+          )}
+        </section>
+
+        <section className="container profile-listings profile-listings--alt" id="supplies" aria-labelledby="supplies-title">
+          <div className="section-topline">
+            <div>
+              <span className="section-kicker">04 / supplies</span>
               <h2 id="supplies-title">{isOwnProfile ? 'My supplies' : `${firstName}'s supplies`}<span className="title-dot">.</span></h2>
             </div>
             {isOwnProfile && <button className="profile-list-action" type="button" onClick={() => navigate('/suppliers/new')}><Icon name="plus" size={14} /> Add new supply</button>}
@@ -147,23 +156,6 @@ function App({ user, profileUser = user }) {
           )}
         </section>
 
-        <section className="container profile-listings profile-listings--alt" id="opportunities" aria-labelledby="opportunities-title">
-          <div className="section-topline">
-            <div>
-              <span className="section-kicker">04 / opportunities</span>
-              <h2 id="opportunities-title">{isOwnProfile ? 'My opportunities' : `${firstName}'s opportunities`}<span className="title-dot">.</span></h2>
-            </div>
-            {isOwnProfile && <button className="profile-list-action" type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={14} /> Add new opportunity</button>}
-          </div>
-          {myOpportunities.length === 0 ? (
-            <div className="profile-list-empty"><span>✦</span><p>{isOwnProfile ? 'Post a quote request to show it here and on the opportunities feed.' : `${firstName} has not posted any quote requests yet.`}</p></div>
-          ) : (
-            <div className="profile-feed-list">
-              {myOpportunities.map((post) => <button className="profile-feed-row" type="button" key={post.id} onClick={() => navigate(`/opportunities/${post.id}`)}><span className="profile-feed-main"><strong>{post.title}</strong><small>{post.posted || 'Just now'}</small></span><span className="profile-feed-cell">{post.category}</span><span className="profile-feed-cell">{post.budget}</span><span className="profile-feed-view">View ↗</span></button>)}
-            </div>
-          )}
-        </section>
-
         <section className="reviews-section" id="reviews" aria-labelledby="reviews-title">
           <div className="container reviews-inner">
             <div className="section-topline reviews-heading">
@@ -172,13 +164,10 @@ function App({ user, profileUser = user }) {
                 <h2 id="reviews-title">{firstName}'s Reviews<span className="title-dot">.</span></h2>
                 <p className="review-subtitle">In total 256 placeholder reviews</p>
               </div>
-              <div className="section-actions review-actions">
-                <span className="review-count"><strong>{String(activeReview + 1).padStart(2, '0')}</strong> / 05</span>
-                <RailControls label="Review navigation" onPrev={() => slideReviews(-1)} onNext={() => slideReviews(1)} />
-              </div>
+              <div className="section-actions review-actions"><span className="review-count"><strong>{reviews.length}</strong> reviews</span></div>
             </div>
             <div className="reviews-row">
-              <div className="reviews-rail" ref={reviewsRail}>
+              <div className="reviews-rail">
                 {reviews.map((review) => (
                   <article className="review-card" key={review.name}>
                     <div className="review-card-top">
@@ -192,7 +181,6 @@ function App({ user, profileUser = user }) {
                   </article>
                 ))}
               </div>
-              <button className="show-all-button" type="button"><span>Show all</span><Icon name="arrowUp" size={15} /></button>
             </div>
             <div className="reviews-footnote"><span className="footnote-dot" /> Reviews are placeholder content for layout exploration.</div>
           </div>
