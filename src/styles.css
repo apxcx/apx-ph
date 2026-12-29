@@ -466,6 +466,11 @@ img { display: block; max-width: 100%; }
 .login-index { color: var(--muted-2); font-size: 12px; letter-spacing: .1em; }
 .login-card h2 { margin: 34px 0 15px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(40px, 4vw, 57px); line-height: .91; letter-spacing: -.09em; }
 .login-card h2 em { color: var(--muted-2); font-style: normal; }
+.account-success-card { position: relative; }
+.account-success-icon { width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 23px; border: 1px solid #dce9df; color: #5e8b68; background: #f0f7f1; }
+.account-success-card h2 { max-width: 380px; font-size: clamp(32px, 3.4vw, 48px); line-height: .98; }
+.account-success-card h2 em { display: inline; color: var(--muted-2); }
+.account-success-login { margin-top: 30px; }
 .login-intro { max-width: 290px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .login-form { display: grid; gap: 16px; margin-top: 31px; }
 .login-form label { display: grid; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }

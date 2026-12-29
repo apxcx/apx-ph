@@ -7,6 +7,7 @@ import { ContractsPage, MessagesPage } from './Workspace.jsx';
 import { AppFrame, Icon } from './shared.jsx';
 import LoginPage from './Login.jsx';
 import RegisterPage from './Register.jsx';
+import AccountSuccessPage from './AccountSuccess.jsx';
 import OnboardingPage from './Onboarding.jsx';
 import { ForgotPasswordPage, ResetPasswordPage } from './PasswordRecovery.jsx';
 import AdminUsers from './AdminUsers.jsx';
@@ -79,9 +80,9 @@ function Router() {
     return !metadata.profile_complete || !metadata.display_name || !metadata.role || !metadata.location || !metadata.bio;
   };
 
-  const continueAfterAuth = async () => {
+  const continueAfterAuth = async (destination) => {
     const { data: { session } } = await supabase.auth.getSession();
-    const nextPath = profileIsIncomplete(session?.user) ? '/onboarding' : '/opportunities';
+    const nextPath = destination && session?.user ? destination : profileIsIncomplete(session?.user) ? '/onboarding' : '/opportunities';
     setAuthenticated(Boolean(session));
     setUser(session?.user || null);
     window.history.replaceState({}, '', nextPath);
@@ -89,7 +90,7 @@ function Router() {
   };
 
   useEffect(() => {
-    document.title = ['/login', '/register', '/forgot-password', '/reset-password'].includes(path) ? 'B2B Opportunities' : 'APX.ph · B2B';
+    document.title = ['/login', '/register', '/account-created', '/forgot-password', '/reset-password'].includes(path) ? 'B2B Opportunities' : 'APX.ph · B2B';
     const handlePopState = () => setPath(window.location.pathname);
     let mounted = true;
     if (!supabase) {
@@ -139,6 +140,8 @@ function Router() {
     }
     return <RegisterPage onRegistered={continueAfterAuth} />;
   }
+
+  if (path === '/account-created') return authenticated ? <AccountSuccessPage /> : <LoginPage onSuccess={continueAfterAuth} />;
 
   if (path === '/forgot-password') return <ForgotPasswordPage />;
   if (path === '/reset-password') return <ResetPasswordPage />;

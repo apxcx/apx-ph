@@ -19,11 +19,11 @@ export default function RegisterPage({ onRegistered }) {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: form.email.trim().toLowerCase(),
       password: form.password,
-      options: { emailRedirectTo: `${authRedirectOrigin}/login`, data: { display_name: form.name.trim(), username: form.username.trim().toLowerCase().replace(/^@/, ''), profile_complete: false } }
+      options: { emailRedirectTo: `${authRedirectOrigin}/account-created`, data: { display_name: form.name.trim(), username: form.username.trim().toLowerCase().replace(/^@/, ''), profile_complete: false } }
     });
     setLoading(false);
     if (signUpError) { setError(signUpError.message); return; }
-    if (data.session) onRegistered();
+    if (data.session) onRegistered('/account-created');
     else setNotice('Your account was created. Check your email to confirm it, then return here to sign in.');
   };
 
