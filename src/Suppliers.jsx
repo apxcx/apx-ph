@@ -362,7 +362,7 @@ export default function SuppliersPage({ user, publicView = false, myOnly = false
             <div className="feed-toolbar">
               <span><strong>{myOnly ? 'My supplies' : filters.category === 'All categories' ? 'All suppliers' : filters.category}</strong> <i>·</i> {visible.length} {myOnly ? 'listings' : 'suppliers'}</span>
               <div className="feed-toolbar-actions">
-                <button type="button" className={`list-filter-trigger ${filtersOpen ? 'is-open' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}><Icon name="filter" size={15} /> Filters</button>
+                {!myOnly && <button type="button" className={`list-filter-trigger ${filtersOpen ? 'is-open' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)}><Icon name="filter" size={15} /> Filters</button>}
                 {anyActive && <button type="button" className="feed-clear-filters" onClick={clear}>Clear filters ↗</button>}
                 <button type="button" className="supplier-add-button" onClick={() => navigate(userId ? '/suppliers/new' : '/login')}><Icon name="plus" size={15} /> {userId ? 'Add new supply' : 'List as a supplier'}</button>
               </div>
@@ -374,9 +374,9 @@ export default function SuppliersPage({ user, publicView = false, myOnly = false
             ) : visible.map((supplier) => <SupplierRow key={supplier.id} supplier={supplier} onOpen={() => setSelectedId(supplier.id)} onDelete={myOnly && supplier.ownerId === userId ? () => deleteListing(supplier) : null} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> {myOnly ? 'Your listings are visible to every member who opens the directory.' : 'All suppliers and contact details are placeholder content for prototype review.'}</div>
           </section>
-          <div className="opp-right-rail">
+          {!myOnly && <div className="opp-right-rail">
             <SupplierFilterPanel suppliers={suppliers} filters={filters} setFilters={setFilters} onClear={clear} open={filtersOpen} onToggle={() => setFiltersOpen((value) => !value)} />
-          </div>
+          </div>}
         </div>
       </main>
       <SupplierDetail supplier={selected} onClose={closeDetail} loggedIn={Boolean(user)} userId={userId} onDelete={deleteListing} />
