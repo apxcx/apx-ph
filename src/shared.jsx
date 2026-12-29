@@ -103,14 +103,17 @@ export function AppRail({ current, collapsed, onToggle }) {
   const [userName, setUserName] = useState('');
   useEffect(() => {
     let mounted = true;
-    supabase?.auth.getUser().then(({ data }) => {
+    const syncUser = (account) => {
       if (!mounted) return;
-      setIsAuthenticated(Boolean(data.user));
-      setIsAdmin(data.user?.email?.toLowerCase() === 'admin@apx.ph' || data.user?.app_metadata?.role === 'admin' || data.user?.user_metadata?.role === 'admin');
-      if (data.user?.user_metadata?.avatar_url) setAvatarUrl(data.user.user_metadata.avatar_url);
-      if (data.user) setUserName(data.user.user_metadata?.display_name || data.user.email?.split('@')[0] || '');
-    });
-    return () => { mounted = false; };
+      setIsAuthenticated(Boolean(account));
+      setIsAdmin(account?.email?.toLowerCase() === 'admin@apx.ph' || account?.app_metadata?.role === 'admin' || account?.user_metadata?.role === 'admin');
+      if (account?.user_metadata?.avatar_url) setAvatarUrl(account.user_metadata.avatar_url);
+      setUserName(account ? account.user_metadata?.display_name || account.email?.split('@')[0] || '' : '');
+    };
+    if (!supabase) return () => { mounted = false; };
+    supabase.auth.getSession().then(({ data }) => syncUser(data.session?.user));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => syncUser(session?.user));
+    return () => { mounted = false; subscription.unsubscribe(); };
   }, []);
   const adminActive = adminKeys.includes(current);
   const [adminOpen, setAdminOpen] = useState(() => {
