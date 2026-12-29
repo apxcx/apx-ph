@@ -4,7 +4,7 @@ import { storedSuppliers } from './Suppliers.jsx';
 
 export const opportunitySeed = [
   {
-    id: 'op-01',
+    id: 'op-01', quantity: 1000,
     author: { name: 'Maya Chen', role: 'Procurement lead · St. Anne Clinic', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80' },
     title: 'Disposable surgical supplies and PPE',
     category: 'Medical Supplies',
@@ -29,7 +29,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2023 · 4 procurement requests posted'
   },
   {
-    id: 'op-02',
+    id: 'op-02', quantity: 2,
     author: { name: 'Theo Alvarez', role: 'Operations manager · Northline Health', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80' },
     title: 'Portable diagnostic ultrasound equipment',
     category: 'Medical Equipment',
@@ -53,7 +53,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2022 · 8 procurement requests posted'
   },
   {
-    id: 'op-03',
+    id: 'op-03', quantity: 38,
     author: { name: 'Priya Nair', role: 'Facilities director · Field Notes Hospital', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80' },
     title: 'Preventive maintenance for clinical equipment',
     category: 'Healthcare Services',
@@ -78,7 +78,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2024 · 2 procurement requests posted'
   },
   {
-    id: 'op-04',
+    id: 'op-04', quantity: 12000,
     author: { name: 'Luca Rossi', role: 'Laboratory manager · Luca Diagnostics', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80' },
     title: 'Laboratory consumables and sample collection kits',
     category: 'Laboratory Supplies',
@@ -100,7 +100,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2025 · 1 procurement request posted'
   },
   {
-    id: 'op-05',
+    id: 'op-05', quantity: 500,
     author: { name: 'Camille Reyes', role: 'Purchasing manager · Bayfront Grand Hotel', image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=120&q=80' },
     title: 'Guest room linen and terry refresh',
     category: 'Hospitality',
@@ -124,7 +124,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2021 · 12 procurement requests posted'
   },
   {
-    id: 'op-06',
+    id: 'op-06', quantity: 250,
     author: { name: 'Marco Villanueva', role: 'General manager · Coral Bay Resorts', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80' },
     title: 'Event and banquet equipment for resort functions',
     category: 'Hospitality',
@@ -146,7 +146,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2023 · 3 procurement requests posted'
   },
   {
-    id: 'op-07',
+    id: 'op-07', quantity: 800,
     author: { name: 'Aisha Lim', role: 'Housekeeping director · Summit Suites Manila', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80' },
     title: 'Housekeeping amenities and cleaning chemicals',
     category: 'Hospitality',
@@ -170,7 +170,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2024 · 5 procurement requests posted'
   },
   {
-    id: 'op-08',
+    id: 'op-08', quantity: 1200,
     author: { name: 'Daniel Santos', role: 'Chef-owner · Ember & Grain Kitchen', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80' },
     title: 'Commercial kitchen equipment for new restaurant',
     category: 'Food & Beverage',
@@ -194,7 +194,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2025 · 1 procurement request posted'
   },
   {
-    id: 'op-09',
+    id: 'op-09', quantity: 300,
     author: { name: 'Bea Navarro', role: 'Operations lead · Kape Collective Cafés', image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=120&q=80' },
     title: 'Monthly coffee beans and dairy supply for 6 cafés',
     category: 'Food & Beverage',
@@ -218,7 +218,7 @@ export const opportunitySeed = [
     clientMeta: 'Member since 2022 · 7 procurement requests posted'
   },
   {
-    id: 'op-10',
+    id: 'op-10', quantity: 75,
     author: { name: 'Rico Mendoza', role: 'Procurement officer · Lola Marina Catering', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80' },
     title: 'Dry goods, canned items, and packaging for catering',
     category: 'Food & Beverage',
@@ -455,7 +455,7 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, user, loggedIn =
           <div className="detail-client"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.client} <i>·</i> {post.clientMeta.split('·')[0]}</span></div><span className="client-verified"><Icon name="check" size={12} /> Member</span></div>
           <h2 id="detail-title">{post.title}</h2>
           <div className="detail-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
-          <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Public feed</small></div></div>
+          <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Quantity</span><strong>{post.quantity || 'Not specified'}</strong><small>Requested units</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Public feed</small></div></div>
           <div className="detail-section"><span className="detail-section-label">About this request</span><p>{post.description}</p></div>
           <div className="detail-section"><span className="detail-section-label">Items and scope</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></div>
           <div className="detail-section"><span className="detail-section-label">Supplier requirements</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></div>
@@ -483,7 +483,7 @@ export function OpportunityFullPage({ opportunityId, user }) {
             <div className="full-detail-client"><div className="detail-client"><UserAvatar user={post.author} /><div><strong>{post.author.name}</strong><span>{post.client} <i>·</i> {post.clientMeta.split('·')[0]}</span></div></div><span className="client-verified"><Icon name="check" size={12} /> Member</span></div>
             <h1>{post.title}</h1>
             <div className="detail-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
-            <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Public feed</small></div></div>
+            <div className="detail-metrics"><div><span>Budget</span><strong>{post.budget}</strong><small>{post.budgetType}</small></div><div><span>Quantity</span><strong>{post.quantity || 'Not specified'}</strong><small>Requested units</small></div><div><span>Timeline</span><strong>{post.timeline}</strong><small>Estimated</small></div><div><span>Posted</span><strong>{post.posted}</strong><small>Public feed</small></div></div>
             <div className="full-detail-grid">
               <div>
                 <section className="detail-section"><span className="detail-section-label">About this request</span><p>{post.description}</p></section>
