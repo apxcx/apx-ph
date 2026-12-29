@@ -3178,6 +3178,17 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail.is-collapsed .rail-accordion .rail-action { margin-inline: auto; }
 }
 
+/* Use the same centered control column for Home, Suppliers, Messages, and Contracts. */
+@media (max-width: 940px) {
+  .app-rail .rail-nav .rail-item,
+  .app-rail .rail-utilities .rail-item { width: 44px; margin-inline: auto; }
+}
+
+@media (min-width: 941px) {
+  .app-rail.is-collapsed .rail-nav .rail-item,
+  .app-rail.is-collapsed .rail-utilities .rail-item { width: 44px; margin-inline: auto; }
+}
+
 /* Add breathing room between the collapse arrow and the first Home control. */
 @media (max-width: 940px) {
   .app-rail > .rail-collapse-toggle { margin-bottom: 14px; }
