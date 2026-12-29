@@ -6,6 +6,7 @@ export default function RegisterPage({ onRegistered }) {
   const [form, setForm] = useState({ name: '', username: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [resendState, setResendState] = useState('');
   const [loading, setLoading] = useState(false);
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
   const authRedirectOrigin = import.meta.env.VITE_PUBLIC_SITE_URL || (['localhost', '127.0.0.1'].includes(window.location.hostname) ? 'https://apx.ph' : window.location.origin);
@@ -14,6 +15,7 @@ export default function RegisterPage({ onRegistered }) {
     event.preventDefault();
     setError('');
     setNotice('');
+    setResendState('');
     if (!supabase) { setError('Registration is not configured for this deployment.'); return; }
     setLoading(true);
     const { data, error: signUpError } = await supabase.auth.signUp({
@@ -25,6 +27,14 @@ export default function RegisterPage({ onRegistered }) {
     if (signUpError) { setError(signUpError.message); return; }
     if (data.session) onRegistered('/account-created');
     else setNotice('Your account was created. Check your email to confirm it, then return here to sign in.');
+  };
+
+  const resendVerification = async () => {
+    const email = form.email.trim().toLowerCase();
+    if (!supabase || !email) return;
+    setResendState('sending');
+    const { error: resendError } = await supabase.auth.resend({ type: 'signup', email });
+    setResendState(resendError ? resendError.message : 'sent');
   };
 
   return (
@@ -45,7 +55,7 @@ export default function RegisterPage({ onRegistered }) {
             <label>Email address<input type="email" value={form.email} onChange={(event) => update('email', event.target.value)} placeholder="you@example.com" autoComplete="email" required /></label>
             <label>Password<input type="password" minLength="8" value={form.password} onChange={(event) => update('password', event.target.value)} placeholder="At least 8 characters" autoComplete="new-password" required /></label>
             {error && <p className="login-error" role="alert">{error}</p>}
-            {notice && <p className="login-success" role="status">{notice}</p>}
+            {notice && <div className="login-feedback-group"><p className="login-success" role="status">{notice}</p><button className="login-resend-link" type="button" onClick={resendVerification} disabled={resendState === 'sending'}>{resendState === 'sending' ? 'Sending…' : 'Resend verification email'}</button>{resendState === 'sent' && <p className="login-feedback-success" role="status">A new verification email has been sent.</p>}{resendState && resendState !== 'sending' && resendState !== 'sent' && <p className="login-feedback-error" role="alert">{resendState}</p>}</div>}
             <button className="login-submit" type="submit" disabled={loading}>{loading ? 'Creating account…' : 'Create account'} {!loading && <Icon name="arrowRight" size={16} />}</button>
           </form>
           <button className="login-secondary-link" type="button" onClick={() => navigate('/login')}>Already have an account? Sign in</button>

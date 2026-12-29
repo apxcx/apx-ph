@@ -6,6 +6,8 @@ export default function LoginPage({ onSuccess }) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [resendEmail, setResendEmail] = useState('');
+  const [resendState, setResendState] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event) => {
@@ -15,6 +17,8 @@ export default function LoginPage({ onSuccess }) {
       return;
     }
     setError('');
+    setResendEmail('');
+    setResendState('');
     if (!supabase) {
       setError('Authentication is not configured for this deployment. Please refresh after the site environment is updated.');
       return;
@@ -45,10 +49,19 @@ export default function LoginPage({ onSuccess }) {
     });
     setLoading(false);
     if (authError) {
+      const unconfirmed = /confirm|verified|verification/i.test(authError.message);
       setError(authError.message === 'Invalid login credentials' ? 'The email or password is incorrect.' : authError.message);
+      if (unconfirmed && loginEmail.includes('@')) setResendEmail(loginEmail);
       return;
     }
     onSuccess();
+  };
+
+  const resendVerification = async () => {
+    if (!supabase || !resendEmail) return;
+    setResendState('sending');
+    const { error: resendError } = await supabase.auth.resend({ type: 'signup', email: resendEmail });
+    setResendState(resendError ? resendError.message : 'sent');
   };
 
   return (
@@ -74,7 +87,7 @@ export default function LoginPage({ onSuccess }) {
             <label>Username or email<input type="text" value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="admin or you@example.com" autoComplete="username" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" autoComplete="current-password" required /></label>
             <button className="login-forgot-link" type="button" onClick={() => navigate('/forgot-password')}>Forgot password?</button>
-            {error && <p className="login-error" role="alert">{error}</p>}
+            {error && <div className="login-feedback-group"><p className="login-error" role="alert">{error}</p>{resendEmail && <><button className="login-resend-link" type="button" onClick={resendVerification} disabled={resendState === 'sending'}>{resendState === 'sending' ? 'Sending…' : 'Resend verification email'}</button>{resendState === 'sent' && <p className="login-feedback-success" role="status">A new verification email has been sent.</p>}{resendState && resendState !== 'sending' && resendState !== 'sent' && <p className="login-feedback-error" role="alert">{resendState}</p>}</>}</div>}
             <button className="login-submit" type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Continue to APX.ph'} {!loading && <Icon name="arrowRight" size={16} />}</button>
           </form>
           <div className="login-note"><Icon name="checkCircle" size={15} /><span>Your session is securely managed by Supabase. No credentials are stored in this app.</span></div>
