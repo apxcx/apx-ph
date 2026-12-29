@@ -3074,6 +3074,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .rail-accordion .rail-quick { max-height: 0; overflow: hidden; opacity: 0; margin: 0; transition: max-height 180ms ease, opacity 160ms ease, margin 180ms ease; }
 .rail-accordion.is-open .rail-quick { max-height: 96px; opacity: 1; margin: 0 0 14px; }
 .rail-accordion.is-open .rail-quick { gap: 4px; }
+.rail-accordion.is-open .rail-action { margin-bottom: 6px; }
 .app-rail.is-collapsed .rail-action-chevron { display: none; }
 .app-rail.is-collapsed .rail-quick { max-height: 0; margin: 0; }
 @media (max-width: 940px) {
