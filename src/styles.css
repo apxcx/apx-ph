@@ -2741,6 +2741,11 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .feed-view--list .mobile-card-meta > .mobile-card-category { grid-column: 2; grid-row: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; overflow: hidden; padding: 0 14px; border-left: 1px solid #eef0f0; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); font-weight: 500; }
 .feed-view--list .mobile-card-footer > div { grid-column: 3; grid-row: 1; display: flex; align-items: center; align-self: stretch; padding: 0 14px; border-left: 1px solid #eef0f0; }
 .feed-view--list .mobile-card-footer > button { grid-column: 4; grid-row: 1; align-self: center; margin-left: 14px; }
+.opportunity-card-footer-actions { display: flex; align-items: center; gap: 6px; }
+.opportunity-card-footer-actions .opportunity-delete-button { color: #b42318; border: 1px solid #e5b7b2; background: #fff8f6; }
+.opportunity-card-footer-actions .opportunity-delete-button:hover { color: white; border-color: #b42318; background: #b42318; }
+.feed-view--list .mobile-card-footer > .opportunity-card-footer-actions { grid-column: 4; grid-row: 1; align-self: center; margin-left: 14px; }
+.feed-view--list .mobile-card-footer > .opportunity-card-footer-actions button { margin-left: 0; }
 .feed-view--list .mobile-card-footer strong { font-size: 16px; white-space: nowrap; }
 
 @media (max-width: 940px) and (min-width: 621px) {
@@ -2755,7 +2760,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .feed-view--list .opportunity-title-button h2 { font-size: 16px; white-space: normal; }
   .feed-view--list .mobile-card-meta > .mobile-card-category { grid-column: 1; grid-row: 2; padding: 9px 0; border-left: 0; border-top: 1px solid #eef0f0; font-size: 13px; }
   .feed-view--list .mobile-card-footer > div { grid-column: 1; grid-row: 3; padding: 10px 0; border-left: 0; border-top: 1px solid var(--line); }
-  .feed-view--list .mobile-card-footer > button { grid-column: 2; grid-row: 3; margin-left: 10px; border-top: 1px solid var(--line); }
+  .feed-view--list .mobile-card-footer > .opportunity-card-footer-actions { grid-column: 2; grid-row: 3; margin-left: 10px; border-top: 1px solid var(--line); }
 }
 
 @media (min-width: 621px) {
