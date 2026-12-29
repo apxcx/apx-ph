@@ -610,7 +610,7 @@ export default function Opportunities({ user, publicView = false, myOnly = false
             ) : !myOnly ? (
               <FilterSidebar activeCategory={activeCategory} setActiveCategory={setActiveCategory} savedOnly={savedOnly} setSavedOnly={setSavedOnly} posts={posts} />
             ) : null}
-            <SavedSidebar posts={posts} onSelect={(post) => setSelectedPostId(post.id)} />
+            {!myOnly && <SavedSidebar posts={posts} onSelect={(post) => setSelectedPostId(post.id)} />}
           </div>
         </div>
       </main>
