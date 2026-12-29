@@ -280,7 +280,7 @@ function SupplierFilterPanel({ suppliers, filters, setFilters, onClear, open, on
   );
 }
 
-function SupplierRow({ supplier, onOpen }) {
+function SupplierRow({ supplier, onOpen, onDelete }) {
   return (
     <article className="supplier-row" role="link" tabIndex={0} onClick={onOpen} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen(); } }}>
       <div className="supplier-name-cell">
@@ -291,7 +291,7 @@ function SupplierRow({ supplier, onOpen }) {
       <span className="supplier-category-cell">{supplier.category}</span>
       <span className="supplier-location-cell"><span className="supplier-mobile-label">Location: </span>{cityOf(supplier)}</span>
       <span className="supplier-lead-cell"><span className="supplier-mobile-label">Lead time: </span>{supplier.leadTime}</span>
-      <button type="button" onClick={(event) => { event.stopPropagation(); onOpen(); }}>View</button>
+      <div className="supplier-row-actions"><button type="button" onClick={(event) => { event.stopPropagation(); onOpen(); }}>View</button>{onDelete && <button className="supplier-row-delete" type="button" onClick={(event) => { event.stopPropagation(); onDelete(); }}>Delete</button>}</div>
     </article>
   );
 }
@@ -346,10 +346,10 @@ export default function SuppliersPage({ user, publicView = false, myOnly = false
   const clear = () => setFilters(supplierFilters);
   const selected = suppliers.find((supplier) => supplier.id === selectedId) || null;
   const closeDetail = () => { setSelectedId(null); if (window.location.search) window.history.replaceState({}, '', window.location.pathname); };
-  const deleteListing = () => {
-    if (!selected || selected.ownerId !== userId) return;
-    if (!window.confirm(`Remove “${selected.name}” from the suppliers directory?`)) return;
-    const next = storedSuppliers().filter((supplier) => supplier.id !== selected.id);
+  const deleteListing = (listing = selected) => {
+    if (!listing || listing.ownerId !== userId) return;
+    if (!window.confirm(`Remove “${listing.name}” from the suppliers directory?`)) return;
+    const next = storedSuppliers().filter((supplier) => supplier.id !== listing.id);
     saveStoredSuppliers(next); setStored(next); closeDetail();
   };
 
@@ -370,7 +370,7 @@ export default function SuppliersPage({ user, publicView = false, myOnly = false
               <div className="empty-feed"><span>✦</span><h2>No supplies listed yet</h2><p>Items you list for sale will appear here and in the directory.</p><button type="button" onClick={() => navigate('/suppliers/new')}>Add new supply</button></div>
             ) : visible.length === 0 ? (
               <div className="empty-feed"><span>✦</span><h2>No suppliers match</h2><p>Try another industry, location, or search term.</p><button type="button" onClick={clear}>Clear filters</button></div>
-            ) : visible.map((supplier) => <SupplierRow key={supplier.id} supplier={supplier} onOpen={() => setSelectedId(supplier.id)} />)}
+            ) : visible.map((supplier) => <SupplierRow key={supplier.id} supplier={supplier} onOpen={() => setSelectedId(supplier.id)} onDelete={myOnly && supplier.ownerId === userId ? () => deleteListing(supplier) : null} />)}
             <div className="feed-endnote"><span className="footnote-dot" /> {myOnly ? 'Your listings are visible to every member who opens the directory.' : 'All suppliers and contact details are placeholder content for prototype review.'}</div>
           </section>
           <div className="opp-right-rail">

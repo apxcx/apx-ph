@@ -2846,8 +2846,11 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .supplier-verified { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border: 1px solid var(--ink); color: var(--ink); background: #cff628; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .supplier-category-cell, .supplier-location-cell, .supplier-lead-cell { align-self: stretch; display: flex; align-items: center; min-width: 0; padding: 0 12px; border-left: 1px solid #eef0f0; overflow: hidden; color: var(--muted); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
 .supplier-category-cell { color: var(--ink); font-weight: 500; }
-.supplier-row > button { margin-left: 12px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 0; color: var(--paper); background: var(--ink); font-size: 13px; font-weight: 600; }
-.supplier-row > button:hover { background: #34363a; }
+.supplier-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-left: 12px; }
+.supplier-row-actions button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 0; color: var(--paper); background: var(--ink); font-size: 13px; font-weight: 600; }
+.supplier-row-actions button:hover { background: #34363a; }
+.supplier-row-actions .supplier-row-delete { color: #b42318; border: 1px solid #e5b7b2; background: #fff8f6; }
+.supplier-row-actions .supplier-row-delete:hover { color: white; border-color: #b42318; background: #b42318; }
 .supplier-mobile-label { display: none; }
 .supplier-avatar { flex: 0 0 auto; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 0; color: var(--ink); background: #cff628; font-size: 14px; font-weight: 700; }
 .detail-drawer .scope-list a { color: inherit; }
@@ -2863,7 +2866,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .supplier-name-cell h2 { font-size: 16px; white-space: normal; }
   .supplier-category-cell, .supplier-location-cell, .supplier-lead-cell { grid-column: 1 / -1; padding: 9px 0; border-left: 0; border-top: 1px solid #eef0f0; font-size: 13px; }
   .supplier-mobile-label { display: inline; margin-right: 6px; color: var(--muted-2); }
-  .supplier-row > button { grid-column: 2; grid-row: 4; margin-left: 10px; }
+  .supplier-row-actions { grid-column: 2; grid-row: 4; margin-left: 10px; }
   .supplier-lead-cell { border-bottom: 0; }
 }
 @media (min-width: 621px) {
