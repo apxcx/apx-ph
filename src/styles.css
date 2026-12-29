@@ -3149,6 +3149,25 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail.is-collapsed .rail-accordion + .rail-accordion { margin-top: 8px; }
 }
 
+/* Keep the collapsed rail vertically aligned from the profile through Contracts. */
+@media (max-width: 940px) {
+  .app-rail .rail-avatar-button { margin-bottom: 20px; }
+  .app-rail .rail-accordion + .rail-nav { margin-top: 8px; }
+  .app-rail .rail-nav { gap: 8px; }
+  .app-rail .rail-utilities { gap: 8px; }
+  .app-rail .rail-item { min-height: 44px; }
+  .app-rail .rail-item.is-active { width: 44px; min-height: 44px; }
+}
+
+@media (min-width: 941px) {
+  .app-rail.is-collapsed .rail-avatar-button { margin-bottom: 20px; }
+  .app-rail.is-collapsed .rail-accordion + .rail-nav { margin-top: 8px; }
+  .app-rail.is-collapsed .rail-nav { gap: 8px; }
+  .app-rail.is-collapsed .rail-utilities { gap: 8px; }
+  .app-rail.is-collapsed .rail-item { min-height: 44px; }
+  .app-rail.is-collapsed .rail-item.is-active { width: 44px; min-height: 44px; }
+}
+
 /* Stacked member reviews and supply-aware bidding */
 .reviews-row { display: block; }
 
