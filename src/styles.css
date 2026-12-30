@@ -3623,3 +3623,49 @@ input, select, textarea, button { max-width: 100%; }
   .full-detail-actions .apply-button,
   .create-opportunity-actions .login-submit { width: 100%; }
 }
+
+/* Cards view: render one coherent post card instead of combining list and legacy card markup. */
+.feed-view--cards .opportunity-card {
+  display: block;
+  min-height: 0;
+  margin-bottom: 14px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  overflow: hidden;
+}
+.feed-view--cards .list-opportunity-row { display: grid; }
+.feed-view--cards .opportunity-card-header,
+.feed-view--cards .opportunity-title-button,
+.feed-view--cards .mobile-card-author,
+.feed-view--cards .mobile-card-meta,
+.feed-view--cards .opportunity-tags,
+.feed-view--cards .engagement-bar,
+.feed-view--cards .post-actions,
+.feed-view--cards .mobile-card-footer { display: none; }
+.feed-view--cards .list-opportunity-copy h2 { font-size: clamp(21px, 2.2vw, 29px); }
+.feed-view--cards .list-opportunity-copy p { margin-top: 10px; }
+.feed-view--cards .list-opportunity-side { min-height: 100%; }
+.feed-view--cards .opportunity-card:nth-of-type(even) { background: #fafafa; }
+
+@media (hover: hover) and (pointer: fine) {
+  .feed-view--cards .opportunity-card {
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  .feed-view--cards .opportunity-card:hover {
+    border-color: #dfe3e5;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(24, 25, 27, .08);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 620px) {
+  .feed-view--cards .opportunity-card { margin-bottom: 12px; }
+  .feed-view--cards .list-opportunity-row { grid-template-columns: 1fr; }
+  .feed-view--cards .list-opportunity-requester { padding: 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .feed-view--cards .list-opportunity-copy { padding: 17px 16px; }
+  .feed-view--cards .list-opportunity-copy h2 { font-size: 20px; white-space: normal; }
+  .feed-view--cards .list-opportunity-side { gap: 15px; padding: 15px 16px 16px; border-top: 1px solid var(--line); border-left: 0; }
+}
