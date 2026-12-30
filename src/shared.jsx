@@ -202,7 +202,10 @@ export function AppRail({ current, collapsed, onToggle }) {
               <button className={`rail-quick-item ${current === 'suppliers-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers/new')}><Icon name="plus" size={15} /> Add new supply</button>
             </div>
           </div>
-        </> : <button className={`rail-action rail-action--public ${current === 'home' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities')} aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span></button>}
+        </> : <>
+          <button className={`rail-action rail-action--public ${current === 'home' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities')} aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span></button>
+          <button className={`rail-action rail-action--public ${current === 'suppliers' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers')} aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span></button>
+        </>}
         {isAuthenticated && <><span className="rail-section-label">Workspace</span>
           <nav className="rail-nav" aria-label="Primary navigation">
             {railItems.filter((item) => !item.adminOnly).map((item) => (
@@ -252,7 +255,7 @@ const dockItems = [
 ];
 
 function MobileDock({ current, isAuthenticated }) {
-  const visibleItems = isAuthenticated ? dockItems : [{ key: 'home', label: 'Opportunities', icon: 'home', path: '/opportunities' }, { key: 'login', label: 'Login', icon: 'login', path: '/login' }];
+  const visibleItems = isAuthenticated ? dockItems : [{ key: 'home', label: 'Opportunities', icon: 'home', path: '/opportunities' }, { key: 'suppliers', label: 'Suppliers', icon: 'building', path: '/suppliers' }, { key: 'login', label: 'Login', icon: 'login', path: '/login' }];
   return (
     <nav className="mobile-dock" aria-label="Primary navigation">
       {visibleItems.map((item) => (

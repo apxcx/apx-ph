@@ -3249,6 +3249,12 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail.is-collapsed .rail-action--public + .rail-action--public { margin-top: 8px; }
 }
 
+/* Keep the two signed-out directory links distinct without the old negative overlap. */
+@media (min-width: 941px) {
+  .app-rail:not(.is-collapsed) .rail-action--public { margin-bottom: 10px; }
+  .app-rail:not(.is-collapsed) .rail-action--public + .rail-action--public { margin-top: 0; }
+}
+
 /* All Opportunities list rows form one themed, readable table. */
 .feed-view--list .opportunity-card { margin-bottom: 0; border-radius: 0; border-bottom: 0; background: var(--paper); overflow: hidden; }
 .feed-view--list .opportunity-card:first-of-type { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
