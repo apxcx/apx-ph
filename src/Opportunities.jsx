@@ -439,21 +439,30 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails, onDelete }) 
 }
 
 function BidAction({ loggedIn, user, post, proposalOpen, setProposalOpen }) {
-  const supplies = loggedIn && user?.id ? storedSuppliers().filter((supplier) => supplier.ownerId === user.id) : [];
+  const ownedSupplies = loggedIn && user?.id ? storedSuppliers().filter((supplier) => supplier.ownerId === user.id) : [];
+  const supplies = ownedSupplies.filter((supplier) => supplier.category === post?.category);
   const [selectedSupply, setSelectedSupply] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  useEffect(() => {
+    if (selectedSupply && !supplies.some((supplier) => supplier.id === selectedSupply)) setSelectedSupply('');
+  }, [post?.category, selectedSupply, supplies]);
   if (!loggedIn) return <button className="apply-button apply-button--login" type="button" onClick={() => navigate('/login')}>Log in to Bid <Icon name="arrowRight" size={16} /></button>;
-  if (!supplies.length) return <div className="bid-unavailable"><strong>You need a My Supplies listing to bid.</strong><span>Add at least one supply first, then return to this opportunity.</span><button className="apply-button" type="button" onClick={() => navigate('/suppliers/new')}>Add a supply <Icon name="arrowRight" size={16} /></button></div>;
+  if (!supplies.length) return <div className="bid-unavailable"><strong>You need a {post.category} listing to bid.</strong><span>{ownedSupplies.length ? `Only supplies listed under ${post.category} can be used for this opportunity.` : 'Add a supply in this category first, then return to this opportunity.'}</span><button className="apply-button" type="button" onClick={() => navigate('/suppliers/new')}>Add a supply <Icon name="arrowRight" size={16} /></button></div>;
   if (!proposalOpen) return <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Bid <Icon name="arrowRight" size={16} /></button>;
   return <form className="proposal-form" onSubmit={async (event) => {
     event.preventDefault();
     if (!selectedSupply || submitting) return;
+    const selected = supplies.find((supplier) => supplier.id === selectedSupply);
+    if (!selected || selected.category !== post.category) {
+      setError(`Select a supply listed under ${post.category} to submit this bid.`);
+      return;
+    }
     setError('');
     setSubmitting(true);
     if (supabase && post?.ownerId) {
-      const { error: insertError } = await supabase.from('opportunity_bids').insert({ opportunity_id: post.id, opportunity_owner_id: post.ownerId, supplier_id: selectedSupply, supplier_owner_id: user.id, message: message.trim() || null });
+      const { error: insertError } = await supabase.from('opportunity_bids').insert({ opportunity_id: post.id, opportunity_owner_id: post.ownerId, supplier_id: selectedSupply, supplier_owner_id: user.id, opportunity_category: post.category, supplier_category: selected.category, message: message.trim() || null });
       if (insertError) { setError(insertError.message || 'Unable to submit this bid.'); setSubmitting(false); return; }
     }
     setSubmitting(false);
