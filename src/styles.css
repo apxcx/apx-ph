@@ -16,13 +16,19 @@
   --radius-lg: 26px;
   --radius-md: 18px;
   --radius-sm: 12px;
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --body-weight: 400;
+  --heading-weight: 700;
+  --base-size: 22px;
   --shadow-soft: 0 16px 40px rgba(24, 25, 27, 0.055);
   --shadow-hover: 0 22px 48px rgba(24, 25, 27, 0.11);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); font-family: 'DM Sans', sans-serif; text-wrap: pretty; }
+body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); font-family: var(--font-body); font-size: clamp(16px, calc(var(--base-size) * .73), 20px); font-weight: var(--body-weight); text-wrap: pretty; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: var(--heading-weight); }
 button, a { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
@@ -3231,3 +3237,33 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .proposal-field select { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: var(--ink); background: var(--tile); font: inherit; }
 .proposal-form .apply-button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
 @media (max-width: 620px) { .review-card { width: 100%; } .reviews-rail { gap: 9px; } }
+
+/* Signed-out navigation uses direct links instead of expandable member shortcuts. */
+.rail-action--public + .rail-action--public { margin-top: -28px; }
+@media (max-width: 940px) {
+  .app-rail .rail-action--public { width: 44px; height: 44px; min-height: 44px; margin-inline: auto; border-radius: 50%; }
+  .app-rail .rail-action--public + .rail-action--public { margin-top: 8px; }
+}
+@media (min-width: 941px) {
+  .app-rail.is-collapsed .rail-action--public { width: 44px; height: 44px; min-height: 44px; margin-inline: auto; border-radius: 50%; }
+  .app-rail.is-collapsed .rail-action--public + .rail-action--public { margin-top: 8px; }
+}
+
+/* All Opportunities list rows form one themed, readable table. */
+.feed-view--list .opportunity-card { margin-bottom: 0; border-radius: 0; border-bottom: 0; background: var(--paper); }
+.feed-view--list .opportunity-card:nth-of-type(even) { background: var(--tile); }
+.feed-view--list .opportunity-card:last-of-type { border-bottom: 1px solid var(--line); }
+.feed-view--list .mobile-card-meta > .mobile-card-category { color: var(--ink); background: color-mix(in srgb, var(--coral) 12%, var(--canvas)); }
+.opportunity-category { color: var(--ink); background: color-mix(in srgb, var(--coral) 22%, var(--canvas)); }
+.opportunity-tag { color: var(--muted); background: color-mix(in srgb, var(--coral) 8%, var(--canvas)); }
+.category-dot { background: color-mix(in srgb, var(--coral) 35%, var(--canvas)); }
+
+/* Authorized bid visibility panel. */
+.bid-visibility-panel { display: grid; gap: 10px; margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
+.bid-visibility-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bid-visibility-heading strong { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; color: var(--ink); background: color-mix(in srgb, var(--coral) 25%, var(--canvas)); font-size: 12px; }
+.bid-status-list { display: grid; gap: 6px; }
+.bid-status-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 11px; border: 1px solid var(--line); border-radius: var(--radius-tile); color: var(--muted); background: var(--tile); font-size: 13px; }
+.bid-status-row strong { color: var(--ink); font-size: 12px; text-transform: capitalize; }
+.bid-visibility-empty, .bid-visibility-error { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.bid-visibility-error { color: #b42318; }

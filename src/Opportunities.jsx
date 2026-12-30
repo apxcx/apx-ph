@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AppFrame, Icon, navigate } from './shared.jsx';
 import { storedSuppliers } from './Suppliers.jsx';
+import { supabase } from './supabase.js';
 
 export const opportunitySeed = [
   {
@@ -435,13 +436,47 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails, onDelete }) 
   );
 }
 
-function BidAction({ loggedIn, user, proposalOpen, setProposalOpen }) {
+function BidAction({ loggedIn, user, post, proposalOpen, setProposalOpen }) {
   const supplies = loggedIn && user?.id ? storedSuppliers().filter((supplier) => supplier.ownerId === user.id) : [];
   const [selectedSupply, setSelectedSupply] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   if (!loggedIn) return <button className="apply-button apply-button--login" type="button" onClick={() => navigate('/login')}>Log in to Bid <Icon name="arrowRight" size={16} /></button>;
   if (!supplies.length) return <div className="bid-unavailable"><strong>You need a My Supplies listing to bid.</strong><span>Add at least one supply first, then return to this opportunity.</span><button className="apply-button" type="button" onClick={() => navigate('/suppliers/new')}>Add a supply <Icon name="arrowRight" size={16} /></button></div>;
   if (!proposalOpen) return <button className="apply-button" type="button" onClick={() => setProposalOpen(true)}>Bid <Icon name="arrowRight" size={16} /></button>;
-  return <form className="proposal-form" onSubmit={(event) => { event.preventDefault(); if (!selectedSupply) return; setProposalOpen(false); }}><div className="proposal-heading"><span>Submit a bid</span><span>Local only</span></div><label className="proposal-field">Supply<select value={selectedSupply} onChange={(event) => setSelectedSupply(event.target.value)} required><option value="">Select one of your supplies</option>{supplies.map((supplier) => <option value={supplier.id} key={supplier.id}>{supplier.name}{supplier.items?.[0]?.name ? ` · ${supplier.items[0].name}` : ''}</option>)}</select></label><textarea rows="5" placeholder="Write a short introduction and outline your quote, delivery terms, and lead time…" /><button className="apply-button" type="submit" disabled={!selectedSupply}>Submit bid <Icon name="send" size={15} /></button></form>;
+  return <form className="proposal-form" onSubmit={async (event) => {
+    event.preventDefault();
+    if (!selectedSupply || submitting) return;
+    setError('');
+    setSubmitting(true);
+    if (supabase && post?.ownerId) {
+      const { error: insertError } = await supabase.from('opportunity_bids').insert({ opportunity_id: post.id, opportunity_owner_id: post.ownerId, supplier_id: selectedSupply, supplier_owner_id: user.id, message: message.trim() || null });
+      if (insertError) { setError(insertError.message || 'Unable to submit this bid.'); setSubmitting(false); return; }
+    }
+    setSubmitting(false);
+    setProposalOpen(false);
+    setMessage('');
+  }}><div className="proposal-heading"><span>Submit a bid</span><span>{post?.ownerId ? 'Secure submission' : 'Demo request'}</span></div><label className="proposal-field">Supply<select value={selectedSupply} onChange={(event) => setSelectedSupply(event.target.value)} required><option value="">Select one of your supplies</option>{supplies.map((supplier) => <option value={supplier.id} key={supplier.id}>{supplier.name}{supplier.items?.[0]?.name ? ` · ${supplier.items[0].name}` : ''}</option>)}</select></label><textarea rows="5" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Write a short introduction and outline your quote, delivery terms, and lead time…" />{error && <p className="login-error" role="alert">{error}</p>}<button className="apply-button" type="submit" disabled={!selectedSupply || submitting}>{submitting ? 'Submitting…' : 'Submit bid'} <Icon name="send" size={15} /></button></form>;
+}
+
+function BidVisibilityPanel({ post, user }) {
+  const [bids, setBids] = useState([]);
+  const [error, setError] = useState('');
+  const isAdmin = user?.email?.toLowerCase() === 'admin@apx.ph' || user?.app_metadata?.role === 'admin' || user?.user_metadata?.role === 'admin';
+  const canReview = Boolean(user?.id && (isAdmin || post?.ownerId === user.id));
+  useEffect(() => {
+    if (!supabase || !user?.id || !post?.id || (!canReview && !user)) return undefined;
+    let mounted = true;
+    supabase.from('opportunity_bids').select('id,supplier_id,supplier_owner_id,message,status,created_at').eq('opportunity_id', post.id).order('created_at', { ascending: false }).then(({ data, error: queryError }) => {
+      if (!mounted) return;
+      if (queryError) setError(queryError.message || 'Unable to load bid status.');
+      else setBids(data || []);
+    });
+    return () => { mounted = false; };
+  }, [post?.id, user?.id, canReview]);
+  if (!user?.id || (!bids.length && !canReview)) return null;
+  return <section className="bid-visibility-panel"><div className="bid-visibility-heading"><span className="detail-section-label">{canReview ? 'Submitted bids' : 'Your bid status'}</span><strong>{bids.length}</strong></div>{error ? <p className="bid-visibility-error">{error}</p> : bids.length ? <div className="bid-status-list">{bids.map((bid) => <div className="bid-status-row" key={bid.id}><span>{canReview ? `Supplier ${bid.supplier_id}` : 'Your submitted bid'}</span><strong>{bid.status.replace('_', ' ')}</strong></div>)}</div> : <p className="bid-visibility-empty">No bids have been submitted yet.</p>}</section>;
 }
 
 function OpportunityDetail({ post, onClose, onLike, onBookmark, user, loggedIn = true }) {
@@ -460,8 +495,9 @@ function OpportunityDetail({ post, onClose, onLike, onBookmark, user, loggedIn =
           <div className="detail-section"><span className="detail-section-label">Items and scope</span><ul className="scope-list">{post.scope.map((item) => <li key={item}><span><Icon name="check" size={14} /></span>{item}</li>)}</ul></div>
           <div className="detail-section"><span className="detail-section-label">Supplier requirements</span><div className="detail-skill-list">{post.requirements.map((item) => <span key={item}>{item}</span>)}</div></div>
           <div className="detail-actions"><button className={`detail-action ${post.liked ? 'is-liked' : ''}`} type="button" onClick={() => onLike(post.id)}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'} <span>{post.likes}</span></button><button className={`detail-action ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={() => onBookmark(post.id)}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
-          <BidAction loggedIn={loggedIn} user={user} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} />
-          <p className="detail-disclaimer">This interaction is a frontend prototype. No bid is sent and no account data is stored.</p>
+          <BidAction loggedIn={loggedIn} user={user} post={post} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} />
+          <BidVisibilityPanel post={post} user={user} />
+          <p className="detail-disclaimer">{post?.ownerId ? 'Bids are securely submitted to APX.ph and visible only to authorized participants.' : 'This is a demo request. Seed opportunities do not create backend bid records.'}</p>
         </div>
       </aside>
     </div>
@@ -493,7 +529,8 @@ export function OpportunityFullPage({ opportunityId, user }) {
               </div>
               <aside className="full-detail-side"><div className="full-detail-side-card"><span className="detail-section-label">About the requester</span><strong>{post.client}</strong><p>{post.clientMeta}</p><span className="client-status"><i /> Verified requester</span></div></aside>
             </div>
-            <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save request'}</button><BidAction loggedIn={loggedIn} user={user} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} /></div>
+              <div className="full-detail-actions"><button className={`detail-action ${saved ? 'is-bookmarked' : ''}`} type="button" onClick={() => setSaved((value) => !value)}><Icon name="bookmark" size={17} /> {saved ? 'Saved' : 'Save request'}</button><BidAction loggedIn={loggedIn} user={user} post={post} proposalOpen={proposalOpen} setProposalOpen={setProposalOpen} /></div>
+              <BidVisibilityPanel post={post} user={user} />
           </article>
         </main>
       </div>

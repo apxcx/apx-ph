@@ -216,6 +216,7 @@ export function storedSuppliers() {
 const saveStoredSuppliers = (list) => window.localStorage.setItem(SUPPLIER_STORAGE_KEY, JSON.stringify(list));
 
 const cityOf = (supplier) => String(supplier.location || '').split(',')[0].trim();
+const publicSupplier = ({ contact, ...supplier }) => supplier;
 
 function filterSuppliers(suppliers, filters) {
   const query = filters.q.trim().toLowerCase();
@@ -224,7 +225,7 @@ function filterSuppliers(suppliers, filters) {
     if (filters.location !== 'all' && cityOf(supplier) !== filters.location) return false;
     if (filters.verifiedOnly && !supplier.verified) return false;
     if (query) {
-      const haystack = [supplier.name, supplier.category, supplier.location, supplier.about, supplier.contact?.person, ...(supplier.specialties || []), ...(supplier.items || []).map((item) => `${item.name} ${item.price}`)].join(' ').toLowerCase();
+      const haystack = [supplier.name, supplier.category, supplier.location, supplier.about, ...(supplier.specialties || []), ...(supplier.items || []).map((item) => `${item.name} ${item.price}`)].join(' ').toLowerCase();
       if (!haystack.includes(query)) return false;
     }
     return true;
@@ -326,7 +327,7 @@ function SupplierDetail({ supplier, onClose, loggedIn, userId, onDelete }) {
           <div className="detail-section"><span className="detail-section-label">About this supplier</span><p>{supplier.about}</p></div>
           {(supplier.items || []).length > 0 && <div className="detail-section"><span className="detail-section-label">Items for sale</span><div className="supplier-items">{(supplier.items).map((item, index) => <div className="supplier-item" key={`${item.name}-${index}`}><strong>{item.name}</strong><span>{item.price}{item.unit ? ` · ${item.unit}` : ''}</span></div>)}</div></div>}
           <div className="detail-section"><span className="detail-section-label">Capabilities</span><div className="detail-skill-list">{supplier.capabilities.map((item) => <span key={item}>{item}</span>)}</div></div>
-          <div className="detail-section"><span className="detail-section-label">Contact</span><ul className="scope-list"><li><span><Icon name="briefcase" size={14} /></span>{supplier.contact.person}</li>{supplier.contact.email && <li><span><Icon name="send" size={14} /></span><a href={`mailto:${supplier.contact.email}`}>{supplier.contact.email}</a></li>}{supplier.contact.phone && <li><span><Icon name="help" size={14} /></span>{supplier.contact.phone}</li>}</ul></div>
+          {loggedIn && supplier.ownerId === userId && supplier.contact && <div className="detail-section"><span className="detail-section-label">Private contact details</span><ul className="scope-list"><li><span><Icon name="briefcase" size={14} /></span>{supplier.contact.person}</li>{supplier.contact.email && <li><span><Icon name="send" size={14} /></span><a href={`mailto:${supplier.contact.email}`}>{supplier.contact.email}</a></li>}{supplier.contact.phone && <li><span><Icon name="help" size={14} /></span>{supplier.contact.phone}</li>}</ul></div>}
           <button className={`apply-button ${loggedIn ? '' : 'apply-button--login'}`} type="button" onClick={() => navigate(loggedIn ? '/opportunities/new' : '/login')}>{loggedIn ? 'Post a quote request' : 'Log in to request a quote'} <Icon name="arrowRight" size={16} /></button>
           <p className="detail-disclaimer">Placeholder supplier directory for prototype review. Contact details are sample content.</p>
         </div>
@@ -341,7 +342,7 @@ export default function SuppliersPage({ user, publicView = false, myOnly = false
   const [stored, setStored] = useState(() => storedSuppliers());
   const [selectedId, setSelectedId] = useState(() => new URLSearchParams(window.location.search).get('open'));
   const userId = user?.id || null;
-  const suppliers = useMemo(() => myOnly ? stored.filter((supplier) => supplier.ownerId === userId) : [...stored, ...supplierSeed], [stored, myOnly, userId]);
+  const suppliers = useMemo(() => myOnly ? stored.filter((supplier) => supplier.ownerId === userId) : [...stored, ...supplierSeed].map(publicSupplier), [stored, myOnly, userId]);
   const visible = useMemo(() => filterSuppliers(suppliers, filters), [suppliers, filters]);
   const anyActive = !myOnly && (Boolean(filters.q.trim()) || filters.category !== 'All categories' || filters.location !== 'all' || filters.verifiedOnly);
   const clear = () => setFilters(supplierFilters);

@@ -94,6 +94,7 @@ export function applySettings(settings) {
   const root = document.documentElement;
   root.style.setProperty('--accent', merged.accent);
   root.style.setProperty('--coral', merged.accent);
+  root.style.setProperty('--accent-soft', `color-mix(in srgb, ${merged.accent} 14%, ${merged.background})`);
   root.style.setProperty('--rail-bg', merged.sidebar);
   root.style.setProperty('--canvas', merged.background);
   root.style.setProperty('--ink', merged.text);

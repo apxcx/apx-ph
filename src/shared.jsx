@@ -187,20 +187,25 @@ export function AppRail({ current, collapsed, onToggle }) {
         </div>
         <button className="rail-collapse-toggle" type="button" aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} onClick={onToggle}><Icon name="collapse" size={16} /></button>
         {isAuthenticated && <button className={`rail-avatar-button ${current === 'profile' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/profile')} aria-label="Open your profile"><img className="rail-avatar" src={avatarUrl} alt="Your profile avatar" />{userName && <span className="rail-user-name" title={userName}>{userName}</span>}</button>}
-        <div className={`rail-accordion ${opportunitiesOpen ? 'is-open' : ''}`}>
-          <button className={`rail-action ${current === 'home' || opportunityNestedActive ? 'is-active' : ''}`} type="button" onClick={openOpportunities} aria-expanded={opportunitiesOpen} aria-controls="rail-opportunities-menu" aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
-          <div className="rail-quick" id="rail-opportunities-menu" role="group" aria-label="Opportunity shortcuts">
-            <button className={`rail-quick-item ${current === 'my-opportunities' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/opportunities/my' : '/login')}><Icon name="listView" size={15} /> My opportunities</button>
-            <button className={`rail-quick-item ${current === 'opportunities-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/opportunities/new' : '/login')}><Icon name="plus" size={15} /> Add new opportunity</button>
+        {isAuthenticated ? <>
+          <div className={`rail-accordion ${opportunitiesOpen ? 'is-open' : ''}`}>
+            <button className={`rail-action ${current === 'home' || opportunityNestedActive ? 'is-active' : ''}`} type="button" onClick={openOpportunities} aria-expanded={opportunitiesOpen} aria-controls="rail-opportunities-menu" aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
+            <div className="rail-quick" id="rail-opportunities-menu" role="group" aria-label="Opportunity shortcuts">
+              <button className={`rail-quick-item ${current === 'my-opportunities' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities/my')}><Icon name="listView" size={15} /> My opportunities</button>
+              <button className={`rail-quick-item ${current === 'opportunities-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities/new')}><Icon name="plus" size={15} /> Add new opportunity</button>
+            </div>
           </div>
-        </div>
-        <div className={`rail-accordion ${suppliersOpen ? 'is-open' : ''}`}>
-          <button className={`rail-action ${current === 'suppliers' || supplyNestedActive ? 'is-active' : ''}`} type="button" onClick={openSuppliers} aria-expanded={suppliersOpen} aria-controls="rail-suppliers-menu" aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
-          <div className="rail-quick" id="rail-suppliers-menu" role="group" aria-label="Supply shortcuts">
-            <button className={`rail-quick-item ${current === 'my-supplies' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/suppliers/my' : '/login')}><Icon name="listView" size={15} /> My supplies</button>
-            <button className={`rail-quick-item ${current === 'suppliers-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate(isAuthenticated ? '/suppliers/new' : '/login')}><Icon name="plus" size={15} /> Add new supply</button>
+          <div className={`rail-accordion ${suppliersOpen ? 'is-open' : ''}`}>
+            <button className={`rail-action ${current === 'suppliers' || supplyNestedActive ? 'is-active' : ''}`} type="button" onClick={openSuppliers} aria-expanded={suppliersOpen} aria-controls="rail-suppliers-menu" aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span><span className="rail-action-chevron" aria-hidden="true"><Icon name="chevron" size={15} /></span></button>
+            <div className="rail-quick" id="rail-suppliers-menu" role="group" aria-label="Supply shortcuts">
+              <button className={`rail-quick-item ${current === 'my-supplies' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers/my')}><Icon name="listView" size={15} /> My supplies</button>
+              <button className={`rail-quick-item ${current === 'suppliers-new' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers/new')}><Icon name="plus" size={15} /> Add new supply</button>
+            </div>
           </div>
-        </div>
+        </> : <>
+          <button className={`rail-action rail-action--public ${current === 'home' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/opportunities')} aria-current={current === 'home' ? 'page' : undefined} title="Opportunities"><Icon name="home" size={18} /><span className="rail-label">Opportunities</span></button>
+          <button className={`rail-action rail-action--public ${current === 'suppliers' ? 'is-active' : ''}`} type="button" onClick={() => navigate('/suppliers')} aria-current={current === 'suppliers' ? 'page' : undefined} title="Suppliers"><Icon name="building" size={18} /><span className="rail-label">Suppliers</span></button>
+        </>}
         {isAuthenticated && <><span className="rail-section-label">Workspace</span>
           <nav className="rail-nav" aria-label="Primary navigation">
             {railItems.filter((item) => !item.adminOnly).map((item) => (
