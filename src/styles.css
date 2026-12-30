@@ -3264,12 +3264,26 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .feed-view--list .opportunity-card { margin-bottom: 0; border-radius: 0; border-bottom: 0; background: var(--paper); overflow: hidden; }
 .feed-view--list .opportunity-card:first-of-type { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
 .feed-view--list .opportunity-card:last-of-type { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
-.feed-view--list .opportunity-card:nth-of-type(even) { background: var(--tile); }
+.feed-view--list .opportunity-card:nth-of-type(even) { background: #fafafa; }
 .feed-view--list .opportunity-card:last-of-type { border-bottom: 1px solid var(--line); }
 .feed-view--list .mobile-card-meta > .mobile-card-category { color: var(--ink); background: transparent; }
 .opportunity-category { color: var(--ink); background: var(--accent-soft, color-mix(in srgb, var(--coral) 22%, var(--canvas))); }
 .opportunity-tag { color: var(--muted); background: var(--accent-soft, color-mix(in srgb, var(--coral) 8%, var(--canvas))); }
 .category-dot { background: color-mix(in srgb, var(--coral) 35%, var(--canvas)); }
+
+@media (hover: hover) and (pointer: fine) {
+  .feed-view--list .opportunity-card {
+    position: relative;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  .feed-view--list .opportunity-card:hover {
+    z-index: 1;
+    background: #fff;
+    border-color: #dfe3e5;
+    box-shadow: 0 10px 24px rgba(24, 25, 27, .08);
+    transform: translateY(-2px);
+  }
+}
 
 .category-tone--medical-supplies { color: #4f7d20 !important; }
 .category-tone--medical-equipment { color: #426a9a !important; }
