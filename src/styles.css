@@ -3498,3 +3498,103 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 @media (max-width: 620px) {
   .detail-overlay .detail-drawer { border-radius: var(--radius-box) var(--radius-box) 0 0; }
 }
+
+/* Final responsive audit pass: preserve the established APX.ph visual system while
+   making compact tablet layouts readable and preventing grid/flex overflow. */
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas { max-width: 100%; }
+.app-content,
+.app-content > main,
+.site-shell,
+.site-shell > main,
+.workspace-page,
+.opportunities-page,
+.suppliers-page,
+.full-opportunity-page,
+.create-opportunity-page,
+.utility-page,
+.notifications-page,
+.help-page,
+.admin-shell,
+.admin-main,
+.container,
+.profile-grid,
+.opportunities-layout,
+.full-opportunity-main,
+.create-opportunity-main { min-width: 0; }
+.grid,
+[class*="-grid"],
+[class*="-layout"],
+[class*="-row"],
+[class*="-heading"],
+[class*="-toolbar"],
+[class*="-actions"] { min-width: 0; }
+input, select, textarea, button { max-width: 100%; }
+
+/* The drawer remains comfortably readable on iPad-sized viewports without
+   becoming a full-screen takeover before the phone breakpoint. */
+@media (max-width: 940px) and (min-width: 761px) {
+  .detail-drawer { width: min(640px, calc(100% - 24px)); }
+
+  .full-detail-card { padding: 28px; }
+  .full-detail-topbar { flex-wrap: wrap; gap: 10px 18px; }
+  .full-detail-card > .detail-metrics { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .full-detail-grid { grid-template-columns: 1fr; gap: 0; }
+  .full-detail-side { grid-row: auto; margin-top: 28px; }
+  .full-detail-actions { flex-wrap: wrap; }
+
+  /* A tablet content area is too narrow for the desktop six-column supplier row.
+     Reuse the proven mobile information hierarchy while retaining tablet gutters. */
+  .supplier-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding: 0 14px; }
+  .supplier-name-cell { grid-column: 1 / -1; padding: 12px 0 10px; }
+  .supplier-name-cell h2 { font-size: 16px; white-space: normal; }
+  .supplier-category-cell,
+  .supplier-price-cell,
+  .supplier-location-cell,
+  .supplier-lead-cell { grid-column: 1 / -1; padding: 9px 0; border-left: 0; border-top: 1px solid #eef0f0; font-size: 13px; }
+  .supplier-mobile-label { display: inline; margin-right: 6px; color: var(--muted-2); }
+  .supplier-row-actions { grid-column: 2; grid-row: 5; margin-left: 10px; }
+  .supplier-lead-cell { border-bottom: 0; }
+
+  /* Keep the conversation list useful after the right details pane is hidden. */
+  .workspace-shell { grid-template-columns: 235px minmax(0, 1fr); }
+  .workspace-left,
+  .workspace-center { min-width: 0; }
+}
+
+/* Tablet portrait spacing: keep page controls from forcing horizontal scroll. */
+@media (max-width: 760px) and (min-width: 621px) {
+  .feed-toolbar { align-items: flex-start; gap: 12px; }
+  .feed-toolbar-actions { justify-content: flex-start; }
+  .create-opportunity-heading,
+  .admin-header,
+  .notifications-header,
+  .help-header { align-items: flex-start; flex-direction: column; }
+  .create-form-grid,
+  .service-editor-grid { grid-template-columns: 1fr; }
+  .service-editor-wide { grid-column: auto; }
+}
+
+/* Phone-width safety net for long labels, buttons, and split action rows. */
+@media (max-width: 620px) {
+  .full-detail-card,
+  .create-opportunity-card,
+  .onboarding-card,
+  .login-card,
+  .admin-modal { min-width: 0; }
+  .full-detail-client,
+  .create-opportunity-actions,
+  .onboarding-actions,
+  .admin-panel-foot { min-width: 0; }
+  .full-detail-client > *,
+  .create-opportunity-actions > *,
+  .onboarding-actions > *,
+  .admin-panel-foot > * { min-width: 0; }
+  .full-detail-card > h1,
+  .create-opportunity-heading h1,
+  .onboarding-card h1,
+  .login-card h1,
+  .admin-welcome h1 { overflow-wrap: anywhere; }
+  .full-detail-actions .apply-button,
+  .create-opportunity-actions .login-submit { width: 100%; }
+}
