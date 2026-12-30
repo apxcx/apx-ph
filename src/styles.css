@@ -3444,6 +3444,25 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .feed-view--list .list-opportunity-tags .category-tone--grocery,
 .feed-view--list .list-opportunity-tags .category-tone--packaging { color: #68706c !important; background: #f0f2ed; }
 
+/* Keep list rows distinct without losing the Setup-controlled corner radius. */
+.feed-view--list .opportunity-card,
+.feed-view--list .opportunity-card:first-of-type,
+.feed-view--list .opportunity-card:last-of-type,
+.feed-view--list .opportunity-card:only-of-type { margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.feed-view--list .opportunity-card:last-of-type { margin-bottom: 0; }
+
+/* The opportunity detail drawer follows the same Setup radius tokens as the feed. */
+.opportunities-page .detail-drawer { border-radius: var(--radius-box) 0 0 var(--radius-box); overflow: hidden; }
+.opportunities-page .detail-action,
+.opportunities-page .apply-button,
+.opportunities-page .proposal-form,
+.opportunities-page .proposal-form textarea,
+.opportunities-page .proposal-field select,
+.opportunities-page .detail-skill-list span,
+.opportunities-page .bid-unavailable,
+.opportunities-page .bid-status-row { border-radius: var(--radius-tile); }
+.opportunities-page .drawer-close { border-radius: var(--radius-tile); }
+
 @media (max-width: 620px) {
   .feed-toolbar { align-items: flex-start; }
   .feed-toolbar-actions { width: 100%; justify-content: flex-start; }
@@ -3455,4 +3474,27 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .feed-view--list .list-opportunity-side { align-items: stretch; flex-direction: column; gap: 12px; padding: 13px 16px 16px; }
   .feed-view--list .list-opportunity-actions { margin-left: 0; }
   .feed-view--list .list-opportunity-actions button { flex: 1; }
+  .opportunities-page .detail-drawer { border-radius: var(--radius-box) var(--radius-box) 0 0; }
+}
+
+/* Final specificity overrides: the modal is mounted beside <main>, and the
+   original table treatment has a more specific selector for list cards. */
+.opportunities-page .feed-view--list .opportunity-card,
+.opportunities-page .feed-view--list .opportunity-card:first-of-type,
+.opportunities-page .feed-view--list .opportunity-card:last-of-type,
+.opportunities-page .feed-view--list .opportunity-card:only-of-type { margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.opportunities-page .feed-view--list .opportunity-card:last-of-type { margin-bottom: 0; }
+.detail-overlay .detail-drawer { border-radius: var(--radius-box) 0 0 var(--radius-box); overflow: hidden; }
+.detail-overlay .detail-action,
+.detail-overlay .apply-button,
+.detail-overlay .proposal-form,
+.detail-overlay .proposal-form textarea,
+.detail-overlay .proposal-field select,
+.detail-overlay .detail-skill-list span,
+.detail-overlay .bid-unavailable,
+.detail-overlay .bid-status-row,
+.detail-overlay .drawer-close { border-radius: var(--radius-tile); }
+
+@media (max-width: 620px) {
+  .detail-overlay .detail-drawer { border-radius: var(--radius-box) var(--radius-box) 0 0; }
 }
