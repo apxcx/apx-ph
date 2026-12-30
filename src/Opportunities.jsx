@@ -445,6 +445,12 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails, onDelete }) 
           <div className="list-opportunity-actions"><button type="button" onClick={stop(open)}>View request <Icon name="arrowRight" size={15} /></button>{onDelete && <button className="opportunity-delete-button" type="button" onClick={stop(onDelete)}>Delete</button>}</div>
         </div>
       </div>
+      <div className="cards-opportunity-content">
+        <div className="cards-opportunity-requester"><UserAvatar user={post.author} size="large" /><div><strong>{post.author.name}</strong><span>{post.posted}</span></div></div>
+        <h2>{post.title}</h2>
+        <div className="cards-opportunity-tags"><span className={`list-opportunity-category ${categoryTone(post.category)}`}>{post.category}</span>{post.tags.filter((tag) => tag !== post.category).slice(0, 2).map((tag) => <span className={categoryTone(tag)} key={tag}>{tag}</span>)}</div>
+        <div className="cards-opportunity-footer"><div><strong>{post.budget}</strong><span>{post.quantity ? `${post.quantity.toLocaleString('en-PH')} units` : 'Quantity open'} <i>·</i> {post.posted}</span></div><div className="cards-opportunity-actions"><button type="button" onClick={stop(open)}>View request <Icon name="arrowRight" size={15} /></button>{onDelete && <button className="opportunity-delete-button" type="button" onClick={stop(onDelete)}>Delete</button>}</div></div>
+      </div>
       <div className="opportunity-title-button"><h2>{post.title}</h2></div>
       <div className="mobile-card-author"><UserAvatar user={post.author} size="large" /><strong>By {post.author.name}</strong></div>
       <div className="mobile-card-meta"><span>For <strong>{post.client}</strong></span><span>Location: {post.location || 'Philippines'}</span><span className={`mobile-card-category ${categoryTone(post.category)}`}>{post.category}</span></div>
