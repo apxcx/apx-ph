@@ -3250,13 +3250,46 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 }
 
 /* All Opportunities list rows form one themed, readable table. */
-.feed-view--list .opportunity-card { margin-bottom: 0; border-radius: 0; border-bottom: 0; background: var(--paper); }
+.feed-view--list .opportunity-card { margin-bottom: 0; border-radius: 0; border-bottom: 0; background: var(--paper); overflow: hidden; }
+.feed-view--list .opportunity-card:first-of-type { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+.feed-view--list .opportunity-card:last-of-type { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
 .feed-view--list .opportunity-card:nth-of-type(even) { background: var(--tile); }
 .feed-view--list .opportunity-card:last-of-type { border-bottom: 1px solid var(--line); }
-.feed-view--list .mobile-card-meta > .mobile-card-category { color: var(--ink); background: color-mix(in srgb, var(--coral) 12%, var(--canvas)); }
-.opportunity-category { color: var(--ink); background: color-mix(in srgb, var(--coral) 22%, var(--canvas)); }
-.opportunity-tag { color: var(--muted); background: color-mix(in srgb, var(--coral) 8%, var(--canvas)); }
+.feed-view--list .mobile-card-meta > .mobile-card-category { color: var(--ink); background: transparent; }
+.opportunity-category { color: var(--ink); background: var(--accent-soft, color-mix(in srgb, var(--coral) 22%, var(--canvas))); }
+.opportunity-tag { color: var(--muted); background: var(--accent-soft, color-mix(in srgb, var(--coral) 8%, var(--canvas))); }
 .category-dot { background: color-mix(in srgb, var(--coral) 35%, var(--canvas)); }
+
+.category-tone--medical-supplies { color: #4f7d20 !important; }
+.category-tone--medical-equipment { color: #426a9a !important; }
+.category-tone--healthcare-services { color: #8a5a35 !important; }
+.category-tone--laboratory-supplies { color: #78549a !important; }
+.category-tone--hospitality { color: #a06b1f !important; }
+.category-tone--food-beverage { color: #a14e4e !important; }
+.category-tone--others, .category-tone--other { color: var(--muted) !important; }
+
+/* Setup Preferences applies to the complete Opportunities control surface. */
+.opportunities-page button,
+.opportunities-page input,
+.opportunities-page select,
+.opportunities-page textarea,
+.opportunities-page .list-filters,
+.opportunities-page .empty-feed { border-radius: var(--radius-tile); }
+.opportunities-page .feed-view--list .opportunity-card { border-radius: 0; }
+.opportunities-page .feed-view--list .opportunity-card:first-of-type { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.opportunities-page .feed-view--list .opportunity-card:last-of-type { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.opportunities-page .feed-view--list .opportunity-card:only-of-type { border-radius: var(--radius-lg); }
+.opportunities-page .view-toggle,
+.opportunities-page .list-filter-search,
+.opportunities-page .list-filter-select { border-radius: var(--radius-tile); }
+.opportunities-page .opportunity-card .opportunity-category { background: var(--accent-soft, color-mix(in srgb, var(--coral) 22%, var(--canvas))); }
+.opportunities-page .feed-toolbar .view-toggle button,
+.opportunities-page .feed-toolbar .list-filter-trigger,
+.opportunities-page .list-filters-clear,
+.opportunities-page .list-filters-toggle,
+.opportunities-page .feed-toolbar .member-new-button,
+.opportunities-page .feed-toolbar .supplier-add-button,
+.opportunities-page .feed-view--list .mobile-card-footer button { border-radius: var(--radius-tile); }
 
 /* Authorized bid visibility panel. */
 .bid-visibility-panel { display: grid; gap: 10px; margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }

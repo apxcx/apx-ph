@@ -244,6 +244,8 @@ export const opportunitySeed = [
 
 const categories = ['All opportunities', 'Medical Supplies', 'Medical Equipment', 'Healthcare Services', 'Laboratory Supplies', 'Hospitality', 'Food & Beverage', 'Others'];
 
+const categoryTone = (category) => `category-tone--${String(category || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
 function UserAvatar({ user, size = 'normal' }) {
   return <img className={`opp-avatar opp-avatar--${size}`} src={user.image} alt={`${user.name} placeholder avatar`} />;
 }
@@ -427,7 +429,7 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails, onDelete }) 
       </div>
       <div className="opportunity-title-button"><h2>{post.title}</h2></div>
       <div className="mobile-card-author"><UserAvatar user={post.author} size="large" /><strong>By {post.author.name}</strong></div>
-      <div className="mobile-card-meta"><span>For <strong>{post.client}</strong></span><span>Location: {post.location || 'Philippines'}</span><span className="mobile-card-category">{post.category}</span></div>
+      <div className="mobile-card-meta"><span>For <strong>{post.client}</strong></span><span>Location: {post.location || 'Philippines'}</span><span className={`mobile-card-category ${categoryTone(post.category)}`}>{post.category}</span></div>
       <div className="opportunity-tags"><span className="opportunity-category">{post.category}</span>{post.tags.filter((tag) => tag !== post.category).map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}</div>
       <div className="engagement-bar"><span><span className="engagement-heart">◆</span> {post.likes} bids</span><span>Open for proposals</span></div>
       <div className="post-actions"><button className={post.liked ? 'is-liked' : ''} type="button" onClick={stop(() => onLike(post.id))} aria-pressed={post.liked}><Icon name="send" size={17} /> {post.liked ? 'Bid sent' : 'Bid'}</button><button className={post.bookmarked ? 'is-bookmarked' : ''} type="button" onClick={stop(() => onBookmark(post.id))}><Icon name="bookmark" size={17} /> {post.bookmarked ? 'Saved' : 'Save'}</button></div>
