@@ -3386,3 +3386,73 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .bid-status-row strong { color: var(--ink); font-size: 12px; text-transform: capitalize; }
 .bid-visibility-empty, .bid-visibility-error { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .bid-visibility-error { color: #b42318; }
+
+/* Opportunities controls: keep filters and saves beside the List / Cards switch. */
+.opportunities-layout { display: block; }
+.opp-right-rail { display: none !important; }
+.feed-toolbar { position: relative; z-index: 5; }
+.feed-toolbar-actions { position: relative; flex-wrap: wrap; justify-content: flex-end; }
+.toolbar-dropdown { position: relative; }
+.toolbar-dropdown-panel { position: absolute; z-index: 12; top: calc(100% + 8px); right: 0; width: min(350px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 130px)); overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-tile); background: var(--paper); box-shadow: 0 18px 45px rgba(24,25,27,.14); }
+.toolbar-dropdown-panel .list-filters { border: 0; border-radius: 0; }
+.toolbar-dropdown-panel--saved { width: min(330px, calc(100vw - 32px)); padding: 8px 14px; }
+.toolbar-dropdown-panel--saved .opp-sidebar--saved { display: block; }
+.toolbar-dropdown-panel--saved .sidebar-note--right { margin-bottom: 5px; }
+.feed-toolbar .list-filter-trigger,
+.feed-toolbar .saved-filter-trigger { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-tile); color: var(--ink); background: var(--paper); font-size: 13px; font-weight: 500; }
+.feed-toolbar .list-filter-trigger svg:last-child,
+.feed-toolbar .saved-filter-trigger svg:last-child { transition: transform 180ms ease; }
+.feed-toolbar .list-filter-trigger.is-open svg:last-child,
+.feed-toolbar .saved-filter-trigger.is-open svg:last-child { transform: rotate(180deg); }
+.feed-toolbar .saved-filter-trigger span { display: inline-grid; min-width: 19px; height: 19px; place-items: center; padding: 0 5px; border-radius: 999px; color: var(--muted); background: var(--tile); font-size: 11px; }
+.feed-toolbar .saved-filter-trigger.is-open,
+.feed-toolbar .saved-filter-trigger:hover { border-color: var(--ink); }
+.feed-toolbar .saved-filter-trigger.is-open span { color: var(--ink); background: #cff628; }
+.opportunities-page .feed-toolbar .list-filter-trigger { display: inline-flex; }
+
+/* Reference hierarchy: requester identity above the opportunity title. */
+.feed-view--list .list-opportunity-row { display: block; min-height: 0; }
+.feed-view--list .list-opportunity-requester { align-items: center; gap: 11px; padding: 20px 24px 0; border: 0; }
+.feed-view--list .list-opportunity-requester .opp-avatar--large { width: 42px; height: 42px; }
+.feed-view--list .list-opportunity-requester > div { gap: 2px; }
+.feed-view--list .list-opportunity-requester strong { font-size: 15px; }
+.feed-view--list .list-opportunity-requester span { color: var(--muted-2); font-size: 12px; }
+.feed-view--list .list-opportunity-requester span i { padding: 0 3px; font-style: normal; }
+.feed-view--list .list-opportunity-copy { padding: 14px 24px 20px; }
+.feed-view--list .list-opportunity-copy h2 { overflow: visible; white-space: normal; font-size: clamp(23px, 2.6vw, 34px); line-height: 1.03; letter-spacing: -.075em; }
+.feed-view--list .list-opportunity-tags { gap: 6px; margin-top: 13px; flex-wrap: wrap; overflow: visible; }
+.feed-view--list .list-opportunity-tags span { max-width: none; padding: 6px 9px; border: 0; border-radius: 4px; font-size: 12px; }
+.feed-view--list .list-opportunity-tags .list-opportunity-category { font-weight: 600; }
+.feed-view--list .list-opportunity-copy p { margin: 13px 0 0; -webkit-line-clamp: 2; line-clamp: 2; }
+.feed-view--list .list-opportunity-side { display: flex; flex-direction: row; align-items: center; gap: 18px; padding: 13px 24px 18px; border-top: 1px solid var(--line); border-left: 0; }
+.feed-view--list .list-opportunity-side .list-opportunity-budget { flex: 1; }
+.feed-view--list .list-opportunity-actions { margin-left: auto; }
+
+/* Each opportunity tag gets a quiet tint while retaining the APX category color. */
+.feed-view--list .list-opportunity-tags .category-tone--medical-supplies { color: #4f7d20 !important; background: #edf5d9; }
+.feed-view--list .list-opportunity-tags .category-tone--medical-equipment { color: #426a9a !important; background: #e6eef8; }
+.feed-view--list .list-opportunity-tags .category-tone--healthcare-services { color: #8a5a35 !important; background: #f5eadf; }
+.feed-view--list .list-opportunity-tags .category-tone--laboratory-supplies { color: #78549a !important; background: #eee8f8; }
+.feed-view--list .list-opportunity-tags .category-tone--hospitality { color: #a06b1f !important; background: #fbf1d7; }
+.feed-view--list .list-opportunity-tags .category-tone--food-beverage { color: #a14e4e !important; background: #f8e5e5; }
+.feed-view--list .list-opportunity-tags .category-tone--diagnostics { color: #426a9a !important; background: #e6eef8; }
+.feed-view--list .list-opportunity-tags .category-tone--surgical-consumables,
+.feed-view--list .list-opportunity-tags .category-tone--ppe,
+.feed-view--list .list-opportunity-tags .category-tone--restaurant,
+.feed-view--list .list-opportunity-tags .category-tone--cafe,
+.feed-view--list .list-opportunity-tags .category-tone--catering,
+.feed-view--list .list-opportunity-tags .category-tone--grocery,
+.feed-view--list .list-opportunity-tags .category-tone--packaging { color: #68706c !important; background: #f0f2ed; }
+
+@media (max-width: 620px) {
+  .feed-toolbar { align-items: flex-start; }
+  .feed-toolbar-actions { width: 100%; justify-content: flex-start; }
+  .toolbar-dropdown { flex: 0 0 auto; }
+  .toolbar-dropdown-panel { position: fixed; top: auto; right: 16px; left: 16px; width: auto; max-height: calc(100vh - 150px); }
+  .feed-view--list .list-opportunity-requester { padding: 17px 16px 0; }
+  .feed-view--list .list-opportunity-copy { padding: 13px 16px 17px; }
+  .feed-view--list .list-opportunity-copy h2 { font-size: 25px; }
+  .feed-view--list .list-opportunity-side { align-items: stretch; flex-direction: column; gap: 12px; padding: 13px 16px 16px; }
+  .feed-view--list .list-opportunity-actions { margin-left: 0; }
+  .feed-view--list .list-opportunity-actions button { flex: 1; }
+}
