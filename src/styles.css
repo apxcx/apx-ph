@@ -3255,6 +3255,11 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
   .app-rail:not(.is-collapsed) .rail-action--public + .rail-action--public { margin-top: 0; }
 }
 
+/* Give the public navigation a little more breathing room below the logo controls. */
+@media (min-width: 621px) {
+  .app-frame:not(.is-rail-collapsed) .app-rail > .rail-collapse-toggle + .rail-action--public { margin-top: 18px; }
+}
+
 /* All Opportunities list rows form one themed, readable table. */
 .feed-view--list .opportunity-card { margin-bottom: 0; border-radius: 0; border-bottom: 0; background: var(--paper); overflow: hidden; }
 .feed-view--list .opportunity-card:first-of-type { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
