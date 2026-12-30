@@ -427,6 +427,25 @@ function OpportunityCard({ post, onLike, onBookmark, onOpenDetails, onDelete }) 
         <div className="opportunity-budget opportunity-budget--header"><strong>{post.budget}</strong><span>Negotiable</span></div>
         <button className={`post-menu-button ${post.bookmarked ? 'is-bookmarked' : ''}`} type="button" onClick={stop(() => onBookmark(post.id))} aria-label={post.bookmarked ? 'Remove bookmark' : 'Bookmark opportunity'}><Icon name="bookmark" size={17} /></button>
       </div>
+      <div className="list-opportunity-row">
+        <div className="list-opportunity-requester">
+          <UserAvatar user={post.author} size="large" />
+          <div>
+            <strong>{post.author.name}</strong>
+            <span>{post.author.role}</span>
+            <small>{post.client}</small>
+          </div>
+        </div>
+        <div className="list-opportunity-copy">
+          <h2>{post.title}</h2>
+          <p>{post.description}</p>
+          <div className="list-opportunity-tags"><span className={`list-opportunity-category ${categoryTone(post.category)}`}>{post.category}</span>{post.tags.filter((tag) => tag !== post.category).slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div>
+        </div>
+        <div className="list-opportunity-side">
+          <div className="list-opportunity-budget"><strong>{post.budget}</strong><span>{post.quantity ? `${post.quantity.toLocaleString('en-PH')} units` : 'Quantity open'} <i>·</i> {post.posted}</span></div>
+          <div className="list-opportunity-actions"><button type="button" onClick={stop(open)}>View request <Icon name="arrowRight" size={15} /></button>{onDelete && <button className="opportunity-delete-button" type="button" onClick={stop(onDelete)}>Delete</button>}</div>
+        </div>
+      </div>
       <div className="opportunity-title-button"><h2>{post.title}</h2></div>
       <div className="mobile-card-author"><UserAvatar user={post.author} size="large" /><strong>By {post.author.name}</strong></div>
       <div className="mobile-card-meta"><span>For <strong>{post.client}</strong></span><span>Location: {post.location || 'Philippines'}</span><span className={`mobile-card-category ${categoryTone(post.category)}`}>{post.category}</span></div>

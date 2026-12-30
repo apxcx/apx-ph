@@ -3268,6 +3268,58 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .category-tone--food-beverage { color: #a14e4e !important; }
 .category-tone--others, .category-tone--other { color: var(--muted) !important; }
 
+/* Rich opportunity list rows: a larger, post-like table view. */
+.feed-view--list .opportunity-card { display: block; min-height: 0; padding: 0; }
+.feed-view--list .opportunity-card-header,
+.feed-view--list .opportunity-title-button,
+.feed-view--list .mobile-card-author,
+.feed-view--list .mobile-card-meta,
+.feed-view--list .opportunity-tags,
+.feed-view--list .engagement-bar,
+.feed-view--list .post-actions,
+.feed-view--list .mobile-card-footer { display: none; }
+.list-opportunity-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) minmax(220px, 270px); min-height: 154px; align-items: stretch; }
+.list-opportunity-requester { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 23px 20px; border-right: 1px solid var(--line); }
+.list-opportunity-requester .opp-avatar--large { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; }
+.list-opportunity-requester > div { display: grid; align-content: start; min-width: 0; gap: 3px; }
+.list-opportunity-requester strong { overflow: hidden; font-family: var(--font-heading); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.list-opportunity-requester span { overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.35; text-overflow: ellipsis; }
+.list-opportunity-requester small { overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.list-opportunity-copy { min-width: 0; padding: 22px 24px; }
+.list-opportunity-copy h2 { overflow: hidden; margin: 0; font-family: var(--font-heading); font-size: 22px; line-height: 1.15; letter-spacing: -.06em; text-overflow: ellipsis; white-space: nowrap; }
+.list-opportunity-copy p { display: -webkit-box; overflow: hidden; margin: 9px 0 13px; color: var(--muted); font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.list-opportunity-tags { display: flex; flex-wrap: nowrap; gap: 6px; overflow: hidden; }
+.list-opportunity-tags span { flex: 0 0 auto; max-width: 160px; overflow: hidden; padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,.55); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.list-opportunity-tags .list-opportunity-category { border-color: transparent; font-weight: 600; }
+.list-opportunity-side { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 22px 20px; border-left: 1px solid var(--line); }
+.list-opportunity-budget { display: grid; gap: 5px; }
+.list-opportunity-budget strong { font-family: var(--font-heading); font-size: 20px; line-height: 1.05; letter-spacing: -.05em; white-space: nowrap; }
+.list-opportunity-budget span { color: var(--muted-2); font-size: 12px; white-space: nowrap; }
+.list-opportunity-budget i { color: var(--coral); font-style: normal; }
+.list-opportunity-actions { display: flex; align-items: center; gap: 6px; }
+.list-opportunity-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 0; color: var(--paper); background: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.list-opportunity-actions button:hover { background: #34363a; }
+.list-opportunity-actions .opportunity-delete-button { color: #b42318; border: 1px solid #e5b7b2; background: #fff8f6; }
+.list-opportunity-actions .opportunity-delete-button:hover { color: white; border-color: #b42318; background: #b42318; }
+
+@media (max-width: 940px) and (min-width: 621px) {
+  .list-opportunity-row { grid-template-columns: 160px minmax(0, 1fr) 205px; }
+  .list-opportunity-requester, .list-opportunity-copy, .list-opportunity-side { padding-inline: 15px; }
+  .list-opportunity-copy h2 { font-size: 19px; }
+  .list-opportunity-budget strong { font-size: 17px; }
+}
+
+@media (max-width: 620px) {
+  .list-opportunity-row { grid-template-columns: 1fr; min-height: 0; }
+  .list-opportunity-requester { padding: 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .list-opportunity-copy { padding: 17px 16px; }
+  .list-opportunity-copy h2 { font-size: 20px; white-space: normal; }
+  .list-opportunity-copy p { margin-bottom: 11px; -webkit-line-clamp: 3; line-clamp: 3; }
+  .list-opportunity-side { gap: 15px; padding: 15px 16px 16px; border-top: 1px solid var(--line); border-left: 0; }
+  .list-opportunity-budget strong { font-size: 19px; }
+  .list-opportunity-actions button { min-height: 42px; }
+}
+
 /* Setup Preferences applies to the complete Opportunities control surface. */
 .opportunities-page button,
 .opportunities-page input,
