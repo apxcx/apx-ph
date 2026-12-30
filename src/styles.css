@@ -3268,6 +3268,40 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, 'Plus Jakarta Sans', s
 .category-tone--food-beverage { color: #a14e4e !important; }
 .category-tone--others, .category-tone--other { color: var(--muted) !important; }
 
+/* Shared page gutters: use the available canvas more fully across the application. */
+.container { width: min(1240px, calc(100% - 48px)); }
+.profile-grid,
+.site-shell > main .services-section,
+.profile-page-toolbar { width: min(1280px, calc(100% - 32px)); }
+.opportunities-layout { width: min(1320px, calc(100% - 32px)); }
+.full-opportunity-main { width: min(1180px, calc(100% - 32px)); }
+.create-opportunity-main { width: min(1120px, calc(100% - 32px)); }
+.admin-main { width: min(1440px, calc(100% - 48px)); }
+.public-feed-mode .opportunities-layout { width: min(1180px, calc(100% - 32px)); }
+
+@media (max-width: 940px) {
+  .container,
+  .profile-grid,
+  .site-shell > main .services-section,
+  .profile-page-toolbar,
+  .opportunities-layout,
+  .full-opportunity-main,
+  .create-opportunity-main,
+  .admin-main { width: calc(100% - 32px); }
+}
+
+@media (max-width: 620px) {
+  .container,
+  .profile-grid,
+  .site-shell > main .services-section,
+  .profile-page-toolbar,
+  .opportunities-layout,
+  .full-opportunity-main,
+  .create-opportunity-main,
+  .admin-main,
+  .public-feed-mode .opportunities-layout { width: calc(100% - 32px); }
+}
+
 /* Rich opportunity list rows: a larger, post-like table view. */
 .feed-view--list .opportunity-card { display: block; min-height: 0; padding: 0; }
 .feed-view--list .opportunity-card-header,
